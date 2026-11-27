@@ -11,6 +11,7 @@ type WebApp = {
   openLink?: (url: string) => void;
   openTelegramLink?: (url: string) => void;
   shareToStory?: (mediaUrl: string, params?: { text?: string; widget_link?: { url: string; name?: string } }) => void;
+  BackButton?: { show: () => void; hide: () => void; onClick: (cb: () => void) => void; offClick: (cb: () => void) => void };
   HapticFeedback?: { notificationOccurred: (t: "success" | "error" | "warning") => void; impactOccurred: (s: string) => void };
 };
 
