@@ -2,7 +2,7 @@ import rage from "@/assets/heroes/hero-1-rage.jpg";
 import mind from "@/assets/heroes/hero-2-mind.jpg";
 import blade from "@/assets/heroes/hero-3-blade.jpg";
 import commander from "@/assets/heroes/hero-4-commander.jpg";
-import guardian from "@/assets/onboarding/v3-1-wall.jpg";
+import guardian from "@/assets/heroes/hero-5-guardian.jpg";
 
 // Index = hero id in the DB (wall_hero_levels.hero).
 export type Hero = { name: string; title: string; image: string; video?: string; battle?: string };

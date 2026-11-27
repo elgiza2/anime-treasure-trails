@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, ChevronLeft, Loader2, Wallet } from "lucide-react";
+import { Check, ChevronLeft } from "lucide-react";
 import { toast } from "sonner";
 import { Link } from "@tanstack/react-router";
 
@@ -53,7 +53,7 @@ export function StoryOnboarding({ onConnected }: { onConnected?: (address: strin
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [wallet, setWallet] = useState<string | null>(null);
-  const [connecting, setConnecting] = useState(false);
+  const [, setConnecting] = useState(false);
   const total = STORY_SLIDES.length;
   const isLast = index === total - 1;
   const slide = STORY_SLIDES[index] ?? STORY_SLIDES[0]!;
@@ -105,17 +105,6 @@ export function StoryOnboarding({ onConnected }: { onConnected?: (address: strin
   const next = useCallback(() => setIndex((i) => Math.min(i + 1, total - 1)), [total]);
   const prev = useCallback(() => setIndex((i) => Math.max(i - 1, 0)), []);
 
-  const connectWallet = async () => {
-    if (wallet) return;
-    setConnecting(true);
-    try {
-      const ui = await getTonConnect();
-      await ui.openModal();
-    } catch {
-      setConnecting(false);
-      toast.error("تعذّر فتح نافذة المحفظة، حاول مرة أخرى");
-    }
-  };
 
   return (
     <main className="relative mx-auto h-dvh w-full max-w-md overflow-hidden bg-background select-none">
@@ -193,13 +182,13 @@ export function StoryOnboarding({ onConnected }: { onConnected?: (address: strin
             {slide.body}
           </p>
 
-          {isLast && wallet ? (
+          {isLast ? (
             <div className="animate-rise mt-5" style={{ animationDelay: "240ms" }}>
-              <p className="mb-2 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+              {wallet && <p className="mb-2 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
                 <Check className="size-3.5 text-accent" strokeWidth={3} />
                 تم ربط المحفظة
                 <span dir="ltr" className="font-medium text-foreground">{wallet}</span>
-              </p>
+              </p>}
               <Link
                 to="/home"
                 search={{}}
@@ -209,26 +198,6 @@ export function StoryOnboarding({ onConnected }: { onConnected?: (address: strin
                 <ChevronLeft className="size-5" strokeWidth={2.5} />
               </Link>
             </div>
-          ) : isLast ? (
-            <button
-              type="button"
-              onClick={connectWallet}
-              disabled={connecting}
-              className="btn-cta animate-rise mt-5 flex h-14 w-full items-center justify-center gap-2.5 rounded-full font-display text-lg font-semibold transition-transform active:scale-[0.97] disabled:opacity-80"
-              style={{ animationDelay: "240ms" }}
-            >
-              {connecting ? (
-                <>
-                  <Loader2 className="size-5 animate-spin" />
-                  جارٍ فتح المحفظة…
-                </>
-              ) : (
-                <>
-                  <Wallet className="size-5" strokeWidth={2.2} />
-                  ربط المحفظة
-                </>
-              )}
-            </button>
           ) : (
             <button
               type="button"
