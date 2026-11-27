@@ -2,7 +2,7 @@
 import { ANIME_EXCHANGES } from "@/lib/anime-exchanges";
 
 export const APP_LINK = "https://t.me/micaxabot?startapp";
-export const GROUP_LINK = "https://t.me/micahub";
+export const GROUP_LINK = "https://t.me/+k5_D5woQkGdkYzI0";
 export const COMMUNITY_LINK = "https://t.me/oraien";
 
 type Btn = { text: string; url: string; style?: "primary" | "success" | "danger"; icon_custom_emoji_id?: string };

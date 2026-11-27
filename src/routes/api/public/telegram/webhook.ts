@@ -2,7 +2,7 @@ import { bt, type BotKey } from "@/lib/bot-i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import cover from "@/assets/brand/bot-start-cover.jpg?inline";
 
-const GROUP = "https://t.me/micahub";
+const GROUP = "https://t.me/+k5_D5woQkGdkYzI0";
 const COMMUNITY = "https://t.me/oraien";
 // The Mini App's published address; the admin page itself re-checks the admin role on every request.
 const ADMIN_ORIGIN = "https://anime-treasure-trails.lovable.app";
@@ -92,7 +92,7 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
             (msg.write_access_allowed || (typeof msg.text === "string" && /^\/start(?:@\w+)?(?:\s|$)/.test(msg.text)))) {
           const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
           const { error } = await db.from("wall_users").update({ bot_blocked: false } as never).eq("tg_id", msg.from?.id ?? 0);
-          if (error) return Response.json({ error: "Could not save message permission" }, { status: 500 });
+          if (error) console.error("bot_blocked reset failed", error.message); // never block the /start reply
         }
         // /101: admins get a button that opens the admin panel inside Telegram. Everyone else gets no answer.
         if (msg?.chat?.id && typeof msg.text === "string" && /^\/101(@\w+)?$/.test(msg.text.trim())) {

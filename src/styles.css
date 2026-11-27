@@ -559,3 +559,25 @@
 h1, h2 { font-family: var(--font-display); letter-spacing: -0.01em; }
 /* No motion on pictures */
 img, video, .animate-kenburns, .animate-breathe, .nft-float, .animate-lantern { animation: none !important; }
+
+/* Zapia-style icon chips: every leading card icon sits in a solid colored rounded chip */
+.clean-player :is(.glass, .glass-card, .surface-gold) > svg.lucide:first-child,
+.clean-player :is(.glass, .glass-card, .surface-gold) > :first-child > svg.lucide:only-child {
+  box-sizing: content-box; padding: 0.6rem; border-radius: 1rem; flex-shrink: 0;
+  background: var(--chip-lime); color: oklch(0.12 0 0) !important; stroke-width: 2.4;
+}
+.clean-player :nth-child(6n+2) > :is(.glass, .glass-card, .surface-gold) > svg.lucide:first-child,
+.clean-player :is(.glass, .glass-card, .surface-gold):nth-child(6n+2) > svg.lucide:first-child { background: var(--chip-purple); }
+.clean-player :is(.glass, .glass-card, .surface-gold):nth-child(6n+3) > svg.lucide:first-child { background: var(--chip-teal); }
+.clean-player :is(.glass, .glass-card, .surface-gold):nth-child(6n+4) > svg.lucide:first-child { background: var(--chip-orange); }
+.clean-player :is(.glass, .glass-card, .surface-gold):nth-child(6n+5) > svg.lucide:first-child { background: var(--chip-pink); }
+.clean-player :is(.glass, .glass-card, .surface-gold):nth-child(6n) > svg.lucide:first-child { background: var(--chip-beige); }
+.clean-player :is(.glass, .glass-card, .surface-gold) { border-radius: 1.75rem; }
+.clean-player :nth-child(5n+2) > :is(.glass, .glass-card, .surface-gold) > svg.lucide:first-child,
+.clean-player :is(.glass, .glass-card, .surface-gold):nth-child(5n+2) > svg.lucide:first-child { background: var(--chip-purple); }
+.clean-player :nth-child(5n+3) > :is(.glass, .glass-card, .surface-gold) > svg.lucide:first-child,
+.clean-player :is(.glass, .glass-card, .surface-gold):nth-child(5n+3) > svg.lucide:first-child { background: var(--chip-teal); }
+.clean-player :nth-child(5n+4) > :is(.glass, .glass-card, .surface-gold) > svg.lucide:first-child,
+.clean-player :is(.glass, .glass-card, .surface-gold):nth-child(5n+4) > svg.lucide:first-child { background: var(--chip-orange); }
+.clean-player :nth-child(5n) > :is(.glass, .glass-card, .surface-gold) > svg.lucide:first-child,
+.clean-player :is(.glass, .glass-card, .surface-gold):nth-child(5n) > svg.lucide:first-child { background: var(--chip-pink); }

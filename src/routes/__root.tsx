@@ -109,8 +109,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       { src: "https://telegram.org/js/telegram-web-app.js" },
-      // Monetag rewarded ads; exposes window.show_12281067()
-      { src: "https://libtl.com/sdk.js", "data-zone": "12281067", "data-sdk": "show_12281067" },
+      // Monetag rewarded ads; exposes window.show_12369124()
+      { src: "https://libtl.com/sdk.js", "data-zone": "12369124", "data-sdk": "show_12369124" },
       // Adsgram rewarded ads; exposes window.Adsgram.init({ blockId: "61733" })
       { src: "https://sad.adsgram.ai/js/sad.min.js" },
     ],

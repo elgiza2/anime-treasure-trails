@@ -1,5 +1,5 @@
 // Rewarded ad via Monetag (zone below is a public id). Loaded lazily in the browser only.
-const ZONE = "12281067";
+const ZONE = "12369124";
 const FN = `show_${ZONE}`;
 export const AD_PLACEHOLDER_SECONDS = 15;
 export const hasRealAds = true;

@@ -2,7 +2,7 @@
 export const FREE_TRIES = 3;
 export const FIRST_SOLVERS = 10;
 export const FIRST_SOLVER_BONUS = 2000;
-export const COMMUNITY_URL = "https://t.me/micahub";
+export const COMMUNITY_URL = "https://t.me/+k5_D5woQkGdkYzI0";
 /** Chapters rotate daily starting from this date (UTC). */
 export const STORY_EPOCH = Date.UTC(2026, 0, 1);
 

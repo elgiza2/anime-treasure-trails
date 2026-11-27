@@ -14,6 +14,627 @@ export type Database = {
   }
   public: {
     Tables: {
+      wall_boss_hits: {
+        Row: {
+          id: string
+          squad_id: string
+          week: string
+          tg_id: number
+          damage: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          squad_id: string
+          week: string
+          tg_id: number
+          damage: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          squad_id?: string
+          week?: string
+          tg_id?: number
+          damage?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      wall_daily_reports: {
+        Row: {
+          day: string
+          adsgram_views: number
+          monetag_views: number
+          new_channels: number
+          new_users: number
+          partner_users: number
+          partner_earned_gram: number
+          paid_ton: number
+          adsgram_revenue_usd: number | null
+          monetag_revenue_usd: number | null
+          costs_usd: number | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          day: string
+          adsgram_views?: number
+          monetag_views?: number
+          new_channels?: number
+          new_users?: number
+          partner_users?: number
+          partner_earned_gram?: number
+          paid_ton?: number
+          adsgram_revenue_usd?: number | null
+          monetag_revenue_usd?: number | null
+          costs_usd?: number | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          day?: string
+          adsgram_views?: number
+          monetag_views?: number
+          new_channels?: number
+          new_users?: number
+          partner_users?: number
+          partner_earned_gram?: number
+          paid_ton?: number
+          adsgram_revenue_usd?: number | null
+          monetag_revenue_usd?: number | null
+          costs_usd?: number | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      wall_energy: {
+        Row: {
+          tg_id: number
+          energy: number
+          regenerated_at: string
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          tg_id: number
+          energy?: number
+          regenerated_at?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          tg_id?: number
+          energy?: number
+          regenerated_at?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      wall_friend_duels: {
+        Row: {
+          id: string
+          challenger: number
+          opponent: number | null
+          winner: number | null
+          stake: number
+          status: string
+          expires_at: string
+          avenged: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          challenger: number
+          opponent?: number | null
+          winner?: number | null
+          stake?: number
+          status?: string
+          expires_at?: string
+          avenged?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          challenger?: number
+          opponent?: number | null
+          winner?: number | null
+          stake?: number
+          status?: string
+          expires_at?: string
+          avenged?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      wall_game_ad_claims: {
+        Row: {
+          request_id: string
+          tg_id: number
+          benefit: string
+          result: Json
+          created_at: string
+        }
+        Insert: {
+          request_id: string
+          tg_id: number
+          benefit: string
+          result?: Json
+          created_at?: string
+        }
+        Update: {
+          request_id?: string
+          tg_id?: number
+          benefit?: string
+          result?: Json
+          created_at?: string
+        }
+        Relationships: []
+      }
+      wall_growth_claims: {
+        Row: {
+          request_id: string
+          tg_id: number
+          kind: string
+          result: Json | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          request_id: string
+          tg_id: number
+          kind: string
+          result?: Json | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          request_id?: string
+          tg_id?: number
+          kind?: string
+          result?: Json | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      wall_growth_state: {
+        Row: {
+          tg_id: number
+          chest_at: string | null
+          wallet_rewarded: boolean
+          referral_milestones: number
+          protection_until: string | null
+          boost_until: string | null
+          boss_strikes: number
+          notifications: boolean
+          notified_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          tg_id: number
+          chest_at?: string | null
+          wallet_rewarded?: boolean
+          referral_milestones?: number
+          protection_until?: string | null
+          boost_until?: string | null
+          boss_strikes?: number
+          notifications?: boolean
+          notified_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          tg_id?: number
+          chest_at?: string | null
+          wallet_rewarded?: boolean
+          referral_milestones?: number
+          protection_until?: string | null
+          boost_until?: string | null
+          boss_strikes?: number
+          notifications?: boolean
+          notified_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      wall_partner_acquisitions: {
+        Row: {
+          tg_id: number
+          channel_id: string
+          reward_gram: number
+          created_at: string
+        }
+        Insert: {
+          tg_id: number
+          channel_id: string
+          reward_gram?: number
+          created_at?: string
+        }
+        Update: {
+          tg_id?: number
+          channel_id?: string
+          reward_gram?: number
+          created_at?: string
+        }
+        Relationships: []
+      }
+      wall_partner_channels: {
+        Row: {
+          id: string
+          chat_id: number
+          owner_tg: number
+          title: string
+          username: string | null
+          status: string
+          started_at: string
+          joined_users: number
+          earned_gram: number
+          balance_gram: number
+          last_withdrawal_at: string | null
+          last_post_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          chat_id: number
+          owner_tg: number
+          title: string
+          username?: string | null
+          status?: string
+          started_at?: string
+          joined_users?: number
+          earned_gram?: number
+          balance_gram?: number
+          last_withdrawal_at?: string | null
+          last_post_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          chat_id?: number
+          owner_tg?: number
+          title?: string
+          username?: string | null
+          status?: string
+          started_at?: string
+          joined_users?: number
+          earned_gram?: number
+          balance_gram?: number
+          last_withdrawal_at?: string | null
+          last_post_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      wall_partner_posts: {
+        Row: {
+          channel_id: string
+          slot: string
+          status: string
+          message_id: number | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          channel_id: string
+          slot: string
+          status?: string
+          message_id?: number | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          channel_id?: string
+          slot?: string
+          status?: string
+          message_id?: number | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      wall_partner_withdrawals: {
+        Row: {
+          id: string
+          channel_id: string
+          owner_tg: number
+          amount_gram: number
+          address: string
+          status: string
+          tx_hash: string | null
+          reviewed_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          channel_id: string
+          owner_tg: number
+          amount_gram: number
+          address: string
+          status?: string
+          tx_hash?: string | null
+          reviewed_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          channel_id?: string
+          owner_tg?: number
+          amount_gram?: number
+          address?: string
+          status?: string
+          tx_hash?: string | null
+          reviewed_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      wall_squad_bosses: {
+        Row: {
+          squad_id: string
+          week: string
+          hp: number
+          defeated_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          squad_id: string
+          week: string
+          hp?: number
+          defeated_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          squad_id?: string
+          week?: string
+          hp?: number
+          defeated_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      wall_squad_contributions: {
+        Row: {
+          squad_id: string
+          week: string
+          tg_id: number
+          points: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          squad_id: string
+          week: string
+          tg_id: number
+          points?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          squad_id?: string
+          week?: string
+          tg_id?: number
+          points?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      wall_squad_members: {
+        Row: {
+          tg_id: number
+          squad_id: string
+          created_at: string
+        }
+        Insert: {
+          tg_id: number
+          squad_id: string
+          created_at?: string
+        }
+        Update: {
+          tg_id?: number
+          squad_id?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
+      wall_squad_payouts: {
+        Row: {
+          squad_id: string
+          week: string
+          tg_id: number
+          amount: number
+          created_at: string
+        }
+        Insert: {
+          squad_id: string
+          week: string
+          tg_id: number
+          amount: number
+          created_at?: string
+        }
+        Update: {
+          squad_id?: string
+          week?: string
+          tg_id?: number
+          amount?: number
+          created_at?: string
+        }
+        Relationships: []
+      }
+      wall_squad_scores: {
+        Row: {
+          squad_id: string
+          week: string
+          points: number
+          ads: number
+          referrals: number
+          created_at: string
+          updated_at: string
+          rank: number | null
+          prize_gram: number
+        }
+        Insert: {
+          squad_id: string
+          week: string
+          points?: number
+          ads?: number
+          referrals?: number
+          created_at?: string
+          updated_at?: string
+          rank?: number | null
+          prize_gram?: number
+        }
+        Update: {
+          squad_id?: string
+          week?: string
+          points?: number
+          ads?: number
+          referrals?: number
+          created_at?: string
+          updated_at?: string
+          rank?: number | null
+          prize_gram?: number
+        }
+        Relationships: []
+      }
+      wall_squad_weeks: {
+        Row: {
+          week: string
+          prize_pool: number
+          settled_at: string
+          created_at: string
+        }
+        Insert: {
+          week: string
+          prize_pool?: number
+          settled_at?: string
+          created_at?: string
+        }
+        Update: {
+          week?: string
+          prize_pool?: number
+          settled_at?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
+      wall_squads: {
+        Row: {
+          id: string
+          name: string
+          emblem: string
+          captain: number
+          created_at: string
+          updated_at: string
+          member_count: number
+        }
+        Insert: {
+          id?: string
+          name: string
+          emblem?: string
+          captain: number
+          created_at?: string
+          updated_at?: string
+          member_count?: number
+        }
+        Update: {
+          id?: string
+          name?: string
+          emblem?: string
+          captain?: number
+          created_at?: string
+          updated_at?: string
+          member_count?: number
+        }
+        Relationships: []
+      }
+      wall_tournament_entries: {
+        Row: {
+          tournament_id: string
+          tg_id: number
+          points: number
+          ads_count: number
+          referrals_count: number
+          prize_gram: number
+          final_rank: number | null
+          updated_at: string
+        }
+        Insert: {
+          tournament_id: string
+          tg_id: number
+          points?: number
+          ads_count?: number
+          referrals_count?: number
+          prize_gram?: number
+          final_rank?: number | null
+          updated_at?: string
+        }
+        Update: {
+          tournament_id?: string
+          tg_id?: number
+          points?: number
+          ads_count?: number
+          referrals_count?: number
+          prize_gram?: number
+          final_rank?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      wall_tournaments: {
+        Row: {
+          id: string
+          round_number: number
+          starts_at: string
+          ends_at: string
+          prize_pool: number
+          status: string
+          settled_at: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          round_number: number
+          starts_at?: string
+          ends_at?: string
+          prize_pool?: number
+          status?: string
+          settled_at?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          round_number?: number
+          starts_at?: string
+          ends_at?: string
+          prize_pool?: number
+          status?: string
+          settled_at?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
       adey_ad_sessions: {
         Row: {
           claimed: boolean
@@ -4492,6 +5113,31 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      wall_tournament_prize: { Args: { _rank: number }; Returns: number }
+      wall_add_tournament_points: { Args: { _tg: number; _points: number; _is_ad?: boolean; _is_ref?: boolean }; Returns: string }
+      wall_ad_reward_v2: { Args: { _tg: number; _provider?: string }; Returns: number }
+      wall_ensure_active_tournament: { Args: never; Returns: string }
+      wall_energy_load: { Args: { _tg: number }; Returns: Database["public"]["Tables"]["wall_energy"]["Row"] }
+      wall_energy_spend: { Args: { _tg: number }; Returns: undefined }
+      wall_game_spin: { Args: { _tg: number; _revenge?: number }; Returns: Json }
+      wall_game_collect: { Args: { _tg: number }; Returns: number }
+      wall_game_ad: { Args: { _tg: number; _provider: string; _benefit: string; _request: string }; Returns: Json }
+      wall_squad_manage: { Args: { _tg: number; _action: string; _squad?: string; _name?: string; _emblem?: string }; Returns: string }
+      wall_settle_squad_weeks: { Args: never; Returns: number }
+      wall_referral_milestone: { Args: { _tg: number }; Returns: number }
+      wall_squad_board: { Args: never; Returns: Json }
+      wall_growth_action: { Args: { _tg: number; _action: string; _request: string; _provider?: string; _target?: string }; Returns: Json }
+      wall_growth_load: { Args: { _tg: number; _invite?: string }; Returns: Json }
+      wall_growth_save_wallet: { Args: { _tg: number; _address: string }; Returns: Json }
+      wall_partner_upsert_user: { Args: { _tg: number; _username: string; _first: string; _photo: string; _ref: number; _channel?: string }; Returns: undefined }
+      wall_partner_register: { Args: { _tg: number; _chat: number; _title: string; _username?: string }; Returns: string }
+      wall_partner_claim_post: { Args: { _channel: string; _slot: string }; Returns: boolean }
+      wall_partner_review_withdrawal: { Args: { _id: string; _paid: boolean; _tx?: string }; Returns: undefined }
+      wall_generate_daily_report: { Args: { _day?: string }; Returns: undefined }
+      wall_partner_overview: { Args: never; Returns: Json }
+      wall_partner_withdraw: { Args: { _tg: number; _channel: string; _address: string }; Returns: string }
+      wall_smart_notifications: { Args: never; Returns: Json }
+      wall_publish_user_task: { Args: { _tg: number; _payment_id: string; _title: string; _url: string }; Returns: string }
       adey_claim_ad: {
         Args: { p_session: string; p_tg: number }
         Returns: Json
