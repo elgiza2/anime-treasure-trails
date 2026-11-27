@@ -2,11 +2,10 @@ import { bt, type BotKey } from "@/lib/bot-i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import cover from "@/assets/brand/bot-start-cover.jpg?inline";
 
-const APP_URL = "https://t.me/micaxabot?startapp";
 const GROUP = "https://t.me/micahub";
 const COMMUNITY = "https://t.me/oraien";
 // The Mini App's published address; the admin page itself re-checks the admin role on every request.
-const ADMIN_ORIGIN = "https://anime-coin-adventure.lovable.app";
+const ADMIN_ORIGIN = "https://anime-treasure-trails.lovable.app";
 
 // Animated custom emoji from the owner's packs (falls back to the plain emoji if Telegram refuses).
 const e = (id: string, alt: string) => `<tg-emoji emoji-id="${id}">${alt}</tg-emoji>`;
@@ -120,7 +119,7 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
           // Premium animated emoji on each button; plain emoji kept for a fallback if Telegram refuses them.
           const btn = (icon: string, alt: string, text: string, url: string, style: string) => ({ text, alt, url, style, icon_custom_emoji_id: icon });
           const rows = [
-            [btn("5046752770854487087", "⚔️", bt(lang, "open"), APP_URL, "primary")],
+            [{ text: bt(lang, "open"), style: "primary", icon_custom_emoji_id: "5046752770854487087", web_app: { url: `${ADMIN_ORIGIN}/home` } }],
             [btn("5046769637191058547", "👥", bt(lang, "group"), GROUP, "success"), btn("4992560350982309130", "📢", bt(lang, "community"), COMMUNITY, "success")],
             [btn("5127459531378394661", "💎", bt(lang, "binance"), "https://www.binance.com/en/trade/ANIME_USDT", "danger")],
           ];

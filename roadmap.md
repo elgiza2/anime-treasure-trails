@@ -13,5 +13,5 @@
 - [x] Inner pages: static LEGO art headers, no image animations
 - [x] Animated emoji icons render empty (store items, tasks)
 - [x] Finish translations (locale entries for new Arabic text)
-- [ ] Publish app; point bot /start button to published URL
+- [x] Publish app; bot opens published app (start button + menu)
 - [x] New NFT art in anime LEGO style
