@@ -115,8 +115,8 @@
   --sidebar-ring: oklch(0.92 0.19 122);
 
   /* Soft clean Apple liquid-glass tokens */
-  --glass-bg: linear-gradient(155deg, oklch(0.22 0 0 / 0.56), oklch(0.11 0 0 / 0.4));
-  --glass-border: oklch(0.9 0.01 122 / 0.17);
+  --glass-bg: oklch(0.19 0 0);
+  --glass-border: oklch(1 0 0 / 0.04);
   --glass-highlight: oklch(1.0 0.01 122 / 0.22);
   --story-fade: linear-gradient(
     to bottom,
@@ -127,8 +127,8 @@
     var(--background) 100%
   );
   --gradient-cta: linear-gradient(135deg, oklch(0.92 0.19 122), oklch(0.92 0.19 122));
-  --shadow-cta: 0 12px 28px -8px oklch(0.92 0.19 122 / 0.58), inset 0 1px 0 oklch(1.0 0.01 122 / 0.38);
-  --shadow-glass: 0 18px 40px -18px oklch(0.06 0 0 / 0.72), inset 0 1px 0 var(--glass-highlight);
+  --shadow-cta: none;
+  --shadow-glass: none;
 }
 
 @layer base {
@@ -148,10 +148,7 @@
 
   body {
     background-color: var(--color-background);
-    background-image:
-      radial-gradient(56rem 34rem at 88% -6%, oklch(0.92 0.19 122 / 0.22), transparent 58%),
-      radial-gradient(52rem 36rem at 8% 28%, oklch(0.92 0.19 122 / 0.24), transparent 62%),
-      radial-gradient(42rem 28rem at 76% 96%, oklch(0.92 0.19 122 / 0.18), transparent 60%);
+    background-image: none;
     background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
@@ -164,7 +161,7 @@
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-glass);
-  backdrop-filter: blur(28px) saturate(190%);
+  
   transition: transform 280ms var(--ease-apple-spring), background 240ms var(--ease-apple-fluid), border-color 240ms var(--ease-apple-fluid), box-shadow 260ms var(--ease-apple-fluid);
 }
 
@@ -259,14 +256,14 @@
 
 /* ---------- Tasks page ---------- */
 :root {
-  --gradient-gold: linear-gradient(135deg, oklch(0.97 0.01 122), oklch(0.92 0.19 122) 52%, oklch(0.92 0.19 122));
+  --gradient-gold: linear-gradient(oklch(0.92 0.19 122), oklch(0.92 0.19 122));
   --gradient-bar: linear-gradient(90deg, oklch(0.92 0.19 122), oklch(0.92 0.19 122));
-  --card-surface: linear-gradient(155deg, oklch(0.20 0 0 / 0.62), oklch(0.10 0 0 / 0.46));
-  --tile-onchain: linear-gradient(160deg, oklch(0.92 0.19 122), oklch(0.26 0 0));
-  --tile-game: linear-gradient(160deg, oklch(0.92 0.19 122), oklch(0.28 0 0));
-  --tile-social: linear-gradient(160deg, oklch(0.92 0.19 122), oklch(0.28 0 0));
-  --tile-partners: linear-gradient(160deg, oklch(0.92 0.19 122), oklch(0.30 0 0));
-  --tile-gold: linear-gradient(160deg, oklch(0.92 0.19 122), oklch(0.92 0.19 122));
+  --card-surface: oklch(0.19 0 0);
+  --tile-onchain: var(--chip-purple);
+  --tile-game: var(--chip-teal);
+  --tile-social: var(--chip-pink);
+  --tile-partners: var(--chip-orange);
+  --tile-gold: var(--primary);
   --success: oklch(0.74 0.16 158);
   --hero-fade: linear-gradient(to bottom, oklch(0.06 0 0 / 0.16) 0%, oklch(0.06 0 0 / 0.56) 54%, var(--background) 100%);
 }
@@ -286,7 +283,7 @@
   background: var(--card-surface);
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-glass);
-  backdrop-filter: blur(30px) saturate(195%);
+  
   transition: transform 280ms var(--ease-apple-spring), border-color 240ms var(--ease-apple-fluid), box-shadow 260ms var(--ease-apple-fluid);
 }
 @utility hero-fade {
@@ -481,7 +478,7 @@
 /* Notifications: frosted pill with a coloured accent edge */
 .app-toast {
   background: linear-gradient(155deg, oklch(0.16 0 0 / 0.8), oklch(0.08 0 0 / 0.86));
-  backdrop-filter: blur(28px) saturate(190%);
+  
   border: 1px solid var(--glass-border);
   box-shadow: 0 16px 38px -12px oklch(0.06 0 0 / 0.74), inset 0 1px 0 oklch(1.0 0.01 122 / 0.24);
   --toast-accent: var(--accent);
@@ -503,13 +500,13 @@
   padding-top: var(--tg-safe-top, 0px);
   background: linear-gradient(180deg, oklch(0.07 0 0 / 0.78), oklch(0.07 0 0 / 0.44));
   border-bottom: 1px solid oklch(0.9 0.01 122 / 0.14);
-  backdrop-filter: blur(28px) saturate(190%);
+  
 }
 .app-bottom-nav {
   background: linear-gradient(180deg, oklch(1.0 0.01 122 / 0.13), oklch(1.0 0.01 122 / 0.055));
   border: 1px solid oklch(1.0 0.01 122 / 0.2);
   box-shadow: 0 20px 48px -14px oklch(0.06 0 0 / 0.68), inset 0 1px 0 oklch(1.0 0.01 122 / 0.3);
-  backdrop-filter: blur(28px) saturate(190%);
+  
 }
 .clean-player main { padding-top: var(--main-pt, 0px); }
 .surface-gold {
@@ -538,3 +535,25 @@
 }
 .clean-player main:not([class*="h-dvh"]):not([class*="h-[calc"]) { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
 .app-toolbar { min-height: calc(3.5rem + var(--tg-safe-top, 0px)); }
+
+/* ---------- Flat black design (Zapia-style) ---------- */
+:root {
+  --chip-lime: oklch(0.92 0.19 122);
+  --chip-purple: oklch(0.72 0.15 300);
+  --chip-teal: oklch(0.78 0.12 185);
+  --chip-beige: oklch(0.88 0.05 80);
+  --chip-orange: oklch(0.76 0.16 55);
+  --chip-pink: oklch(0.70 0.21 10);
+}
+@theme inline {
+  --color-chip-lime: var(--chip-lime);
+  --color-chip-purple: var(--chip-purple);
+  --color-chip-teal: var(--chip-teal);
+  --color-chip-beige: var(--chip-beige);
+  --color-chip-orange: var(--chip-orange);
+  --color-chip-pink: var(--chip-pink);
+}
+.app-toolbar { background: var(--background); border-bottom: 0; backdrop-filter: none; }
+.app-bottom-nav { background: var(--background); border-top: 1px solid oklch(1 0 0 / 0.08); box-shadow: none; backdrop-filter: none; }
+.surface-gold { background: oklch(0.19 0 0); border: 0; box-shadow: none; backdrop-filter: none; }
+h1, h2 { font-family: var(--font-display); letter-spacing: -0.01em; }

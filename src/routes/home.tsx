@@ -19,32 +19,41 @@ export const Route = createFileRoute("/home")({
 });
 
 const PAGES = [
-  { to: "/battle", label: "الحرب", sub: "قاتل واكسب", img: battle, big: true },
-  { to: "/tasks", label: "المهام", sub: "مكافآت يومية", img: tasks },
-  { to: "/heroes", label: "الأبطال", sub: "طوّر فريقك", img: heroes },
-  { to: "/raid", label: "العجلة", sub: "جرّب حظك", img: raid },
-  { to: "/squads", label: "التحالفات", sub: "انضم لفريق", img: squads },
-  { to: "/duels", label: "التحديات", sub: "واجه أصحابك", img: duels },
-  { to: "/tournament", label: "البطولة", sub: "ترتيب الأسبوع", img: tournament },
-  { to: "/store", label: "المتجر", sub: "باقات وعروض", img: store },
-  { to: "/nft", label: "NFT", sub: "مقتنياتك", img: nft },
-  { to: "/wallet", label: "المحفظة", sub: "رصيدك", img: wallet },
-  { to: "/partners", label: "الشركاء", sub: "اربح من قناتك", img: partners },
-  { to: "/profile", label: "الملف الشخصي", sub: "حسابك", img: profile },
+  { to: "/battle", label: "الحرب", sub: "قاتل واكسب", img: battle, chip: "bg-chip-lime" },
+  { to: "/tasks", label: "المهام", sub: "مكافآت يومية", img: tasks, chip: "bg-chip-purple" },
+  { to: "/heroes", label: "الأبطال", sub: "طوّر فريقك", img: heroes, chip: "bg-chip-teal" },
+  { to: "/raid", label: "العجلة", sub: "جرّب حظك", img: raid, chip: "bg-chip-beige" },
+  { to: "/squads", label: "التحالفات", sub: "انضم لفريق", img: squads, chip: "bg-chip-orange" },
+  { to: "/duels", label: "التحديات", sub: "واجه أصحابك", img: duels, chip: "bg-chip-pink" },
+  { to: "/tournament", label: "البطولة", sub: "ترتيب الأسبوع", img: tournament, chip: "bg-chip-lime" },
+  { to: "/store", label: "المتجر", sub: "باقات وعروض", img: store, chip: "bg-chip-purple" },
+  { to: "/nft", label: "NFT", sub: "مقتنياتك", img: nft, chip: "bg-chip-teal" },
+  { to: "/wallet", label: "المحفظة", sub: "رصيدك", img: wallet, chip: "bg-chip-beige" },
+  { to: "/partners", label: "الشركاء", sub: "اربح من قناتك", img: partners, chip: "bg-chip-orange" },
+  { to: "/profile", label: "الملف الشخصي", sub: "حسابك", img: profile, chip: "bg-chip-pink" },
 ] as const;
 
 function Home() {
+  const [first, ...rest] = PAGES;
   return (
-    <main dir="rtl" className="mx-auto max-w-md px-4 pt-4 pb-28">
-      <h1 className="mb-3 text-lg font-extrabold text-foreground">اختار وجهتك</h1>
+    <main dir="rtl" className="mx-auto max-w-md px-4 pt-6 pb-28">
+      <p className="text-xs font-bold tracking-[0.2em] text-muted-foreground">أفكار لك</p>
+      <h1 className="mt-1 mb-5 text-4xl leading-tight text-foreground">اختار وجهتك</h1>
+      <Link to={first.to} className="apple-press mb-3 flex items-center gap-4 overflow-hidden rounded-[2rem] bg-primary p-5 text-primary-foreground">
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-3xl leading-tight">{first.label}</span>
+          <span className="mt-1 block text-sm font-semibold opacity-75">{first.sub}</span>
+          <span className="mt-4 inline-block rounded-full bg-background px-5 py-2 text-sm font-bold text-foreground">ابدأ الآن</span>
+        </span>
+        <img src={first.img} alt="" className="size-24 shrink-0 rounded-3xl object-cover" />
+      </Link>
       <div className="grid grid-cols-2 gap-3">
-        {PAGES.map((p) => (
-          <Link key={p.to} to={p.to} className={`apple-press relative block overflow-hidden rounded-2xl ${"big" in p ? "col-span-2 aspect-[2/1]" : "aspect-square"}`}>
-            <img src={p.img} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
-            <span className="absolute inset-0 bg-linear-to-t from-background/90 via-background/20 to-transparent" />
-            <span className="absolute inset-x-3 bottom-3 text-foreground">
-              <span className="block text-lg font-extrabold leading-tight">{p.label}</span>
-              <span className="block text-xs text-foreground/75">{p.sub}</span>
+        {rest.map((p) => (
+          <Link key={p.to} to={p.to} className={`apple-press flex flex-col justify-between gap-6 rounded-[1.75rem] p-4 text-primary-foreground ${p.chip}`}>
+            <img src={p.img} alt="" loading="lazy" className="size-12 rounded-2xl object-cover" />
+            <span className="min-w-0">
+              <span className="block truncate font-display text-xl leading-tight">{p.label}</span>
+              <span className="block truncate text-xs font-semibold opacity-70">{p.sub}</span>
             </span>
           </Link>
         ))}
