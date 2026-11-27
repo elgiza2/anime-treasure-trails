@@ -7,4 +7,4 @@
 - [x] Register Telegram bot webhook to activate `/start` message
 - [x] Build 1 TON user task flow on Tasks page (pay 1 TON first, then ask for task name + link only, 1,000 users limit)
 - [x] Publish update announcement post to the Telegram channel
-- [ ] Ensure English is the default language and all new UI strings are cleanly translated for all user languages
+- [ ] Ensure English is the default language and all new UI strings are cleanly translated for all user languages- [ ] Bot /start fails: waiting for user to connect the old Supabase project (server key missing)
