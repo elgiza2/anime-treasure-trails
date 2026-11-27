@@ -14,6 +14,7 @@ import { Route as R101RouteImport } from './routes/101'
 import { Route as BattleRouteImport } from './routes/battle'
 import { Route as DuelsRouteImport } from './routes/duels'
 import { Route as HeroesRouteImport } from './routes/heroes'
+import { Route as HomeRouteImport } from './routes/home'
 import { Route as NftRouteImport } from './routes/nft'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as ProfileRouteImport } from './routes/profile'
@@ -54,6 +55,11 @@ const DuelsRoute = DuelsRouteImport.update({
 const HeroesRoute = HeroesRouteImport.update({
   id: '/heroes',
   path: '/heroes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NftRoute = NftRouteImport.update({
@@ -145,6 +151,7 @@ export interface FileRoutesByFullPath {
   '/battle': typeof BattleRoute
   '/duels': typeof DuelsRoute
   '/heroes': typeof HeroesRoute
+  '/home': typeof HomeRoute
   '/nft': typeof NftRoute
   '/partners': typeof PartnersRoute
   '/profile': typeof ProfileRoute
@@ -168,6 +175,7 @@ export interface FileRoutesByTo {
   '/battle': typeof BattleRoute
   '/duels': typeof DuelsRoute
   '/heroes': typeof HeroesRoute
+  '/home': typeof HomeRoute
   '/nft': typeof NftRoute
   '/partners': typeof PartnersRoute
   '/profile': typeof ProfileRoute
@@ -192,6 +200,7 @@ export interface FileRoutesById {
   '/battle': typeof BattleRoute
   '/duels': typeof DuelsRoute
   '/heroes': typeof HeroesRoute
+  '/home': typeof HomeRoute
   '/nft': typeof NftRoute
   '/partners': typeof PartnersRoute
   '/profile': typeof ProfileRoute
@@ -217,6 +226,7 @@ export interface FileRouteTypes {
     | '/battle'
     | '/duels'
     | '/heroes'
+    | '/home'
     | '/nft'
     | '/partners'
     | '/profile'
@@ -240,6 +250,7 @@ export interface FileRouteTypes {
     | '/battle'
     | '/duels'
     | '/heroes'
+    | '/home'
     | '/nft'
     | '/partners'
     | '/profile'
@@ -263,6 +274,7 @@ export interface FileRouteTypes {
     | '/battle'
     | '/duels'
     | '/heroes'
+    | '/home'
     | '/nft'
     | '/partners'
     | '/profile'
@@ -287,6 +299,7 @@ export interface RootRouteChildren {
   BattleRoute: typeof BattleRoute
   DuelsRoute: typeof DuelsRoute
   HeroesRoute: typeof HeroesRoute
+  HomeRoute: typeof HomeRoute
   NftRoute: typeof NftRoute
   PartnersRoute: typeof PartnersRoute
   ProfileRoute: typeof ProfileRoute
@@ -340,6 +353,13 @@ declare module '@tanstack/react-router' {
       path: '/heroes'
       fullPath: '/heroes'
       preLoaderRoute: typeof HeroesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/nft': {
@@ -463,6 +483,7 @@ const rootRouteChildren: RootRouteChildren = {
   BattleRoute: BattleRoute,
   DuelsRoute: DuelsRoute,
   HeroesRoute: HeroesRoute,
+  HomeRoute: HomeRoute,
   NftRoute: NftRoute,
   PartnersRoute: PartnersRoute,
   ProfileRoute: ProfileRoute,

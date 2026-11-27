@@ -201,7 +201,7 @@ export function StoryOnboarding({ onConnected }: { onConnected?: (address: strin
                 <span dir="ltr" className="font-medium text-foreground">{wallet}</span>
               </p>
               <Link
-                to="/tasks"
+                to="/home"
                 search={{}}
                 className="btn-cta flex h-14 w-full items-center justify-center gap-2 rounded-full font-display text-lg font-semibold transition-transform active:scale-[0.97]"
               >

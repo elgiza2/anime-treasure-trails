@@ -32,7 +32,7 @@ function Index() {
     let live = true;
     lastPageAsync().then((p) => {
       if (!live) return;
-      if (p) navigate({ to: p as "/tasks", replace: true });
+      if (p) navigate({ to: "/home", replace: true });
       else setChecked(true);
     });
     return () => { live = false; };

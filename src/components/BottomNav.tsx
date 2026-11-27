@@ -6,7 +6,7 @@ const ITEMS: readonly { to: string; label: string; emoji: EmojiName }[] = [
   { to: '/battle', label: 'الحرب', emoji: 'shields' },
   { to: '/heroes', label: 'الفريق', emoji: 'scout' },
   { to: '/tasks', label: 'المهام', emoji: 'sparkle' },
-  { to: '/raid', label: 'العجلة', emoji: 'orbit' },
+  { to: '/home', label: 'الرئيسية', emoji: 'orbit' },
   { to: '/wallet', label: 'المحفظة', emoji: 'wallet' },
 ] as const;
 
