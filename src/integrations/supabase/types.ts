@@ -14,1339 +14,395 @@ export type Database = {
   }
   public: {
     Tables: {
-      wall_boss_hits: {
-        Row: {
-          id: string
-          squad_id: string
-          week: string
-          tg_id: number
-          damage: number
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          id?: string
-          squad_id: string
-          week: string
-          tg_id: number
-          damage: number
-          created_at?: string
-          updated_at?: string
-        }
-        Update: {
-          id?: string
-          squad_id?: string
-          week?: string
-          tg_id?: number
-          damage?: number
-          created_at?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      wall_daily_reports: {
-        Row: {
-          day: string
-          adsgram_views: number
-          monetag_views: number
-          new_channels: number
-          new_users: number
-          partner_users: number
-          partner_earned_gram: number
-          paid_ton: number
-          adsgram_revenue_usd: number | null
-          monetag_revenue_usd: number | null
-          costs_usd: number | null
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          day: string
-          adsgram_views?: number
-          monetag_views?: number
-          new_channels?: number
-          new_users?: number
-          partner_users?: number
-          partner_earned_gram?: number
-          paid_ton?: number
-          adsgram_revenue_usd?: number | null
-          monetag_revenue_usd?: number | null
-          costs_usd?: number | null
-          created_at?: string
-          updated_at?: string
-        }
-        Update: {
-          day?: string
-          adsgram_views?: number
-          monetag_views?: number
-          new_channels?: number
-          new_users?: number
-          partner_users?: number
-          partner_earned_gram?: number
-          paid_ton?: number
-          adsgram_revenue_usd?: number | null
-          monetag_revenue_usd?: number | null
-          costs_usd?: number | null
-          created_at?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      wall_energy: {
-        Row: {
-          tg_id: number
-          energy: number
-          regenerated_at: string
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          tg_id: number
-          energy?: number
-          regenerated_at?: string
-          created_at?: string
-          updated_at?: string
-        }
-        Update: {
-          tg_id?: number
-          energy?: number
-          regenerated_at?: string
-          created_at?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      wall_friend_duels: {
-        Row: {
-          id: string
-          challenger: number
-          opponent: number | null
-          winner: number | null
-          stake: number
-          status: string
-          expires_at: string
-          avenged: boolean
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          id?: string
-          challenger: number
-          opponent?: number | null
-          winner?: number | null
-          stake?: number
-          status?: string
-          expires_at?: string
-          avenged?: boolean
-          created_at?: string
-          updated_at?: string
-        }
-        Update: {
-          id?: string
-          challenger?: number
-          opponent?: number | null
-          winner?: number | null
-          stake?: number
-          status?: string
-          expires_at?: string
-          avenged?: boolean
-          created_at?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      wall_game_ad_claims: {
-        Row: {
-          request_id: string
-          tg_id: number
-          benefit: string
-          result: Json
-          created_at: string
-        }
-        Insert: {
-          request_id: string
-          tg_id: number
-          benefit: string
-          result?: Json
-          created_at?: string
-        }
-        Update: {
-          request_id?: string
-          tg_id?: number
-          benefit?: string
-          result?: Json
-          created_at?: string
-        }
-        Relationships: []
-      }
-      wall_growth_claims: {
-        Row: {
-          request_id: string
-          tg_id: number
-          kind: string
-          result: Json | null
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          request_id: string
-          tg_id: number
-          kind: string
-          result?: Json | null
-          created_at?: string
-          updated_at?: string
-        }
-        Update: {
-          request_id?: string
-          tg_id?: number
-          kind?: string
-          result?: Json | null
-          created_at?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      wall_growth_state: {
-        Row: {
-          tg_id: number
-          chest_at: string | null
-          wallet_rewarded: boolean
-          referral_milestones: number
-          protection_until: string | null
-          boost_until: string | null
-          boss_strikes: number
-          notifications: boolean
-          notified_at: string | null
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          tg_id: number
-          chest_at?: string | null
-          wallet_rewarded?: boolean
-          referral_milestones?: number
-          protection_until?: string | null
-          boost_until?: string | null
-          boss_strikes?: number
-          notifications?: boolean
-          notified_at?: string | null
-          created_at?: string
-          updated_at?: string
-        }
-        Update: {
-          tg_id?: number
-          chest_at?: string | null
-          wallet_rewarded?: boolean
-          referral_milestones?: number
-          protection_until?: string | null
-          boost_until?: string | null
-          boss_strikes?: number
-          notifications?: boolean
-          notified_at?: string | null
-          created_at?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      wall_partner_acquisitions: {
-        Row: {
-          tg_id: number
-          channel_id: string
-          reward_gram: number
-          created_at: string
-        }
-        Insert: {
-          tg_id: number
-          channel_id: string
-          reward_gram?: number
-          created_at?: string
-        }
-        Update: {
-          tg_id?: number
-          channel_id?: string
-          reward_gram?: number
-          created_at?: string
-        }
-        Relationships: []
-      }
-      wall_partner_channels: {
-        Row: {
-          id: string
-          chat_id: number
-          owner_tg: number
-          title: string
-          username: string | null
-          status: string
-          started_at: string
-          joined_users: number
-          earned_gram: number
-          balance_gram: number
-          last_withdrawal_at: string | null
-          last_post_at: string | null
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          id?: string
-          chat_id: number
-          owner_tg: number
-          title: string
-          username?: string | null
-          status?: string
-          started_at?: string
-          joined_users?: number
-          earned_gram?: number
-          balance_gram?: number
-          last_withdrawal_at?: string | null
-          last_post_at?: string | null
-          created_at?: string
-          updated_at?: string
-        }
-        Update: {
-          id?: string
-          chat_id?: number
-          owner_tg?: number
-          title?: string
-          username?: string | null
-          status?: string
-          started_at?: string
-          joined_users?: number
-          earned_gram?: number
-          balance_gram?: number
-          last_withdrawal_at?: string | null
-          last_post_at?: string | null
-          created_at?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      wall_partner_posts: {
-        Row: {
-          channel_id: string
-          slot: string
-          status: string
-          message_id: number | null
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          channel_id: string
-          slot: string
-          status?: string
-          message_id?: number | null
-          created_at?: string
-          updated_at?: string
-        }
-        Update: {
-          channel_id?: string
-          slot?: string
-          status?: string
-          message_id?: number | null
-          created_at?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      wall_partner_withdrawals: {
-        Row: {
-          id: string
-          channel_id: string
-          owner_tg: number
-          amount_gram: number
-          address: string
-          status: string
-          tx_hash: string | null
-          reviewed_at: string | null
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          id?: string
-          channel_id: string
-          owner_tg: number
-          amount_gram: number
-          address: string
-          status?: string
-          tx_hash?: string | null
-          reviewed_at?: string | null
-          created_at?: string
-          updated_at?: string
-        }
-        Update: {
-          id?: string
-          channel_id?: string
-          owner_tg?: number
-          amount_gram?: number
-          address?: string
-          status?: string
-          tx_hash?: string | null
-          reviewed_at?: string | null
-          created_at?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      wall_squad_bosses: {
-        Row: {
-          squad_id: string
-          week: string
-          hp: number
-          defeated_at: string | null
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          squad_id: string
-          week: string
-          hp?: number
-          defeated_at?: string | null
-          created_at?: string
-          updated_at?: string
-        }
-        Update: {
-          squad_id?: string
-          week?: string
-          hp?: number
-          defeated_at?: string | null
-          created_at?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      wall_squad_contributions: {
-        Row: {
-          squad_id: string
-          week: string
-          tg_id: number
-          points: number
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          squad_id: string
-          week: string
-          tg_id: number
-          points?: number
-          created_at?: string
-          updated_at?: string
-        }
-        Update: {
-          squad_id?: string
-          week?: string
-          tg_id?: number
-          points?: number
-          created_at?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      wall_squad_members: {
-        Row: {
-          tg_id: number
-          squad_id: string
-          created_at: string
-        }
-        Insert: {
-          tg_id: number
-          squad_id: string
-          created_at?: string
-        }
-        Update: {
-          tg_id?: number
-          squad_id?: string
-          created_at?: string
-        }
-        Relationships: []
-      }
-      wall_squad_payouts: {
-        Row: {
-          squad_id: string
-          week: string
-          tg_id: number
-          amount: number
-          created_at: string
-        }
-        Insert: {
-          squad_id: string
-          week: string
-          tg_id: number
-          amount: number
-          created_at?: string
-        }
-        Update: {
-          squad_id?: string
-          week?: string
-          tg_id?: number
-          amount?: number
-          created_at?: string
-        }
-        Relationships: []
-      }
-      wall_squad_scores: {
-        Row: {
-          squad_id: string
-          week: string
-          points: number
-          ads: number
-          referrals: number
-          created_at: string
-          updated_at: string
-          rank: number | null
-          prize_gram: number
-        }
-        Insert: {
-          squad_id: string
-          week: string
-          points?: number
-          ads?: number
-          referrals?: number
-          created_at?: string
-          updated_at?: string
-          rank?: number | null
-          prize_gram?: number
-        }
-        Update: {
-          squad_id?: string
-          week?: string
-          points?: number
-          ads?: number
-          referrals?: number
-          created_at?: string
-          updated_at?: string
-          rank?: number | null
-          prize_gram?: number
-        }
-        Relationships: []
-      }
-      wall_squad_weeks: {
-        Row: {
-          week: string
-          prize_pool: number
-          settled_at: string
-          created_at: string
-        }
-        Insert: {
-          week: string
-          prize_pool?: number
-          settled_at?: string
-          created_at?: string
-        }
-        Update: {
-          week?: string
-          prize_pool?: number
-          settled_at?: string
-          created_at?: string
-        }
-        Relationships: []
-      }
-      wall_squads: {
-        Row: {
-          id: string
-          name: string
-          emblem: string
-          captain: number
-          created_at: string
-          updated_at: string
-          member_count: number
-        }
-        Insert: {
-          id?: string
-          name: string
-          emblem?: string
-          captain: number
-          created_at?: string
-          updated_at?: string
-          member_count?: number
-        }
-        Update: {
-          id?: string
-          name?: string
-          emblem?: string
-          captain?: number
-          created_at?: string
-          updated_at?: string
-          member_count?: number
-        }
-        Relationships: []
-      }
-      wall_tournament_entries: {
-        Row: {
-          tournament_id: string
-          tg_id: number
-          points: number
-          ads_count: number
-          referrals_count: number
-          prize_gram: number
-          final_rank: number | null
-          updated_at: string
-        }
-        Insert: {
-          tournament_id: string
-          tg_id: number
-          points?: number
-          ads_count?: number
-          referrals_count?: number
-          prize_gram?: number
-          final_rank?: number | null
-          updated_at?: string
-        }
-        Update: {
-          tournament_id?: string
-          tg_id?: number
-          points?: number
-          ads_count?: number
-          referrals_count?: number
-          prize_gram?: number
-          final_rank?: number | null
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      wall_tournaments: {
-        Row: {
-          id: string
-          round_number: number
-          starts_at: string
-          ends_at: string
-          prize_pool: number
-          status: string
-          settled_at: string | null
-          created_at: string
-        }
-        Insert: {
-          id?: string
-          round_number: number
-          starts_at?: string
-          ends_at?: string
-          prize_pool?: number
-          status?: string
-          settled_at?: string | null
-          created_at?: string
-        }
-        Update: {
-          id?: string
-          round_number?: number
-          starts_at?: string
-          ends_at?: string
-          prize_pool?: number
-          status?: string
-          settled_at?: string | null
-          created_at?: string
-        }
-        Relationships: []
-      }
-      adey_ad_sessions: {
-        Row: {
-          claimed: boolean
-          created_at: string
-          id: string
-          network: string
-          tg_id: number
-        }
-        Insert: {
-          claimed?: boolean
-          created_at?: string
-          id?: string
-          network?: string
-          tg_id: number
-        }
-        Update: {
-          claimed?: boolean
-          created_at?: string
-          id?: string
-          network?: string
-          tg_id?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "adey_ad_sessions_tg_id_fkey"
-            columns: ["tg_id"]
-            isOneToOne: false
-            referencedRelation: "adey_users"
-            referencedColumns: ["tg_id"]
-          },
-        ]
-      }
-      adey_ad_views: {
+      ad_events: {
         Row: {
           created_at: string
           id: number
-          network: string
-          reward: number
-          tg_id: number
+          purpose: string
+          user_id: number
         }
         Insert: {
           created_at?: string
           id?: number
-          network: string
-          reward: number
-          tg_id: number
+          purpose: string
+          user_id: number
         }
         Update: {
           created_at?: string
           id?: number
-          network?: string
-          reward?: number
-          tg_id?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "adey_ad_views_tg_id_fkey"
-            columns: ["tg_id"]
-            isOneToOne: false
-            referencedRelation: "adey_users"
-            referencedColumns: ["tg_id"]
-          },
-        ]
-      }
-      adey_bot_sessions: {
-        Row: {
-          data: Json
-          flow: string
-          step: string
-          tg_id: number
-          updated_at: string
-        }
-        Insert: {
-          data?: Json
-          flow: string
-          step: string
-          tg_id: number
-          updated_at?: string
-        }
-        Update: {
-          data?: Json
-          flow?: string
-          step?: string
-          tg_id?: number
-          updated_at?: string
+          purpose?: string
+          user_id?: number
         }
         Relationships: []
       }
-      adey_channel_posts: {
+      admins: {
         Row: {
-          button_text: string
-          created_at: string
-          id: string
-          is_active: boolean
-          last_posted_at: string | null
-          text: string
-        }
-        Insert: {
-          button_text?: string
-          created_at?: string
-          id?: string
-          is_active?: boolean
-          last_posted_at?: string | null
-          text: string
-        }
-        Update: {
-          button_text?: string
-          created_at?: string
-          id?: string
-          is_active?: boolean
-          last_posted_at?: string | null
-          text?: string
-        }
-        Relationships: []
-      }
-      adey_config: {
-        Row: {
-          ad_reward: number
-          admin_ids: number[]
-          admin_usernames: string[]
-          adsgram_block_id: string
-          adsgram_enabled: boolean
-          adsgram_reward: number
-          bot_username: string
-          channel_id: string
-          channel_url: string
-          contest_ads_prizes: number[]
-          contest_refs_prizes: number[]
-          daily_notification: string
-          id: number
-          min_withdraw: number
-          monetag_zone: string
-          referral_bonus: number
-          referral_percent: number
-          updated_at: string
-          verify_fee: number
-          verify_reward: number
-          verify_wallet: string
-        }
-        Insert: {
-          ad_reward?: number
-          admin_ids?: number[]
-          admin_usernames?: string[]
-          adsgram_block_id?: string
-          adsgram_enabled?: boolean
-          adsgram_reward?: number
-          bot_username?: string
-          channel_id?: string
-          channel_url?: string
-          contest_ads_prizes?: number[]
-          contest_refs_prizes?: number[]
-          daily_notification?: string
-          id?: number
-          min_withdraw?: number
-          monetag_zone?: string
-          referral_bonus?: number
-          referral_percent?: number
-          updated_at?: string
-          verify_fee?: number
-          verify_reward?: number
-          verify_wallet?: string
-        }
-        Update: {
-          ad_reward?: number
-          admin_ids?: number[]
-          admin_usernames?: string[]
-          adsgram_block_id?: string
-          adsgram_enabled?: boolean
-          adsgram_reward?: number
-          bot_username?: string
-          channel_id?: string
-          channel_url?: string
-          contest_ads_prizes?: number[]
-          contest_refs_prizes?: number[]
-          daily_notification?: string
-          id?: number
-          min_withdraw?: number
-          monetag_zone?: string
-          referral_bonus?: number
-          referral_percent?: number
-          updated_at?: string
-          verify_fee?: number
-          verify_reward?: number
-          verify_wallet?: string
-        }
-        Relationships: []
-      }
-      adey_contest_winners: {
-        Row: {
-          contest: string
-          created_at: string
-          day: string
-          id: number
-          prize: number
-          rank: number
-          score: number
-          tg_id: number
-        }
-        Insert: {
-          contest: string
-          created_at?: string
-          day: string
-          id?: number
-          prize: number
-          rank: number
-          score: number
-          tg_id: number
-        }
-        Update: {
-          contest?: string
-          created_at?: string
-          day?: string
-          id?: number
-          prize?: number
-          rank?: number
-          score?: number
-          tg_id?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "adey_contest_winners_tg_id_fkey"
-            columns: ["tg_id"]
-            isOneToOne: false
-            referencedRelation: "adey_users"
-            referencedColumns: ["tg_id"]
-          },
-        ]
-      }
-      adey_jobs: {
-        Row: {
-          created_at: string
-          cursor: number
-          done: boolean
-          key: string
-          payload: string
-          sent: number
-          updated_at: string
-        }
-        Insert: {
-          created_at?: string
-          cursor?: number
-          done?: boolean
-          key: string
-          payload?: string
-          sent?: number
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          cursor?: number
-          done?: boolean
-          key?: string
-          payload?: string
-          sent?: number
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      adey_ledger: {
-        Row: {
-          amount: number
-          created_at: string
-          id: number
-          kind: string
-          ref: string | null
-          tg_id: number
-        }
-        Insert: {
-          amount: number
-          created_at?: string
-          id?: number
-          kind: string
-          ref?: string | null
-          tg_id: number
-        }
-        Update: {
-          amount?: number
-          created_at?: string
-          id?: number
-          kind?: string
-          ref?: string | null
-          tg_id?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "adey_ledger_tg_id_fkey"
-            columns: ["tg_id"]
-            isOneToOne: false
-            referencedRelation: "adey_users"
-            referencedColumns: ["tg_id"]
-          },
-        ]
-      }
-      adey_referrals: {
-        Row: {
-          created_at: string
-          referred_id: number
-          referrer_id: number
-        }
-        Insert: {
-          created_at?: string
-          referred_id: number
-          referrer_id: number
-        }
-        Update: {
-          created_at?: string
-          referred_id?: number
-          referrer_id?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "adey_referrals_referred_id_fkey"
-            columns: ["referred_id"]
-            isOneToOne: true
-            referencedRelation: "adey_users"
-            referencedColumns: ["tg_id"]
-          },
-          {
-            foreignKeyName: "adey_referrals_referrer_id_fkey"
-            columns: ["referrer_id"]
-            isOneToOne: false
-            referencedRelation: "adey_users"
-            referencedColumns: ["tg_id"]
-          },
-        ]
-      }
-      adey_task_completions: {
-        Row: {
-          created_at: string
-          task_id: string
-          tg_id: number
-        }
-        Insert: {
-          created_at?: string
-          task_id: string
-          tg_id: number
-        }
-        Update: {
-          created_at?: string
-          task_id?: string
-          tg_id?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "adey_task_completions_task_id_fkey"
-            columns: ["task_id"]
-            isOneToOne: false
-            referencedRelation: "adey_tasks"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "adey_task_completions_tg_id_fkey"
-            columns: ["tg_id"]
-            isOneToOne: false
-            referencedRelation: "adey_users"
-            referencedColumns: ["tg_id"]
-          },
-        ]
-      }
-      adey_tasks: {
-        Row: {
-          chat_id: string
-          created_at: string
-          description: string
-          icon: string
-          id: string
-          is_active: boolean
-          kind: string
-          reward: number
-          sort: number
-          title: string
-          url: string
-        }
-        Insert: {
-          chat_id?: string
-          created_at?: string
-          description?: string
-          icon?: string
-          id?: string
-          is_active?: boolean
-          kind?: string
-          reward?: number
-          sort?: number
-          title: string
-          url?: string
-        }
-        Update: {
-          chat_id?: string
-          created_at?: string
-          description?: string
-          icon?: string
-          id?: string
-          is_active?: boolean
-          kind?: string
-          reward?: number
-          sort?: number
-          title?: string
-          url?: string
-        }
-        Relationships: []
-      }
-      adey_users: {
-        Row: {
-          ads_watched: number
-          balance: number
-          can_notify: boolean
-          created_at: string
-          first_name: string | null
-          is_banned: boolean
-          is_verified: boolean
-          joined_channel: boolean
-          language: string | null
-          last_name: string | null
-          last_seen_at: string
-          onboarded: boolean
-          photo_url: string | null
-          referral_count: number
-          referral_counted: boolean
-          referral_earnings: number
-          referrer_id: number | null
-          tg_id: number
-          total_earned: number
-          username: string | null
-          verified_at: string | null
-          wallet_address: string | null
-        }
-        Insert: {
-          ads_watched?: number
-          balance?: number
-          can_notify?: boolean
-          created_at?: string
-          first_name?: string | null
-          is_banned?: boolean
-          is_verified?: boolean
-          joined_channel?: boolean
-          language?: string | null
-          last_name?: string | null
-          last_seen_at?: string
-          onboarded?: boolean
-          photo_url?: string | null
-          referral_count?: number
-          referral_counted?: boolean
-          referral_earnings?: number
-          referrer_id?: number | null
-          tg_id: number
-          total_earned?: number
-          username?: string | null
-          verified_at?: string | null
-          wallet_address?: string | null
-        }
-        Update: {
-          ads_watched?: number
-          balance?: number
-          can_notify?: boolean
-          created_at?: string
-          first_name?: string | null
-          is_banned?: boolean
-          is_verified?: boolean
-          joined_channel?: boolean
-          language?: string | null
-          last_name?: string | null
-          last_seen_at?: string
-          onboarded?: boolean
-          photo_url?: string | null
-          referral_count?: number
-          referral_counted?: boolean
-          referral_earnings?: number
-          referrer_id?: number | null
-          tg_id?: number
-          total_earned?: number
-          username?: string | null
-          verified_at?: string | null
-          wallet_address?: string | null
-        }
-        Relationships: []
-      }
-      adey_verifications: {
-        Row: {
-          created_at: string
-          id: string
-          note: string
-          reviewed_at: string | null
-          status: string
-          tg_id: number
-          tx_hash: string | null
-          wallet: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          note?: string
-          reviewed_at?: string | null
-          status?: string
-          tg_id: number
-          tx_hash?: string | null
-          wallet?: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          note?: string
-          reviewed_at?: string | null
-          status?: string
-          tg_id?: number
-          tx_hash?: string | null
-          wallet?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "adey_verifications_tg_id_fkey"
-            columns: ["tg_id"]
-            isOneToOne: false
-            referencedRelation: "adey_users"
-            referencedColumns: ["tg_id"]
-          },
-        ]
-      }
-      adey_withdrawals: {
-        Row: {
-          amount: number
-          created_at: string
-          id: string
-          processed_at: string | null
-          status: string
-          tg_id: number
-          tx_hash: string
-          wallet_address: string
-        }
-        Insert: {
-          amount: number
-          created_at?: string
-          id?: string
-          processed_at?: string | null
-          status?: string
-          tg_id: number
-          tx_hash?: string
-          wallet_address: string
-        }
-        Update: {
-          amount?: number
-          created_at?: string
-          id?: string
-          processed_at?: string | null
-          status?: string
-          tg_id?: number
-          tx_hash?: string
-          wallet_address?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "adey_withdrawals_tg_id_fkey"
-            columns: ["tg_id"]
-            isOneToOne: false
-            referencedRelation: "adey_users"
-            referencedColumns: ["tg_id"]
-          },
-        ]
-      }
-      ai_events: {
-        Row: {
-          created_at: string
-          id: string
-          kind: string
-          model: string | null
-          run_id: string | null
-          tokens: number | null
-          user_id: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          kind?: string
-          model?: string | null
-          run_id?: string | null
-          tokens?: number | null
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          kind?: string
-          model?: string | null
-          run_id?: string | null
-          tokens?: number | null
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "ai_events_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      ai_usage: {
-        Row: {
-          actions: number
-          period: string
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          actions?: number
-          period: string
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          actions?: number
-          period?: string
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "ai_usage_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      app_connections: {
-        Row: {
-          created_at: string
-          email: string | null
-          external_account_id: string | null
-          id: string
-          meta: Json
-          provider: string
-          status: string
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          created_at?: string
-          email?: string | null
-          external_account_id?: string | null
-          id?: string
-          meta?: Json
-          provider: string
-          status?: string
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          email?: string | null
-          external_account_id?: string | null
-          id?: string
-          meta?: Json
-          provider?: string
-          status?: string
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "app_connections_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      bg_ad_daily: {
-        Row: {
-          count: number
-          day: string
-          telegram_id: number
-        }
-        Insert: {
-          count?: number
-          day: string
-          telegram_id: number
-        }
-        Update: {
-          count?: number
-          day?: string
-          telegram_id?: number
-        }
-        Relationships: []
-      }
-      bg_admins: {
-        Row: {
-          added_by: string | null
           created_at: string
           role: string
-          telegram_id: number | null
           username: string
         }
         Insert: {
-          added_by?: string | null
-          created_at?: string
-          role: string
-          telegram_id?: number | null
-          username: string
-        }
-        Update: {
-          added_by?: string | null
           created_at?: string
           role?: string
-          telegram_id?: number | null
+          username: string
+        }
+        Update: {
+          created_at?: string
+          role?: string
           username?: string
         }
         Relationships: []
       }
-      bg_config: {
+      clau_ad_views: {
+        Row: {
+          completed_at: string | null
+          id: string
+          placement: string
+          started_at: string
+          tg_id: number
+          used_at: string | null
+        }
+        Insert: {
+          completed_at?: string | null
+          id?: string
+          placement: string
+          started_at?: string
+          tg_id: number
+          used_at?: string | null
+        }
+        Update: {
+          completed_at?: string | null
+          id?: string
+          placement?: string
+          started_at?: string
+          tg_id?: number
+          used_at?: string | null
+        }
+        Relationships: []
+      }
+      clau_admins: {
+        Row: {
+          added_by: string | null
+          created_at: string
+          id: string
+          role: string
+          tg_id: number | null
+          username: string
+        }
+        Insert: {
+          added_by?: string | null
+          created_at?: string
+          id?: string
+          role?: string
+          tg_id?: number | null
+          username: string
+        }
+        Update: {
+          added_by?: string | null
+          created_at?: string
+          id?: string
+          role?: string
+          tg_id?: number | null
+          username?: string
+        }
+        Relationships: []
+      }
+      clau_bonus_offers: {
+        Row: {
+          amount: number
+          created_at: string
+          expires_at: string
+          id: string
+          source: string
+          tg_id: number
+          used_at: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          expires_at?: string
+          id?: string
+          source: string
+          tg_id: number
+          used_at?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          expires_at?: string
+          id?: string
+          source?: string
+          tg_id?: number
+          used_at?: string | null
+        }
+        Relationships: []
+      }
+      clau_broadcasts: {
+        Row: {
+          created_at: string
+          cursor: number
+          done: boolean
+          failed: number
+          gift_id: string | null
+          id: string
+          key: string
+          kind: string
+          locked_until: string | null
+          photo_url: string | null
+          sent: number
+          text: string
+        }
+        Insert: {
+          created_at?: string
+          cursor?: number
+          done?: boolean
+          failed?: number
+          gift_id?: string | null
+          id?: string
+          key: string
+          kind?: string
+          locked_until?: string | null
+          photo_url?: string | null
+          sent?: number
+          text: string
+        }
+        Update: {
+          created_at?: string
+          cursor?: number
+          done?: boolean
+          failed?: number
+          gift_id?: string | null
+          id?: string
+          key?: string
+          kind?: string
+          locked_until?: string | null
+          photo_url?: string | null
+          sent?: number
+          text?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clau_broadcasts_gift_id_fkey"
+            columns: ["gift_id"]
+            isOneToOne: false
+            referencedRelation: "clau_gifts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clau_game_sessions: {
+        Row: {
+          finished_at: string | null
+          game: string
+          id: string
+          reward: number | null
+          score: number | null
+          started_at: string
+          tg_id: number
+        }
+        Insert: {
+          finished_at?: string | null
+          game: string
+          id?: string
+          reward?: number | null
+          score?: number | null
+          started_at?: string
+          tg_id: number
+        }
+        Update: {
+          finished_at?: string | null
+          game?: string
+          id?: string
+          reward?: number | null
+          score?: number | null
+          started_at?: string
+          tg_id?: number
+        }
+        Relationships: []
+      }
+      clau_gift_claims: {
+        Row: {
+          created_at: string
+          gift_id: string
+          tg_id: number
+        }
+        Insert: {
+          created_at?: string
+          gift_id: string
+          tg_id: number
+        }
+        Update: {
+          created_at?: string
+          gift_id?: string
+          tg_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clau_gift_claims_gift_id_fkey"
+            columns: ["gift_id"]
+            isOneToOne: false
+            referencedRelation: "clau_gifts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clau_gifts: {
+        Row: {
+          amount: number
+          claims: number
+          created_at: string
+          expires_at: string
+          id: string
+          max_claims: number | null
+          title: string
+        }
+        Insert: {
+          amount: number
+          claims?: number
+          created_at?: string
+          expires_at?: string
+          id?: string
+          max_claims?: number | null
+          title?: string
+        }
+        Update: {
+          amount?: number
+          claims?: number
+          created_at?: string
+          expires_at?: string
+          id?: string
+          max_claims?: number | null
+          title?: string
+        }
+        Relationships: []
+      }
+      clau_jobs: {
+        Row: {
+          key: string
+          last_run_at: string
+        }
+        Insert: {
+          key: string
+          last_run_at?: string
+        }
+        Update: {
+          key?: string
+          last_run_at?: string
+        }
+        Relationships: []
+      }
+      clau_news: {
+        Row: {
+          id: string
+          message_id: number | null
+          posted_at: string
+          slot: string
+          text: string
+        }
+        Insert: {
+          id?: string
+          message_id?: number | null
+          posted_at?: string
+          slot: string
+          text: string
+        }
+        Update: {
+          id?: string
+          message_id?: number | null
+          posted_at?: string
+          slot?: string
+          text?: string
+        }
+        Relationships: []
+      }
+      clau_payments: {
+        Row: {
+          amount_nano: number
+          confirmed_at: string | null
+          created_at: string
+          expires_at: string
+          id: string
+          kind: string
+          memo: string
+          ref_id: string | null
+          result: Json | null
+          sender: string | null
+          status: string
+          tg_id: number
+          tx_hash: string | null
+        }
+        Insert: {
+          amount_nano: number
+          confirmed_at?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          kind?: string
+          memo: string
+          ref_id?: string | null
+          result?: Json | null
+          sender?: string | null
+          status?: string
+          tg_id: number
+          tx_hash?: string | null
+        }
+        Update: {
+          amount_nano?: number
+          confirmed_at?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          kind?: string
+          memo?: string
+          ref_id?: string | null
+          result?: Json | null
+          sender?: string | null
+          status?: string
+          tg_id?: number
+          tx_hash?: string | null
+        }
+        Relationships: []
+      }
+      clau_servers: {
+        Row: {
+          active: boolean
+          created_at: string
+          duration_days: number
+          hue: number
+          id: string
+          name: string
+          price_ton: number
+          rate_per_hour: number
+          slug: string
+          sort: number
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          duration_days?: number
+          hue?: number
+          id?: string
+          name: string
+          price_ton: number
+          rate_per_hour: number
+          slug: string
+          sort?: number
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          duration_days?: number
+          hue?: number
+          id?: string
+          name?: string
+          price_ton?: number
+          rate_per_hour?: number
+          slug?: string
+          sort?: number
+        }
+        Relationships: []
+      }
+      clau_settings: {
         Row: {
           key: string
           updated_at: string
@@ -1364,96 +420,422 @@ export type Database = {
         }
         Relationships: []
       }
-      bg_contest_payouts: {
+      clau_task_claims: {
         Row: {
-          created_at: string
-          currency: string
-          day: string
-          invites: number
-          prize: number
-          rank: number
-          telegram_id: number
+          claimed_at: string | null
+          started_at: string
+          status: string
+          task_id: string
+          tg_id: number
         }
         Insert: {
-          created_at?: string
-          currency?: string
-          day: string
-          invites: number
-          prize: number
-          rank: number
-          telegram_id: number
+          claimed_at?: string | null
+          started_at?: string
+          status?: string
+          task_id: string
+          tg_id: number
         }
         Update: {
-          created_at?: string
-          currency?: string
-          day?: string
-          invites?: number
-          prize?: number
-          rank?: number
-          telegram_id?: number
+          claimed_at?: string | null
+          started_at?: string
+          status?: string
+          task_id?: string
+          tg_id?: number
         }
         Relationships: [
           {
-            foreignKeyName: "bg_contest_payouts_telegram_id_fkey"
-            columns: ["telegram_id"]
+            foreignKeyName: "clau_task_claims_task_id_fkey"
+            columns: ["task_id"]
             isOneToOne: false
-            referencedRelation: "bg_players"
-            referencedColumns: ["telegram_id"]
-          },
-        ]
-      }
-      bg_gift_claims: {
-        Row: {
-          claimed_at: string
-          gift_id: string
-          telegram_id: number
-        }
-        Insert: {
-          claimed_at?: string
-          gift_id: string
-          telegram_id: number
-        }
-        Update: {
-          claimed_at?: string
-          gift_id?: string
-          telegram_id?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "bg_gift_claims_gift_id_fkey"
-            columns: ["gift_id"]
-            isOneToOne: false
-            referencedRelation: "bg_gifts"
+            referencedRelation: "clau_tasks"
             referencedColumns: ["id"]
           },
         ]
       }
-      bg_gifts: {
+      clau_tasks: {
         Row: {
-          amount: number
+          active: boolean
+          chat_id: string | null
           created_at: string
-          expires_at: string
+          created_by: string | null
+          description: string | null
           id: string
+          kind: string
+          reward: number
+          sort: number
+          target: number
           title: string
+          url: string | null
         }
         Insert: {
-          amount: number
+          active?: boolean
+          chat_id?: string | null
           created_at?: string
-          expires_at?: string
+          created_by?: string | null
+          description?: string | null
           id?: string
+          kind?: string
+          reward?: number
+          sort?: number
+          target?: number
           title: string
+          url?: string | null
         }
         Update: {
-          amount?: number
+          active?: boolean
+          chat_id?: string | null
           created_at?: string
-          expires_at?: string
+          created_by?: string | null
+          description?: string | null
           id?: string
+          kind?: string
+          reward?: number
+          sort?: number
+          target?: number
           title?: string
+          url?: string | null
         }
         Relationships: []
       }
-      bg_jobs: {
+      clau_user_servers: {
         Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          payment_id: string | null
+          rate_per_hour: number
+          server_id: string
+          tg_id: number
+        }
+        Insert: {
+          created_at?: string
+          expires_at: string
+          id?: string
+          payment_id?: string | null
+          rate_per_hour: number
+          server_id: string
+          tg_id: number
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          payment_id?: string | null
+          rate_per_hour?: number
+          server_id?: string
+          tg_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clau_user_servers_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: true
+            referencedRelation: "clau_payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clau_user_servers_server_id_fkey"
+            columns: ["server_id"]
+            isOneToOne: false
+            referencedRelation: "clau_servers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clau_users: {
+        Row: {
+          ads_date: string | null
+          ads_today: number
+          ads_total: number
+          balance: number
+          bonus_date: string | null
+          boost_from: string | null
+          boost_until: string | null
+          boosts_today: number
+          bot_blocked: boolean
+          boxes_today: number
+          created_at: string
+          doubles_today: number
+          first_name: string | null
+          free_spin_used: boolean
+          games_date: string | null
+          games_today: number
+          games_total: number
+          is_banned: boolean
+          last_ad_at: string | null
+          last_seen: string
+          mining_ends_at: string | null
+          mining_last_tick: string | null
+          mining_pending: number
+          mining_rate: number
+          mining_started_at: string | null
+          photo_url: string | null
+          ref_count: number
+          ref_earned: number
+          referrer_id: number | null
+          spins_today: number
+          started_bot: boolean
+          streak: number
+          streak_date: string | null
+          streak_lost: number
+          streak_lost_at: string | null
+          tg_id: number
+          total_mined: number
+          username: string | null
+          vip_until: string | null
+          wallet_address: string | null
+        }
+        Insert: {
+          ads_date?: string | null
+          ads_today?: number
+          ads_total?: number
+          balance?: number
+          bonus_date?: string | null
+          boost_from?: string | null
+          boost_until?: string | null
+          boosts_today?: number
+          bot_blocked?: boolean
+          boxes_today?: number
+          created_at?: string
+          doubles_today?: number
+          first_name?: string | null
+          free_spin_used?: boolean
+          games_date?: string | null
+          games_today?: number
+          games_total?: number
+          is_banned?: boolean
+          last_ad_at?: string | null
+          last_seen?: string
+          mining_ends_at?: string | null
+          mining_last_tick?: string | null
+          mining_pending?: number
+          mining_rate?: number
+          mining_started_at?: string | null
+          photo_url?: string | null
+          ref_count?: number
+          ref_earned?: number
+          referrer_id?: number | null
+          spins_today?: number
+          started_bot?: boolean
+          streak?: number
+          streak_date?: string | null
+          streak_lost?: number
+          streak_lost_at?: string | null
+          tg_id: number
+          total_mined?: number
+          username?: string | null
+          vip_until?: string | null
+          wallet_address?: string | null
+        }
+        Update: {
+          ads_date?: string | null
+          ads_today?: number
+          ads_total?: number
+          balance?: number
+          bonus_date?: string | null
+          boost_from?: string | null
+          boost_until?: string | null
+          boosts_today?: number
+          bot_blocked?: boolean
+          boxes_today?: number
+          created_at?: string
+          doubles_today?: number
+          first_name?: string | null
+          free_spin_used?: boolean
+          games_date?: string | null
+          games_today?: number
+          games_total?: number
+          is_banned?: boolean
+          last_ad_at?: string | null
+          last_seen?: string
+          mining_ends_at?: string | null
+          mining_last_tick?: string | null
+          mining_pending?: number
+          mining_rate?: number
+          mining_started_at?: string | null
+          photo_url?: string | null
+          ref_count?: number
+          ref_earned?: number
+          referrer_id?: number | null
+          spins_today?: number
+          started_bot?: boolean
+          streak?: number
+          streak_date?: string | null
+          streak_lost?: number
+          streak_lost_at?: string | null
+          tg_id?: number
+          total_mined?: number
+          username?: string | null
+          vip_until?: string | null
+          wallet_address?: string | null
+        }
+        Relationships: []
+      }
+      clau_withdrawals: {
+        Row: {
+          address: string
+          amount: number
+          created_at: string
+          id: string
+          note: string | null
+          processed_at: string | null
+          processed_by: string | null
+          status: string
+          tg_id: number
+        }
+        Insert: {
+          address: string
+          amount: number
+          created_at?: string
+          id?: string
+          note?: string | null
+          processed_at?: string | null
+          processed_by?: string | null
+          status?: string
+          tg_id: number
+        }
+        Update: {
+          address?: string
+          amount?: number
+          created_at?: string
+          id?: string
+          note?: string | null
+          processed_at?: string | null
+          processed_by?: string | null
+          status?: string
+          tg_id?: number
+        }
+        Relationships: []
+      }
+      gama_ad_views: {
+        Row: {
+          created_at: string
+          id: number
+          purpose: string
+          user_id: number
+        }
+        Insert: {
+          created_at?: string
+          id?: number
+          purpose: string
+          user_id: number
+        }
+        Update: {
+          created_at?: string
+          id?: number
+          purpose?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gama_ad_views_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "gama_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      gama_admins: {
+        Row: {
+          added_by: string | null
+          created_at: string
+          role: string
+          username: string
+        }
+        Insert: {
+          added_by?: string | null
+          created_at?: string
+          role?: string
+          username: string
+        }
+        Update: {
+          added_by?: string | null
+          created_at?: string
+          role?: string
+          username?: string
+        }
+        Relationships: []
+      }
+      gama_game_sessions: {
+        Row: {
+          finished: boolean
+          game: string
+          id: string
+          reward: number
+          score: number
+          started_at: string
+          user_id: number
+        }
+        Insert: {
+          finished?: boolean
+          game: string
+          id?: string
+          reward?: number
+          score?: number
+          started_at?: string
+          user_id: number
+        }
+        Update: {
+          finished?: boolean
+          game?: string
+          id?: string
+          reward?: number
+          score?: number
+          started_at?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gama_game_sessions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "gama_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      gama_gifts: {
+        Row: {
+          amount: number
+          claimed: boolean
+          claimed_at: string | null
+          created_at: string
+          expires_at: string
+          id: string
+          user_id: number
+        }
+        Insert: {
+          amount: number
+          claimed?: boolean
+          claimed_at?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          user_id: number
+        }
+        Update: {
+          amount?: number
+          claimed?: boolean
+          claimed_at?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gama_gifts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "gama_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      gama_jobs: {
+        Row: {
+          created_at: string
           cursor: number
           done: boolean
           key: string
@@ -1461,6 +843,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          created_at?: string
           cursor?: number
           done?: boolean
           key: string
@@ -1468,6 +851,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          created_at?: string
           cursor?: number
           done?: boolean
           key?: string
@@ -1476,158 +860,44 @@ export type Database = {
         }
         Relationships: []
       }
-      bg_ledger: {
+      gama_news: {
         Row: {
-          amount: number
+          body: string
           created_at: string
-          currency: string
-          id: number
-          meta: Json | null
-          reason: string
-          telegram_id: number
+          id: string
+          message_id: number | null
+          slot: string
         }
         Insert: {
-          amount: number
+          body: string
           created_at?: string
-          currency?: string
-          id?: number
-          meta?: Json | null
-          reason: string
-          telegram_id: number
+          id?: string
+          message_id?: number | null
+          slot: string
         }
         Update: {
-          amount?: number
+          body?: string
           created_at?: string
-          currency?: string
-          id?: number
-          meta?: Json | null
-          reason?: string
-          telegram_id?: number
+          id?: string
+          message_id?: number | null
+          slot?: string
         }
         Relationships: []
       }
-      bg_operators: {
-        Row: {
-          boost_pct: number
-          id: string
-          image: string
-          name: string
-          price: number
-          rarity: string
-          sort: number
-          unlock_ads: number
-        }
-        Insert: {
-          boost_pct: number
-          id: string
-          image: string
-          name: string
-          price?: number
-          rarity: string
-          sort?: number
-          unlock_ads?: number
-        }
-        Update: {
-          boost_pct?: number
-          id?: string
-          image?: string
-          name?: string
-          price?: number
-          rarity?: string
-          sort?: number
-          unlock_ads?: number
-        }
-        Relationships: []
-      }
-      bg_owned_operators: {
-        Row: {
-          acquired_at: string
-          operator_id: string
-          telegram_id: number
-        }
-        Insert: {
-          acquired_at?: string
-          operator_id: string
-          telegram_id: number
-        }
-        Update: {
-          acquired_at?: string
-          operator_id?: string
-          telegram_id?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "bg_owned_operators_operator_id_fkey"
-            columns: ["operator_id"]
-            isOneToOne: false
-            referencedRelation: "bg_operators"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "bg_owned_operators_telegram_id_fkey"
-            columns: ["telegram_id"]
-            isOneToOne: false
-            referencedRelation: "bg_players"
-            referencedColumns: ["telegram_id"]
-          },
-        ]
-      }
-      bg_owned_servers: {
-        Row: {
-          acquired_at: string
-          expires_at: string
-          id: string
-          server_id: number
-          source: string
-          telegram_id: number
-        }
-        Insert: {
-          acquired_at?: string
-          expires_at: string
-          id?: string
-          server_id: number
-          source: string
-          telegram_id: number
-        }
-        Update: {
-          acquired_at?: string
-          expires_at?: string
-          id?: string
-          server_id?: number
-          source?: string
-          telegram_id?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "bg_owned_servers_server_id_fkey"
-            columns: ["server_id"]
-            isOneToOne: false
-            referencedRelation: "bg_servers"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "bg_owned_servers_telegram_id_fkey"
-            columns: ["telegram_id"]
-            isOneToOne: false
-            referencedRelation: "bg_players"
-            referencedColumns: ["telegram_id"]
-          },
-        ]
-      }
-      bg_payments: {
+      gama_payments: {
         Row: {
           amount_nano: number
           confirmed_at: string | null
           created_at: string
           expires_at: string
           id: string
+          kind: string
           memo: string
-          purpose: string
-          ref: string | null
-          sender: string | null
+          ref_id: string | null
           status: string
-          telegram_id: number
           tx_hash: string | null
+          user_id: number
+          wallet: string | null
         }
         Insert: {
           amount_nano: number
@@ -1635,13 +905,13 @@ export type Database = {
           created_at?: string
           expires_at?: string
           id?: string
+          kind?: string
           memo: string
-          purpose: string
-          ref?: string | null
-          sender?: string | null
+          ref_id?: string | null
           status?: string
-          telegram_id: number
           tx_hash?: string | null
+          user_id: number
+          wallet?: string | null
         }
         Update: {
           amount_nano?: number
@@ -1649,728 +919,396 @@ export type Database = {
           created_at?: string
           expires_at?: string
           id?: string
+          kind?: string
           memo?: string
-          purpose?: string
-          ref?: string | null
-          sender?: string | null
+          ref_id?: string | null
           status?: string
-          telegram_id?: number
           tx_hash?: string | null
+          user_id?: number
+          wallet?: string | null
         }
         Relationships: [
           {
-            foreignKeyName: "bg_payments_telegram_id_fkey"
-            columns: ["telegram_id"]
+            foreignKeyName: "gama_payments_user_id_fkey"
+            columns: ["user_id"]
             isOneToOne: false
-            referencedRelation: "bg_players"
-            referencedColumns: ["telegram_id"]
+            referencedRelation: "gama_users"
+            referencedColumns: ["tg_id"]
           },
         ]
       }
-      bg_players: {
+      gama_post_pipeline: {
         Row: {
-          activated: boolean
-          ad_last_at: string | null
-          ads_day: string | null
-          ads_today: number
-          ads_total: number
-          balance: number
-          boost_until: string | null
-          bot_blocked: boolean
           created_at: string
-          first_name: string | null
-          gram_balance: number
-          is_premium: boolean
-          joined_channel: boolean
-          language_code: string | null
-          last_checkin: string | null
-          last_claim_at: string
-          last_name: string | null
-          last_seen_at: string | null
-          operator_id: string
-          photo_url: string | null
-          ref_count: number
-          referrer_id: number | null
-          referrer2_id: number | null
-          started_bot: boolean
-          streak: number
-          telegram_id: number
-          total_mined: number
-          total_ref_earned: number
-          total_spent: number
-          total_swapped: number
+          key: string
+          lease_until: string | null
+          paused_reason: string | null
           updated_at: string
-          username: string | null
-          wallet_address: string | null
-        }
-        Insert: {
-          activated?: boolean
-          ad_last_at?: string | null
-          ads_day?: string | null
-          ads_today?: number
-          ads_total?: number
-          balance?: number
-          boost_until?: string | null
-          bot_blocked?: boolean
-          created_at?: string
-          first_name?: string | null
-          gram_balance?: number
-          is_premium?: boolean
-          joined_channel?: boolean
-          language_code?: string | null
-          last_checkin?: string | null
-          last_claim_at?: string
-          last_name?: string | null
-          last_seen_at?: string | null
-          operator_id?: string
-          photo_url?: string | null
-          ref_count?: number
-          referrer_id?: number | null
-          referrer2_id?: number | null
-          started_bot?: boolean
-          streak?: number
-          telegram_id: number
-          total_mined?: number
-          total_ref_earned?: number
-          total_spent?: number
-          total_swapped?: number
-          updated_at?: string
-          username?: string | null
-          wallet_address?: string | null
-        }
-        Update: {
-          activated?: boolean
-          ad_last_at?: string | null
-          ads_day?: string | null
-          ads_today?: number
-          ads_total?: number
-          balance?: number
-          boost_until?: string | null
-          bot_blocked?: boolean
-          created_at?: string
-          first_name?: string | null
-          gram_balance?: number
-          is_premium?: boolean
-          joined_channel?: boolean
-          language_code?: string | null
-          last_checkin?: string | null
-          last_claim_at?: string
-          last_name?: string | null
-          last_seen_at?: string | null
-          operator_id?: string
-          photo_url?: string | null
-          ref_count?: number
-          referrer_id?: number | null
-          referrer2_id?: number | null
-          started_bot?: boolean
-          streak?: number
-          telegram_id?: number
-          total_mined?: number
-          total_ref_earned?: number
-          total_spent?: number
-          total_swapped?: number
-          updated_at?: string
-          username?: string | null
-          wallet_address?: string | null
-        }
-        Relationships: []
-      }
-      bg_posts: {
-        Row: {
-          created_at: string
-          error: string | null
-          id: string
-          message_id: number | null
-          slot: string
-          status: string
-          text: string | null
         }
         Insert: {
           created_at?: string
-          error?: string | null
-          id?: string
-          message_id?: number | null
-          slot: string
-          status?: string
-          text?: string | null
+          key: string
+          lease_until?: string | null
+          paused_reason?: string | null
+          updated_at?: string
         }
         Update: {
           created_at?: string
-          error?: string | null
-          id?: string
-          message_id?: number | null
-          slot?: string
-          status?: string
-          text?: string | null
+          key?: string
+          lease_until?: string | null
+          paused_reason?: string | null
+          updated_at?: string
         }
         Relationships: []
       }
-      bg_servers: {
+      gama_servers: {
         Row: {
           active: boolean
-          daily_rate: number
+          created_at: string
           duration_days: number
-          id: number
-          image: string
-          level: number
+          id: string
           name: string
-          price: number
-          rarity: string
+          price_ton: number
+          rate_per_hour: number
           slug: string
           sort: number
-          tier: number
-          unlock: string
-          unlock_goal: number
         }
         Insert: {
           active?: boolean
-          daily_rate: number
-          duration_days: number
-          id: number
-          image: string
-          level: number
+          created_at?: string
+          duration_days?: number
+          id?: string
           name: string
-          price?: number
-          rarity: string
+          price_ton: number
+          rate_per_hour: number
           slug: string
           sort?: number
-          tier: number
-          unlock: string
-          unlock_goal?: number
         }
         Update: {
           active?: boolean
-          daily_rate?: number
+          created_at?: string
           duration_days?: number
-          id?: number
-          image?: string
-          level?: number
+          id?: string
           name?: string
-          price?: number
-          rarity?: string
+          price_ton?: number
+          rate_per_hour?: number
           slug?: string
           sort?: number
-          tier?: number
-          unlock?: string
-          unlock_goal?: number
         }
         Relationships: []
       }
-      bg_task_claims: {
+      gama_task_claims: {
         Row: {
-          claimed_at: string
-          period: string
+          created_at: string
           task_id: string
-          telegram_id: number
+          user_id: number
         }
         Insert: {
-          claimed_at?: string
-          period: string
+          created_at?: string
           task_id: string
-          telegram_id: number
+          user_id: number
         }
         Update: {
-          claimed_at?: string
-          period?: string
+          created_at?: string
           task_id?: string
-          telegram_id?: number
+          user_id?: number
         }
         Relationships: [
           {
-            foreignKeyName: "bg_task_claims_task_id_fkey"
+            foreignKeyName: "gama_task_claims_task_id_fkey"
             columns: ["task_id"]
             isOneToOne: false
-            referencedRelation: "bg_tasks"
+            referencedRelation: "gama_tasks"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "bg_task_claims_telegram_id_fkey"
-            columns: ["telegram_id"]
+            foreignKeyName: "gama_task_claims_user_id_fkey"
+            columns: ["user_id"]
             isOneToOne: false
-            referencedRelation: "bg_players"
-            referencedColumns: ["telegram_id"]
+            referencedRelation: "gama_users"
+            referencedColumns: ["tg_id"]
           },
         ]
       }
-      bg_tasks: {
+      gama_tasks: {
         Row: {
           active: boolean
-          chat_username: string | null
+          chat_id: string | null
           created_at: string
-          created_by: number | null
+          created_by: string | null
           description: string | null
-          goal: number
-          icon: string
           id: string
+          image_url: string | null
           kind: string
-          repeat: string
           reward: number
           sort: number
+          target: number
           title: string
-          updated_at: string
           url: string | null
         }
         Insert: {
           active?: boolean
-          chat_username?: string | null
+          chat_id?: string | null
           created_at?: string
-          created_by?: number | null
+          created_by?: string | null
           description?: string | null
-          goal?: number
-          icon?: string
           id?: string
-          kind: string
-          repeat?: string
-          reward?: number
+          image_url?: string | null
+          kind?: string
+          reward: number
           sort?: number
+          target?: number
           title: string
-          updated_at?: string
           url?: string | null
         }
         Update: {
           active?: boolean
-          chat_username?: string | null
+          chat_id?: string | null
           created_at?: string
-          created_by?: number | null
+          created_by?: string | null
           description?: string | null
-          goal?: number
-          icon?: string
           id?: string
+          image_url?: string | null
           kind?: string
-          repeat?: string
           reward?: number
           sort?: number
+          target?: number
           title?: string
-          updated_at?: string
           url?: string | null
         }
         Relationships: []
       }
-      bg_withdrawals: {
+      gama_user_servers: {
         Row: {
-          admin_note: string | null
-          amount: number
           created_at: string
-          currency: string
-          fee_payment_id: string | null
+          expires_at: string
           id: string
-          processed_at: string | null
-          processed_by: number | null
-          status: string
-          telegram_id: number
-          wallet: string
+          payment_id: string | null
+          rate_per_hour: number
+          server_id: string
+          user_id: number
         }
         Insert: {
-          admin_note?: string | null
-          amount: number
           created_at?: string
-          currency?: string
-          fee_payment_id?: string | null
+          expires_at: string
           id?: string
-          processed_at?: string | null
-          processed_by?: number | null
-          status?: string
-          telegram_id: number
-          wallet: string
+          payment_id?: string | null
+          rate_per_hour: number
+          server_id: string
+          user_id: number
         }
         Update: {
-          admin_note?: string | null
-          amount?: number
           created_at?: string
-          currency?: string
-          fee_payment_id?: string | null
+          expires_at?: string
           id?: string
-          processed_at?: string | null
-          processed_by?: number | null
-          status?: string
-          telegram_id?: number
-          wallet?: string
+          payment_id?: string | null
+          rate_per_hour?: number
+          server_id?: string
+          user_id?: number
         }
         Relationships: [
           {
-            foreignKeyName: "bg_withdrawals_fee_payment_id_fkey"
-            columns: ["fee_payment_id"]
+            foreignKeyName: "gama_user_servers_server_id_fkey"
+            columns: ["server_id"]
             isOneToOne: false
-            referencedRelation: "bg_payments"
+            referencedRelation: "gama_servers"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "bg_withdrawals_telegram_id_fkey"
-            columns: ["telegram_id"]
-            isOneToOne: false
-            referencedRelation: "bg_players"
-            referencedColumns: ["telegram_id"]
-          },
-        ]
-      }
-      billing_events: {
-        Row: {
-          amount: number | null
-          created_at: string
-          currency: string
-          event: string
-          external_id: string | null
-          id: string
-          plan: Database["public"]["Enums"]["plan_tier"]
-          provider: string
-          user_id: string
-        }
-        Insert: {
-          amount?: number | null
-          created_at?: string
-          currency?: string
-          event: string
-          external_id?: string | null
-          id?: string
-          plan: Database["public"]["Enums"]["plan_tier"]
-          provider?: string
-          user_id: string
-        }
-        Update: {
-          amount?: number | null
-          created_at?: string
-          currency?: string
-          event?: string
-          external_id?: string | null
-          id?: string
-          plan?: Database["public"]["Enums"]["plan_tier"]
-          provider?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "billing_events_user_id_fkey"
+            foreignKeyName: "gama_user_servers_user_id_fkey"
             columns: ["user_id"]
             isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
+            referencedRelation: "gama_users"
+            referencedColumns: ["tg_id"]
           },
         ]
       }
-      calendar_events: {
+      gama_users: {
         Row: {
-          attendees: string[]
+          ads_date: string | null
+          ads_today: number
+          ads_total: number
+          balance: number
+          bot_blocked: boolean
           created_at: string
-          email_id: string | null
-          ends_at: string | null
-          id: string
-          location: string | null
-          starts_at: string
-          status: string
-          title: string
-          updated_at: string
-          user_id: string
+          first_name: string | null
+          games_date: string | null
+          games_today: number
+          games_total: number
+          is_banned: boolean
+          last_ad_at: string | null
+          last_seen: string
+          mining_last_tick: string | null
+          mining_pending: number
+          mining_rate: number
+          mining_started_at: string | null
+          photo_url: string | null
+          ref_count: number
+          ref_earned: number
+          referrer_id: number | null
+          session_boosts: number
+          started_bot: boolean
+          tg_id: number
+          total_mined: number
+          username: string | null
+          wallet_address: string | null
         }
         Insert: {
-          attendees?: string[]
+          ads_date?: string | null
+          ads_today?: number
+          ads_total?: number
+          balance?: number
+          bot_blocked?: boolean
           created_at?: string
-          email_id?: string | null
-          ends_at?: string | null
-          id?: string
-          location?: string | null
-          starts_at: string
-          status?: string
-          title: string
-          updated_at?: string
-          user_id: string
+          first_name?: string | null
+          games_date?: string | null
+          games_today?: number
+          games_total?: number
+          is_banned?: boolean
+          last_ad_at?: string | null
+          last_seen?: string
+          mining_last_tick?: string | null
+          mining_pending?: number
+          mining_rate?: number
+          mining_started_at?: string | null
+          photo_url?: string | null
+          ref_count?: number
+          ref_earned?: number
+          referrer_id?: number | null
+          session_boosts?: number
+          started_bot?: boolean
+          tg_id: number
+          total_mined?: number
+          username?: string | null
+          wallet_address?: string | null
         }
         Update: {
-          attendees?: string[]
+          ads_date?: string | null
+          ads_today?: number
+          ads_total?: number
+          balance?: number
+          bot_blocked?: boolean
           created_at?: string
-          email_id?: string | null
-          ends_at?: string | null
-          id?: string
-          location?: string | null
-          starts_at?: string
-          status?: string
-          title?: string
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "calendar_events_email_id_fkey"
-            columns: ["email_id"]
-            isOneToOne: false
-            referencedRelation: "emails"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "calendar_events_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      ceyo_links: {
-        Row: {
-          access_expires_at: string | null
-          access_token_enc: string | null
-          ceyo_user_id: string
-          created_at: string
-          current_period_end: string | null
-          email: string | null
-          plan: string | null
-          plan_interval: string | null
-          refresh_token_enc: string | null
-          sub_active: boolean
-          sub_checked_at: string | null
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          access_expires_at?: string | null
-          access_token_enc?: string | null
-          ceyo_user_id: string
-          created_at?: string
-          current_period_end?: string | null
-          email?: string | null
-          plan?: string | null
-          plan_interval?: string | null
-          refresh_token_enc?: string | null
-          sub_active?: boolean
-          sub_checked_at?: string | null
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          access_expires_at?: string | null
-          access_token_enc?: string | null
-          ceyo_user_id?: string
-          created_at?: string
-          current_period_end?: string | null
-          email?: string | null
-          plan?: string | null
-          plan_interval?: string | null
-          refresh_token_enc?: string | null
-          sub_active?: boolean
-          sub_checked_at?: string | null
-          updated_at?: string
-          user_id?: string
+          first_name?: string | null
+          games_date?: string | null
+          games_today?: number
+          games_total?: number
+          is_banned?: boolean
+          last_ad_at?: string | null
+          last_seen?: string
+          mining_last_tick?: string | null
+          mining_pending?: number
+          mining_rate?: number
+          mining_started_at?: string | null
+          photo_url?: string | null
+          ref_count?: number
+          ref_earned?: number
+          referrer_id?: number | null
+          session_boosts?: number
+          started_bot?: boolean
+          tg_id?: number
+          total_mined?: number
+          username?: string | null
+          wallet_address?: string | null
         }
         Relationships: []
       }
-      copilot_messages: {
+      gama_withdrawals: {
         Row: {
-          content: string
+          address: string
+          amount: number
           created_at: string
-          email_id: string | null
           id: string
-          role: string
-          user_id: string
+          note: string | null
+          processed_at: string | null
+          status: string
+          user_id: number
         }
         Insert: {
-          content: string
+          address: string
+          amount: number
           created_at?: string
-          email_id?: string | null
           id?: string
-          role: string
-          user_id: string
+          note?: string | null
+          processed_at?: string | null
+          status?: string
+          user_id: number
         }
         Update: {
-          content?: string
+          address?: string
+          amount?: number
           created_at?: string
-          email_id?: string | null
           id?: string
-          role?: string
-          user_id?: string
+          note?: string | null
+          processed_at?: string | null
+          status?: string
+          user_id?: number
         }
         Relationships: [
           {
-            foreignKeyName: "copilot_messages_email_id_fkey"
-            columns: ["email_id"]
-            isOneToOne: false
-            referencedRelation: "emails"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "copilot_messages_user_id_fkey"
+            foreignKeyName: "gama_withdrawals_user_id_fkey"
             columns: ["user_id"]
             isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
+            referencedRelation: "gama_users"
+            referencedColumns: ["tg_id"]
           },
         ]
       }
-      daily_briefs: {
+      game_sessions: {
         Row: {
-          created_at: string
-          data: Json
+          finished: boolean
+          game: string
           id: string
-          period: string
-          summary: string
-          updated_at: string
-          user_id: string
+          reward: number
+          started_at: string
+          user_id: number
         }
         Insert: {
-          created_at?: string
-          data?: Json
+          finished?: boolean
+          game: string
           id?: string
-          period: string
-          summary?: string
-          updated_at?: string
-          user_id: string
+          reward?: number
+          started_at?: string
+          user_id: number
         }
         Update: {
-          created_at?: string
-          data?: Json
+          finished?: boolean
+          game?: string
           id?: string
-          period?: string
-          summary?: string
-          updated_at?: string
-          user_id?: string
+          reward?: number
+          started_at?: string
+          user_id?: number
         }
         Relationships: [
           {
-            foreignKeyName: "daily_briefs_user_id_fkey"
+            foreignKeyName: "game_sessions_user_id_fkey"
             columns: ["user_id"]
             isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
+            referencedRelation: "users"
+            referencedColumns: ["tg_id"]
           },
         ]
       }
-      emails: {
+      gemston_ad_views: {
         Row: {
-          account_id: string
-          ai_analysis: Json | null
-          ai_translation: Json | null
-          attachments: Json
-          body: string
-          body_purged_at: string | null
-          box: Database["public"]["Enums"]["mail_box"]
-          created_at: string
-          external_id: string | null
-          from_email: string
-          from_name: string
-          has_attachments: boolean
-          id: string
-          is_read: boolean
-          labels: string[]
-          links: string[]
-          priority: number
-          search_vector: unknown
-          sent_at: string
-          shield_verdict: string
-          snippet: string | null
-          starred: boolean
-          subject: string
-          thread_id: string | null
-          to_address: string
-          updated_at: string
-          user_id: string
-          vip: boolean
-        }
-        Insert: {
-          account_id: string
-          ai_analysis?: Json | null
-          ai_translation?: Json | null
-          attachments?: Json
-          body?: string
-          body_purged_at?: string | null
-          box?: Database["public"]["Enums"]["mail_box"]
-          created_at?: string
-          external_id?: string | null
-          from_email?: string
-          from_name?: string
-          has_attachments?: boolean
-          id?: string
-          is_read?: boolean
-          labels?: string[]
-          links?: string[]
-          priority?: number
-          search_vector?: unknown
-          sent_at?: string
-          shield_verdict?: string
-          snippet?: string | null
-          starred?: boolean
-          subject?: string
-          thread_id?: string | null
-          to_address?: string
-          updated_at?: string
-          user_id: string
-          vip?: boolean
-        }
-        Update: {
-          account_id?: string
-          ai_analysis?: Json | null
-          ai_translation?: Json | null
-          attachments?: Json
-          body?: string
-          body_purged_at?: string | null
-          box?: Database["public"]["Enums"]["mail_box"]
-          created_at?: string
-          external_id?: string | null
-          from_email?: string
-          from_name?: string
-          has_attachments?: boolean
-          id?: string
-          is_read?: boolean
-          labels?: string[]
-          links?: string[]
-          priority?: number
-          search_vector?: unknown
-          sent_at?: string
-          shield_verdict?: string
-          snippet?: string | null
-          starred?: boolean
-          subject?: string
-          thread_id?: string | null
-          to_address?: string
-          updated_at?: string
-          user_id?: string
-          vip?: boolean
-        }
-        Relationships: [
-          {
-            foreignKeyName: "emails_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
-            referencedRelation: "mail_accounts"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "emails_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      feedback: {
-        Row: {
+          claimed_at: string | null
           created_at: string
           id: string
-          message: string
-          rating: number | null
-          user_id: string | null
+          telegram_id: number
         }
         Insert: {
+          claimed_at?: string | null
           created_at?: string
           id?: string
-          message: string
-          rating?: number | null
-          user_id?: string | null
+          telegram_id: number
         }
         Update: {
+          claimed_at?: string | null
           created_at?: string
           id?: string
-          message?: string
-          rating?: number | null
-          user_id?: string | null
+          telegram_id?: number
         }
-        Relationships: [
-          {
-            foreignKeyName: "feedback_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
       gemston_players: {
         Row: {
@@ -2506,1065 +1444,843 @@ export type Database = {
           },
         ]
       }
-      mail_accounts: {
-        Row: {
-          composio_account_id: string | null
-          connected_at: string | null
-          created_at: string
-          email: string
-          history_id: string | null
-          id: string
-          is_primary: boolean
-          last_synced_at: string | null
-          message_count: number
-          name: string
-          provider: Database["public"]["Enums"]["mail_provider"]
-          sync_cursor: string | null
-          sync_error: string | null
-          sync_status: string
-          unread_count: number
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          composio_account_id?: string | null
-          connected_at?: string | null
-          created_at?: string
-          email: string
-          history_id?: string | null
-          id?: string
-          is_primary?: boolean
-          last_synced_at?: string | null
-          message_count?: number
-          name?: string
-          provider: Database["public"]["Enums"]["mail_provider"]
-          sync_cursor?: string | null
-          sync_error?: string | null
-          sync_status?: string
-          unread_count?: number
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          composio_account_id?: string | null
-          connected_at?: string | null
-          created_at?: string
-          email?: string
-          history_id?: string | null
-          id?: string
-          is_primary?: boolean
-          last_synced_at?: string | null
-          message_count?: number
-          name?: string
-          provider?: Database["public"]["Enums"]["mail_provider"]
-          sync_cursor?: string | null
-          sync_error?: string | null
-          sync_status?: string
-          unread_count?: number
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "mail_accounts_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      mail_rules: {
-        Row: {
-          action: string
-          created_at: string
-          enabled: boolean
-          id: string
-          label: string | null
-          match_field: string
-          match_value: string
-          name: string
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          action?: string
-          created_at?: string
-          enabled?: boolean
-          id?: string
-          label?: string | null
-          match_field?: string
-          match_value: string
-          name: string
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          action?: string
-          created_at?: string
-          enabled?: boolean
-          id?: string
-          label?: string | null
-          match_field?: string
-          match_value?: string
-          name?: string
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "mail_rules_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      profiles: {
-        Row: {
-          avatar_url: string | null
-          created_at: string
-          display_name: string
-          id: string
-          last_seen_at: string | null
-          locale: string
-          onboarded_at: string | null
-          updated_at: string
-        }
-        Insert: {
-          avatar_url?: string | null
-          created_at?: string
-          display_name?: string
-          id: string
-          last_seen_at?: string | null
-          locale?: string
-          onboarded_at?: string | null
-          updated_at?: string
-        }
-        Update: {
-          avatar_url?: string | null
-          created_at?: string
-          display_name?: string
-          id?: string
-          last_seen_at?: string | null
-          locale?: string
-          onboarded_at?: string | null
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      shit_jobs: {
-        Row: {
-          key: string
-          ran_at: string
-        }
-        Insert: {
-          key: string
-          ran_at?: string
-        }
-        Update: {
-          key?: string
-          ran_at?: string
-        }
-        Relationships: []
-      }
-      shit_payments: {
+      gifts: {
         Row: {
           amount: number
-          comment: string
+          claimed: boolean
+          claimed_at: string | null
           created_at: string
           id: string
-          item: string
-          paid_at: string | null
-          status: string
-          telegram_id: number
-          tx_hash: string | null
+          user_id: number
         }
         Insert: {
           amount: number
-          comment: string
+          claimed?: boolean
+          claimed_at?: string | null
           created_at?: string
           id?: string
-          item: string
-          paid_at?: string | null
-          status?: string
-          telegram_id: number
-          tx_hash?: string | null
+          user_id: number
         }
         Update: {
           amount?: number
-          comment?: string
+          claimed?: boolean
+          claimed_at?: string | null
           created_at?: string
           id?: string
-          item?: string
-          paid_at?: string | null
-          status?: string
-          telegram_id?: number
-          tx_hash?: string | null
+          user_id?: number
         }
         Relationships: [
           {
-            foreignKeyName: "shit_payments_telegram_id_fkey"
-            columns: ["telegram_id"]
+            foreignKeyName: "gifts_user_id_fkey"
+            columns: ["user_id"]
             isOneToOne: false
-            referencedRelation: "shit_players"
-            referencedColumns: ["telegram_id"]
+            referencedRelation: "users"
+            referencedColumns: ["tg_id"]
           },
         ]
       }
-      shit_players: {
+      gm_broadcasts: {
         Row: {
           created_at: string
-          first_name: string | null
-          gram_spent: number
-          last_seen: string
-          owned_crew: number[]
-          owned_servers: number[]
-          pass_until: string | null
-          referrals: number
-          referred_by: number | null
-          telegram_id: number
-          turbo_until: string | null
-          username: string | null
+          cursor: number
+          done: boolean
+          failed: number
+          sent: number
+          slot: string
+          updated_at: string
         }
         Insert: {
           created_at?: string
-          first_name?: string | null
-          gram_spent?: number
-          last_seen?: string
-          owned_crew?: number[]
-          owned_servers?: number[]
-          pass_until?: string | null
-          referrals?: number
-          referred_by?: number | null
-          telegram_id: number
-          turbo_until?: string | null
-          username?: string | null
+          cursor?: number
+          done?: boolean
+          failed?: number
+          sent?: number
+          slot: string
+          updated_at?: string
         }
         Update: {
           created_at?: string
-          first_name?: string | null
-          gram_spent?: number
-          last_seen?: string
-          owned_crew?: number[]
-          owned_servers?: number[]
-          pass_until?: string | null
-          referrals?: number
-          referred_by?: number | null
-          telegram_id?: number
-          turbo_until?: string | null
-          username?: string | null
+          cursor?: number
+          done?: boolean
+          failed?: number
+          sent?: number
+          slot?: string
+          updated_at?: string
         }
         Relationships: []
       }
-      shit_staff: {
+      gm_challenge_runs: {
         Row: {
+          ads_required: number
           created_at: string
-          role: string
-          username: string
-        }
-        Insert: {
-          created_at?: string
-          role: string
-          username: string
-        }
-        Update: {
-          created_at?: string
-          role?: string
-          username?: string
-        }
-        Relationships: []
-      }
-      shit_tasks: {
-        Row: {
-          active: boolean
-          created_at: string
+          day: string
           id: string
+          level: number
           reward: number
-          title: string
-          url: string | null
-        }
-        Insert: {
-          active?: boolean
-          created_at?: string
-          id?: string
-          reward?: number
-          title: string
-          url?: string | null
-        }
-        Update: {
-          active?: boolean
-          created_at?: string
-          id?: string
-          reward?: number
-          title?: string
-          url?: string | null
-        }
-        Relationships: []
-      }
-      subscriptions: {
-        Row: {
-          cancel_at_period_end: boolean
-          created_at: string
-          current_period_end: string | null
-          external_id: string | null
-          plan: Database["public"]["Enums"]["plan_tier"]
-          provider: string
-          seats: number
-          status: string
-          trial_ends_at: string | null
           updated_at: string
-          user_id: string
+          user_id: number
         }
         Insert: {
-          cancel_at_period_end?: boolean
-          created_at?: string
-          current_period_end?: string | null
-          external_id?: string | null
-          plan?: Database["public"]["Enums"]["plan_tier"]
-          provider?: string
-          seats?: number
-          status?: string
-          trial_ends_at?: string | null
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          cancel_at_period_end?: boolean
-          created_at?: string
-          current_period_end?: string | null
-          external_id?: string | null
-          plan?: Database["public"]["Enums"]["plan_tier"]
-          provider?: string
-          seats?: number
-          status?: string
-          trial_ends_at?: string | null
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "subscriptions_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: true
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      sync_runs: {
-        Row: {
-          account_id: string
-          added: number
-          error: string | null
-          fetched: number
-          finished_at: string | null
-          id: string
-          started_at: string
-          status: string
-          user_id: string
-        }
-        Insert: {
-          account_id: string
-          added?: number
-          error?: string | null
-          fetched?: number
-          finished_at?: string | null
-          id?: string
-          started_at?: string
-          status?: string
-          user_id: string
-        }
-        Update: {
-          account_id?: string
-          added?: number
-          error?: string | null
-          fetched?: number
-          finished_at?: string | null
-          id?: string
-          started_at?: string
-          status?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "sync_runs_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
-            referencedRelation: "mail_accounts"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "sync_runs_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      talon_characters: {
-        Row: {
-          boost: number
-          created_at: string
-          id: string
-          name: string
-          referrals: number
-          sort: number
-          specialty: string
-          updated_at: string
-        }
-        Insert: {
-          boost: number
-          created_at?: string
-          id: string
-          name: string
-          referrals: number
-          sort?: number
-          specialty: string
-          updated_at?: string
-        }
-        Update: {
-          boost?: number
-          created_at?: string
-          id?: string
-          name?: string
-          referrals?: number
-          sort?: number
-          specialty?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      talon_config: {
-        Row: {
-          created_at: string
-          key: string
-          updated_at: string
-          value: Json
-        }
-        Insert: {
-          created_at?: string
-          key: string
-          updated_at?: string
-          value: Json
-        }
-        Update: {
-          created_at?: string
-          key?: string
-          updated_at?: string
-          value?: Json
-        }
-        Relationships: []
-      }
-      talon_contests: {
-        Row: {
-          created_at: string
-          day: string
-          prize: number
-          settled_at: string | null
-          starts_at: string
-          status: string
-          updated_at: string
-          winner_id: number | null
-          winning_score: number
-        }
-        Insert: {
-          created_at?: string
-          day: string
-          prize: number
-          settled_at?: string | null
-          starts_at: string
-          status?: string
-          updated_at?: string
-          winner_id?: number | null
-          winning_score?: number
-        }
-        Update: {
+          ads_required: number
           created_at?: string
           day?: string
-          prize?: number
-          settled_at?: string | null
-          starts_at?: string
-          status?: string
+          id?: string
+          level: number
+          reward: number
           updated_at?: string
-          winner_id?: number | null
-          winning_score?: number
+          user_id: number
+        }
+        Update: {
+          ads_required?: number
+          created_at?: string
+          day?: string
+          id?: string
+          level?: number
+          reward?: number
+          updated_at?: string
+          user_id?: number
         }
         Relationships: [
           {
-            foreignKeyName: "talon_contests_winner_id_fkey"
-            columns: ["winner_id"]
+            foreignKeyName: "gm_challenge_runs_user_id_fkey"
+            columns: ["user_id"]
             isOneToOne: false
-            referencedRelation: "talon_players"
+            referencedRelation: "gm_users"
             referencedColumns: ["id"]
           },
         ]
       }
-      talon_gifts: {
+      gm_gifts: {
         Row: {
           amount: number
           claimed_at: string | null
           created_at: string
+          expires_at: string
           id: string
-          player_id: number
-          updated_at: string
+          user_id: number
         }
         Insert: {
           amount: number
           claimed_at?: string | null
           created_at?: string
+          expires_at?: string
           id?: string
-          player_id: number
-          updated_at?: string
+          user_id: number
         }
         Update: {
           amount?: number
           claimed_at?: string | null
           created_at?: string
+          expires_at?: string
           id?: string
-          player_id?: number
-          updated_at?: string
+          user_id?: number
         }
         Relationships: [
           {
-            foreignKeyName: "talon_gifts_player_id_fkey"
-            columns: ["player_id"]
+            foreignKeyName: "gm_gifts_user_id_fkey"
+            columns: ["user_id"]
             isOneToOne: false
-            referencedRelation: "talon_players"
+            referencedRelation: "gm_users"
             referencedColumns: ["id"]
           },
         ]
       }
-      talon_jobs: {
+      gm_kv: {
         Row: {
-          created_at: string
           key: string
-          last_run: string | null
-          locked_until: string | null
-          state: Json
           updated_at: string
+          value: string
         }
         Insert: {
-          created_at?: string
           key: string
-          last_run?: string | null
-          locked_until?: string | null
-          state?: Json
           updated_at?: string
+          value: string
         }
         Update: {
-          created_at?: string
           key?: string
-          last_run?: string | null
-          locked_until?: string | null
-          state?: Json
           updated_at?: string
+          value?: string
         }
         Relationships: []
       }
-      talon_ledger: {
+      gm_payments: {
         Row: {
-          amount: number
-          created_at: string
-          id: string
-          kind: string
-          player_id: number
-          reference: string | null
-          updated_at: string
-        }
-        Insert: {
-          amount: number
-          created_at?: string
-          id?: string
-          kind: string
-          player_id: number
-          reference?: string | null
-          updated_at?: string
-        }
-        Update: {
-          amount?: number
-          created_at?: string
-          id?: string
-          kind?: string
-          player_id?: number
-          reference?: string | null
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "talon_ledger_player_id_fkey"
-            columns: ["player_id"]
-            isOneToOne: false
-            referencedRelation: "talon_players"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      talon_owned_servers: {
-        Row: {
-          created_at: string
-          player_id: number
-          server_id: number
-          updated_at: string
-        }
-        Insert: {
-          created_at?: string
-          player_id: number
-          server_id: number
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          player_id?: number
-          server_id?: number
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "talon_owned_servers_player_id_fkey"
-            columns: ["player_id"]
-            isOneToOne: false
-            referencedRelation: "talon_players"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "talon_owned_servers_server_id_fkey"
-            columns: ["server_id"]
-            isOneToOne: false
-            referencedRelation: "talon_servers"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      talon_payments: {
-        Row: {
-          amount_ton: number
+          amount_nano: number
+          confirmed_at: string | null
           created_at: string
           expires_at: string
           id: string
-          item_id: number | null
-          kind: string
-          player_id: number
+          memo: string
+          purpose: string
+          sender: string | null
+          server_id: number | null
           status: string
           tx_hash: string | null
-          updated_at: string
-          used: boolean
+          user_id: number
         }
         Insert: {
-          amount_ton: number
+          amount_nano: number
+          confirmed_at?: string | null
           created_at?: string
           expires_at?: string
           id?: string
-          item_id?: number | null
-          kind: string
-          player_id: number
+          memo: string
+          purpose: string
+          sender?: string | null
+          server_id?: number | null
           status?: string
           tx_hash?: string | null
-          updated_at?: string
-          used?: boolean
+          user_id: number
         }
         Update: {
-          amount_ton?: number
+          amount_nano?: number
+          confirmed_at?: string | null
           created_at?: string
           expires_at?: string
           id?: string
-          item_id?: number | null
-          kind?: string
-          player_id?: number
+          memo?: string
+          purpose?: string
+          sender?: string | null
+          server_id?: number | null
           status?: string
           tx_hash?: string | null
-          updated_at?: string
-          used?: boolean
+          user_id?: number
         }
         Relationships: [
           {
-            foreignKeyName: "talon_payments_player_id_fkey"
-            columns: ["player_id"]
+            foreignKeyName: "gm_payments_server_id_fkey"
+            columns: ["server_id"]
             isOneToOne: false
-            referencedRelation: "talon_players"
+            referencedRelation: "gm_servers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gm_payments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "gm_users"
             referencedColumns: ["id"]
           },
         ]
       }
-      talon_players: {
+      gm_posts: {
         Row: {
-          active_character: string | null
-          ads: number
-          ads_day: string | null
-          ads_today: number
-          balance: number
+          caption: string | null
           created_at: string
-          first_name: string
-          id: number
-          joined_community: boolean
-          last_ad_at: string | null
-          last_daily: string | null
-          last_notified: string | null
-          mining_rate: number | null
-          mining_since: string | null
-          notify: boolean
-          referral_earned: number
-          referrer: number | null
-          updated_at: string
-          username: string | null
-        }
-        Insert: {
-          active_character?: string | null
-          ads?: number
-          ads_day?: string | null
-          ads_today?: number
-          balance?: number
-          created_at?: string
-          first_name: string
-          id: number
-          joined_community?: boolean
-          last_ad_at?: string | null
-          last_daily?: string | null
-          last_notified?: string | null
-          mining_rate?: number | null
-          mining_since?: string | null
-          notify?: boolean
-          referral_earned?: number
-          referrer?: number | null
-          updated_at?: string
-          username?: string | null
-        }
-        Update: {
-          active_character?: string | null
-          ads?: number
-          ads_day?: string | null
-          ads_today?: number
-          balance?: number
-          created_at?: string
-          first_name?: string
-          id?: number
-          joined_community?: boolean
-          last_ad_at?: string | null
-          last_daily?: string | null
-          last_notified?: string | null
-          mining_rate?: number | null
-          mining_since?: string | null
-          notify?: boolean
-          referral_earned?: number
-          referrer?: number | null
-          updated_at?: string
-          username?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "talon_players_referrer_fkey"
-            columns: ["referrer"]
-            isOneToOne: false
-            referencedRelation: "talon_players"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      talon_posts: {
-        Row: {
-          attempts: number
-          body: string
-          campaign: string
-          created_at: string
-          headline: string
-          id: string
-          image_path: string
-          last_error: string | null
-          locked_until: string | null
+          error: string | null
           message_id: number | null
-          scheduled_at: string
-          sent_at: string | null
+          slot: string
           status: string
-          updated_at: string
         }
         Insert: {
-          attempts?: number
-          body: string
-          campaign: string
+          caption?: string | null
           created_at?: string
-          headline: string
-          id?: string
-          image_path: string
-          last_error?: string | null
-          locked_until?: string | null
+          error?: string | null
           message_id?: number | null
-          scheduled_at: string
-          sent_at?: string | null
+          slot: string
           status?: string
-          updated_at?: string
         }
         Update: {
-          attempts?: number
-          body?: string
-          campaign?: string
+          caption?: string | null
           created_at?: string
-          headline?: string
-          id?: string
-          image_path?: string
-          last_error?: string | null
-          locked_until?: string | null
+          error?: string | null
           message_id?: number | null
-          scheduled_at?: string
-          sent_at?: string | null
+          slot?: string
           status?: string
-          updated_at?: string
         }
         Relationships: []
       }
-      talon_roles: {
-        Row: {
-          created_at: string
-          player_id: number
-          role: string
-          updated_at: string
-        }
-        Insert: {
-          created_at?: string
-          player_id: number
-          role: string
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          player_id?: number
-          role?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "talon_roles_player_id_fkey"
-            columns: ["player_id"]
-            isOneToOne: false
-            referencedRelation: "talon_players"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      talon_servers: {
-        Row: {
-          created_at: string
-          id: number
-          image_key: string
-          name: string
-          price_ton: number
-          rate: number
-          threshold: number
-          tier: number
-          unlock_type: string
-          updated_at: string
-        }
-        Insert: {
-          created_at?: string
-          id: number
-          image_key: string
-          name: string
-          price_ton: number
-          rate: number
-          threshold?: number
-          tier: number
-          unlock_type: string
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          id?: number
-          image_key?: string
-          name?: string
-          price_ton?: number
-          rate?: number
-          threshold?: number
-          tier?: number
-          unlock_type?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      talon_task_claims: {
-        Row: {
-          created_at: string
-          player_id: number
-          task_id: string
-          updated_at: string
-        }
-        Insert: {
-          created_at?: string
-          player_id: number
-          task_id: string
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          player_id?: number
-          task_id?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "talon_task_claims_player_id_fkey"
-            columns: ["player_id"]
-            isOneToOne: false
-            referencedRelation: "talon_players"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "talon_task_claims_task_id_fkey"
-            columns: ["task_id"]
-            isOneToOne: false
-            referencedRelation: "talon_tasks"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      talon_tasks: {
+      gm_servers: {
         Row: {
           active: boolean
+          daily_rate: number
+          duration_days: number
+          hue: number
+          id: number
+          image: string
+          max_per_user: number
+          name: string
+          price: number
+          tier: string
+          unlock: string
+          unlock_target: number
+        }
+        Insert: {
+          active?: boolean
+          daily_rate: number
+          duration_days: number
+          hue?: number
+          id: number
+          image: string
+          max_per_user?: number
+          name: string
+          price?: number
+          tier: string
+          unlock?: string
+          unlock_target?: number
+        }
+        Update: {
+          active?: boolean
+          daily_rate?: number
+          duration_days?: number
+          hue?: number
+          id?: number
+          image?: string
+          max_per_user?: number
+          name?: string
+          price?: number
+          tier?: string
+          unlock?: string
+          unlock_target?: number
+        }
+        Relationships: []
+      }
+      gm_staff: {
+        Row: {
+          added_by: number | null
           created_at: string
+          username: string
+        }
+        Insert: {
+          added_by?: number | null
+          created_at?: string
+          username: string
+        }
+        Update: {
+          added_by?: number | null
+          created_at?: string
+          username?: string
+        }
+        Relationships: []
+      }
+      gm_task_done: {
+        Row: {
+          completed_at: string | null
+          started_at: string
+          task_id: string
+          user_id: number
+        }
+        Insert: {
+          completed_at?: string | null
+          started_at?: string
+          task_id: string
+          user_id: number
+        }
+        Update: {
+          completed_at?: string | null
+          started_at?: string
+          task_id?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gm_task_done_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "gm_tasks"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gm_task_done_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "gm_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gm_tasks: {
+        Row: {
+          active: boolean
+          chat_id: string | null
+          created_at: string
+          created_by: number | null
+          description: string | null
           id: string
           kind: string
+          required: number
           reward: number
           sort: number
-          target: number
           title: string
           updated_at: string
           url: string | null
         }
         Insert: {
           active?: boolean
+          chat_id?: string | null
           created_at?: string
+          created_by?: number | null
+          description?: string | null
           id?: string
           kind: string
-          reward: number
+          required?: number
+          reward?: number
           sort?: number
-          target?: number
           title: string
           updated_at?: string
           url?: string | null
         }
         Update: {
           active?: boolean
+          chat_id?: string | null
           created_at?: string
+          created_by?: number | null
+          description?: string | null
           id?: string
           kind?: string
+          required?: number
           reward?: number
           sort?: number
-          target?: number
           title?: string
           updated_at?: string
           url?: string | null
         }
         Relationships: []
       }
-      talon_withdrawals: {
+      gm_user_servers: {
+        Row: {
+          daily_rate: number
+          expires_at: string
+          id: string
+          server_id: number
+          source: string
+          started_at: string
+          user_id: number
+        }
+        Insert: {
+          daily_rate: number
+          expires_at: string
+          id?: string
+          server_id: number
+          source?: string
+          started_at?: string
+          user_id: number
+        }
+        Update: {
+          daily_rate?: number
+          expires_at?: string
+          id?: string
+          server_id?: number
+          source?: string
+          started_at?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gm_user_servers_server_id_fkey"
+            columns: ["server_id"]
+            isOneToOne: false
+            referencedRelation: "gm_servers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gm_user_servers_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "gm_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gm_users: {
+        Row: {
+          ads_day: string | null
+          ads_today: number
+          ads_total: number
+          balance: number
+          bot_blocked: boolean
+          bot_started: boolean
+          created_at: string
+          first_name: string
+          id: number
+          language_code: string | null
+          last_ad_at: string | null
+          last_claim_at: string
+          last_name: string | null
+          last_seen_at: string
+          photo_url: string | null
+          referral_earnings: number
+          referrals_count: number
+          referrer_id: number | null
+          total_deposited: number
+          total_mined: number
+          total_withdrawn: number
+          username: string | null
+          withdraw_unlocked: boolean
+        }
+        Insert: {
+          ads_day?: string | null
+          ads_today?: number
+          ads_total?: number
+          balance?: number
+          bot_blocked?: boolean
+          bot_started?: boolean
+          created_at?: string
+          first_name?: string
+          id: number
+          language_code?: string | null
+          last_ad_at?: string | null
+          last_claim_at?: string
+          last_name?: string | null
+          last_seen_at?: string
+          photo_url?: string | null
+          referral_earnings?: number
+          referrals_count?: number
+          referrer_id?: number | null
+          total_deposited?: number
+          total_mined?: number
+          total_withdrawn?: number
+          username?: string | null
+          withdraw_unlocked?: boolean
+        }
+        Update: {
+          ads_day?: string | null
+          ads_today?: number
+          ads_total?: number
+          balance?: number
+          bot_blocked?: boolean
+          bot_started?: boolean
+          created_at?: string
+          first_name?: string
+          id?: number
+          language_code?: string | null
+          last_ad_at?: string | null
+          last_claim_at?: string
+          last_name?: string | null
+          last_seen_at?: string
+          photo_url?: string | null
+          referral_earnings?: number
+          referrals_count?: number
+          referrer_id?: number | null
+          total_deposited?: number
+          total_mined?: number
+          total_withdrawn?: number
+          username?: string | null
+          withdraw_unlocked?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gm_users_referrer_id_fkey"
+            columns: ["referrer_id"]
+            isOneToOne: false
+            referencedRelation: "gm_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gm_wallet_proofs: {
+        Row: {
+          amount_nano: number
+          attempt_at: string | null
+          chain_time: string
+          created_at: string
+          destination: string
+          error: string | null
+          message_hash: string
+          status: string
+          telegram_message_id: number | null
+          transaction_hash: string
+          updated_at: string
+        }
+        Insert: {
+          amount_nano: number
+          attempt_at?: string | null
+          chain_time: string
+          created_at?: string
+          destination: string
+          error?: string | null
+          message_hash: string
+          status?: string
+          telegram_message_id?: number | null
+          transaction_hash: string
+          updated_at?: string
+        }
+        Update: {
+          amount_nano?: number
+          attempt_at?: string | null
+          chain_time?: string
+          created_at?: string
+          destination?: string
+          error?: string | null
+          message_hash?: string
+          status?: string
+          telegram_message_id?: number | null
+          transaction_hash?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      gm_withdrawals: {
         Row: {
           address: string
           amount: number
           created_at: string
-          fee_payment: string | null
           id: string
-          player_id: number
+          note: string | null
+          processed_at: string | null
+          processed_by: number | null
+          proof_attempt_at: string | null
+          proof_error: string | null
+          proof_message_id: number | null
+          proof_status: string
           status: string
           tx_hash: string | null
-          updated_at: string
+          user_id: number
         }
         Insert: {
           address: string
           amount: number
           created_at?: string
-          fee_payment?: string | null
           id?: string
-          player_id: number
+          note?: string | null
+          processed_at?: string | null
+          processed_by?: number | null
+          proof_attempt_at?: string | null
+          proof_error?: string | null
+          proof_message_id?: number | null
+          proof_status?: string
           status?: string
           tx_hash?: string | null
-          updated_at?: string
+          user_id: number
         }
         Update: {
           address?: string
           amount?: number
           created_at?: string
-          fee_payment?: string | null
           id?: string
-          player_id?: number
+          note?: string | null
+          processed_at?: string | null
+          processed_by?: number | null
+          proof_attempt_at?: string | null
+          proof_error?: string | null
+          proof_message_id?: number | null
+          proof_status?: string
           status?: string
           tx_hash?: string | null
-          updated_at?: string
+          user_id?: number
         }
         Relationships: [
           {
-            foreignKeyName: "talon_withdrawals_fee_payment_fkey"
-            columns: ["fee_payment"]
-            isOneToOne: true
-            referencedRelation: "talon_payments"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "talon_withdrawals_player_id_fkey"
-            columns: ["player_id"]
-            isOneToOne: false
-            referencedRelation: "talon_players"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      tasks: {
-        Row: {
-          completed_at: string | null
-          created_at: string
-          done: boolean
-          due_at: string | null
-          email_id: string | null
-          id: string
-          notes: string | null
-          source: string
-          title: string
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          completed_at?: string | null
-          created_at?: string
-          done?: boolean
-          due_at?: string | null
-          email_id?: string | null
-          id?: string
-          notes?: string | null
-          source?: string
-          title: string
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          completed_at?: string | null
-          created_at?: string
-          done?: boolean
-          due_at?: string | null
-          email_id?: string | null
-          id?: string
-          notes?: string | null
-          source?: string
-          title?: string
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "tasks_email_id_fkey"
-            columns: ["email_id"]
-            isOneToOne: false
-            referencedRelation: "emails"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "tasks_user_id_fkey"
+            foreignKeyName: "gm_withdrawals_user_id_fkey"
             columns: ["user_id"]
             isOneToOne: false
-            referencedRelation: "profiles"
+            referencedRelation: "gm_users"
             referencedColumns: ["id"]
           },
         ]
       }
-      tln_admins: {
+      grm_broadcasts: {
+        Row: {
+          button_text: string | null
+          created_at: string
+          cursor: number
+          done: boolean
+          failed: number
+          gift_id: string | null
+          id: string
+          locked_until: string | null
+          photo: string | null
+          sent: number
+          slot_key: string | null
+          text: string
+        }
+        Insert: {
+          button_text?: string | null
+          created_at?: string
+          cursor?: number
+          done?: boolean
+          failed?: number
+          gift_id?: string | null
+          id?: string
+          locked_until?: string | null
+          photo?: string | null
+          sent?: number
+          slot_key?: string | null
+          text: string
+        }
+        Update: {
+          button_text?: string | null
+          created_at?: string
+          cursor?: number
+          done?: boolean
+          failed?: number
+          gift_id?: string | null
+          id?: string
+          locked_until?: string | null
+          photo?: string | null
+          sent?: number
+          slot_key?: string | null
+          text?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grm_broadcasts_gift_id_fkey"
+            columns: ["gift_id"]
+            isOneToOne: false
+            referencedRelation: "grm_gift_campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      grm_gift_campaigns: {
+        Row: {
+          amount: number
+          claims: number
+          created_at: string
+          expires_at: string
+          id: string
+          key: string | null
+        }
+        Insert: {
+          amount: number
+          claims?: number
+          created_at?: string
+          expires_at: string
+          id?: string
+          key?: string | null
+        }
+        Update: {
+          amount?: number
+          claims?: number
+          created_at?: string
+          expires_at?: string
+          id?: string
+          key?: string | null
+        }
+        Relationships: []
+      }
+      grm_gift_claims: {
+        Row: {
+          campaign_id: string
+          created_at: string
+          user_id: number
+        }
+        Insert: {
+          campaign_id: string
+          created_at?: string
+          user_id: number
+        }
+        Update: {
+          campaign_id?: string
+          created_at?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grm_gift_claims_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "grm_gift_campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      grm_jobs: {
+        Row: {
+          key: string
+          last_run_at: string | null
+          locked_until: string | null
+        }
+        Insert: {
+          key: string
+          last_run_at?: string | null
+          locked_until?: string | null
+        }
+        Update: {
+          key?: string
+          last_run_at?: string | null
+          locked_until?: string | null
+        }
+        Relationships: []
+      }
+      grm_payments: {
+        Row: {
+          amount_nano: number
+          comment: string
+          confirmed_at: string | null
+          created_at: string
+          id: string
+          purpose: string
+          sender: string | null
+          server_id: number | null
+          status: string
+          tx_hash: string | null
+          user_id: number
+        }
+        Insert: {
+          amount_nano: number
+          comment: string
+          confirmed_at?: string | null
+          created_at?: string
+          id?: string
+          purpose: string
+          sender?: string | null
+          server_id?: number | null
+          status?: string
+          tx_hash?: string | null
+          user_id: number
+        }
+        Update: {
+          amount_nano?: number
+          comment?: string
+          confirmed_at?: string | null
+          created_at?: string
+          id?: string
+          purpose?: string
+          sender?: string | null
+          server_id?: number | null
+          status?: string
+          tx_hash?: string | null
+          user_id?: number
+        }
+        Relationships: []
+      }
+      grm_servers: {
+        Row: {
+          active: boolean
+          daily_rate: number
+          duration_days: number
+          hue: number
+          id: number
+          image: number
+          max_per_user: number
+          name: string
+          price: number
+          tier: number
+          unlock: string
+          unlock_target: number
+        }
+        Insert: {
+          active?: boolean
+          daily_rate: number
+          duration_days?: number
+          hue?: number
+          id: number
+          image?: number
+          max_per_user?: number
+          name: string
+          price?: number
+          tier?: number
+          unlock?: string
+          unlock_target?: number
+        }
+        Update: {
+          active?: boolean
+          daily_rate?: number
+          duration_days?: number
+          hue?: number
+          id?: number
+          image?: number
+          max_per_user?: number
+          name?: string
+          price?: number
+          tier?: number
+          unlock?: string
+          unlock_target?: number
+        }
+        Relationships: []
+      }
+      grm_staff: {
         Row: {
           added_by: string | null
           created_at: string
@@ -3585,7 +2301,1577 @@ export type Database = {
         }
         Relationships: []
       }
-      tln_config: {
+      grm_task_done: {
+        Row: {
+          created_at: string
+          task_id: string
+          user_id: number
+        }
+        Insert: {
+          created_at?: string
+          task_id: string
+          user_id: number
+        }
+        Update: {
+          created_at?: string
+          task_id?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grm_task_done_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "grm_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      grm_task_starts: {
+        Row: {
+          started_at: string
+          task_id: string
+          user_id: number
+        }
+        Insert: {
+          started_at?: string
+          task_id: string
+          user_id: number
+        }
+        Update: {
+          started_at?: string
+          task_id?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grm_task_starts_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "grm_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      grm_tasks: {
+        Row: {
+          active: boolean
+          channel: string | null
+          created_at: string
+          created_by: number | null
+          description: string
+          id: string
+          kind: string
+          reward: number
+          sort: number
+          target: number
+          title: string
+          url: string | null
+        }
+        Insert: {
+          active?: boolean
+          channel?: string | null
+          created_at?: string
+          created_by?: number | null
+          description?: string
+          id?: string
+          kind: string
+          reward: number
+          sort?: number
+          target?: number
+          title: string
+          url?: string | null
+        }
+        Update: {
+          active?: boolean
+          channel?: string | null
+          created_at?: string
+          created_by?: number | null
+          description?: string
+          id?: string
+          kind?: string
+          reward?: number
+          sort?: number
+          target?: number
+          title?: string
+          url?: string | null
+        }
+        Relationships: []
+      }
+      grm_user_servers: {
+        Row: {
+          daily_rate: number
+          expires_at: string
+          id: string
+          server_id: number
+          source: string
+          started_at: string
+          user_id: number
+        }
+        Insert: {
+          daily_rate: number
+          expires_at: string
+          id?: string
+          server_id: number
+          source?: string
+          started_at?: string
+          user_id: number
+        }
+        Update: {
+          daily_rate?: number
+          expires_at?: string
+          id?: string
+          server_id?: number
+          source?: string
+          started_at?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grm_user_servers_server_id_fkey"
+            columns: ["server_id"]
+            isOneToOne: false
+            referencedRelation: "grm_servers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      grm_users: {
+        Row: {
+          ads_day: string | null
+          ads_today: number
+          ads_total: number
+          balance: number
+          bot_blocked: boolean
+          bot_started: boolean
+          created_at: string
+          first_name: string
+          lang: string | null
+          last_ad_at: string | null
+          last_claim_at: string
+          last_seen_at: string
+          photo_url: string | null
+          ref_earnings: number
+          referrals_count: number
+          referrals_joined: number
+          referrer_id: number | null
+          tg_id: number
+          total_deposited: number
+          total_mined: number
+          total_withdrawn: number
+          unlocked: boolean
+          unlocked_at: string | null
+          username: string | null
+          wallet_address: string | null
+        }
+        Insert: {
+          ads_day?: string | null
+          ads_today?: number
+          ads_total?: number
+          balance?: number
+          bot_blocked?: boolean
+          bot_started?: boolean
+          created_at?: string
+          first_name?: string
+          lang?: string | null
+          last_ad_at?: string | null
+          last_claim_at?: string
+          last_seen_at?: string
+          photo_url?: string | null
+          ref_earnings?: number
+          referrals_count?: number
+          referrals_joined?: number
+          referrer_id?: number | null
+          tg_id: number
+          total_deposited?: number
+          total_mined?: number
+          total_withdrawn?: number
+          unlocked?: boolean
+          unlocked_at?: string | null
+          username?: string | null
+          wallet_address?: string | null
+        }
+        Update: {
+          ads_day?: string | null
+          ads_today?: number
+          ads_total?: number
+          balance?: number
+          bot_blocked?: boolean
+          bot_started?: boolean
+          created_at?: string
+          first_name?: string
+          lang?: string | null
+          last_ad_at?: string | null
+          last_claim_at?: string
+          last_seen_at?: string
+          photo_url?: string | null
+          ref_earnings?: number
+          referrals_count?: number
+          referrals_joined?: number
+          referrer_id?: number | null
+          tg_id?: number
+          total_deposited?: number
+          total_mined?: number
+          total_withdrawn?: number
+          unlocked?: boolean
+          unlocked_at?: string | null
+          username?: string | null
+          wallet_address?: string | null
+        }
+        Relationships: []
+      }
+      grm_withdrawals: {
+        Row: {
+          address: string
+          amount: number
+          created_at: string
+          id: string
+          note: string | null
+          processed_at: string | null
+          processed_by: number | null
+          status: string
+          tx_hash: string | null
+          user_id: number
+        }
+        Insert: {
+          address: string
+          amount: number
+          created_at?: string
+          id?: string
+          note?: string | null
+          processed_at?: string | null
+          processed_by?: number | null
+          status?: string
+          tx_hash?: string | null
+          user_id: number
+        }
+        Update: {
+          address?: string
+          amount?: number
+          created_at?: string
+          id?: string
+          note?: string | null
+          processed_at?: string | null
+          processed_by?: number | null
+          status?: string
+          tx_hash?: string | null
+          user_id?: number
+        }
+        Relationships: []
+      }
+      hm27_ad_views: {
+        Row: {
+          created_at: string
+          id: string
+          reward: number
+          tg_id: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          reward?: number
+          tg_id: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          reward?: number
+          tg_id?: number
+        }
+        Relationships: []
+      }
+      hm27_game_plays: {
+        Row: {
+          created_at: string
+          game: string
+          id: string
+          reward: number
+          tg_id: number
+        }
+        Insert: {
+          created_at?: string
+          game: string
+          id?: string
+          reward: number
+          tg_id: number
+        }
+        Update: {
+          created_at?: string
+          game?: string
+          id?: string
+          reward?: number
+          tg_id?: number
+        }
+        Relationships: []
+      }
+      hm27_gifts: {
+        Row: {
+          amount: number
+          claimed: boolean
+          created_at: string
+          id: string
+          tg_id: number
+        }
+        Insert: {
+          amount: number
+          claimed?: boolean
+          created_at?: string
+          id?: string
+          tg_id: number
+        }
+        Update: {
+          amount?: number
+          claimed?: boolean
+          created_at?: string
+          id?: string
+          tg_id?: number
+        }
+        Relationships: []
+      }
+      hm27_payments: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          memo: string
+          server_id: string
+          status: string
+          tg_id: number
+          tx_hash: string | null
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          memo: string
+          server_id: string
+          status?: string
+          tg_id: number
+          tx_hash?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          memo?: string
+          server_id?: string
+          status?: string
+          tg_id?: number
+          tx_hash?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      hm27_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: string
+          username: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: string
+          username: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: string
+          username?: string
+        }
+        Relationships: []
+      }
+      hm27_servers: {
+        Row: {
+          id: string
+          image: string
+          name: string
+          price_ton: number
+          rate: number
+          sort: number
+        }
+        Insert: {
+          id: string
+          image: string
+          name: string
+          price_ton: number
+          rate: number
+          sort?: number
+        }
+        Update: {
+          id?: string
+          image?: string
+          name?: string
+          price_ton?: number
+          rate?: number
+          sort?: number
+        }
+        Relationships: []
+      }
+      hm27_task_done: {
+        Row: {
+          created_at: string
+          task_id: string
+          tg_id: number
+        }
+        Insert: {
+          created_at?: string
+          task_id: string
+          tg_id: number
+        }
+        Update: {
+          created_at?: string
+          task_id?: string
+          tg_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hm27_task_done_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "hm27_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      hm27_tasks: {
+        Row: {
+          active: boolean
+          created_at: string
+          id: string
+          kind: string
+          reward: number
+          sort: number
+          target: number
+          title: string
+          updated_at: string
+          url: string | null
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          kind?: string
+          reward?: number
+          sort?: number
+          target?: number
+          title: string
+          updated_at?: string
+          url?: string | null
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          kind?: string
+          reward?: number
+          sort?: number
+          target?: number
+          title?: string
+          updated_at?: string
+          url?: string | null
+        }
+        Relationships: []
+      }
+      hm27_user_servers: {
+        Row: {
+          created_at: string
+          id: string
+          server_id: string
+          tg_id: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          server_id: string
+          tg_id: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          server_id?: string
+          tg_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hm27_user_servers_server_id_fkey"
+            columns: ["server_id"]
+            isOneToOne: false
+            referencedRelation: "hm27_servers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      hm27_users: {
+        Row: {
+          balance: number
+          base_rate: number
+          created_at: string
+          first_name: string | null
+          last_checkin: string | null
+          mining_started_at: string | null
+          ref_count: number
+          referrer_id: number | null
+          tg_id: number
+          updated_at: string
+          username: string | null
+        }
+        Insert: {
+          balance?: number
+          base_rate?: number
+          created_at?: string
+          first_name?: string | null
+          last_checkin?: string | null
+          mining_started_at?: string | null
+          ref_count?: number
+          referrer_id?: number | null
+          tg_id: number
+          updated_at?: string
+          username?: string | null
+        }
+        Update: {
+          balance?: number
+          base_rate?: number
+          created_at?: string
+          first_name?: string | null
+          last_checkin?: string | null
+          mining_started_at?: string | null
+          ref_count?: number
+          referrer_id?: number | null
+          tg_id?: number
+          updated_at?: string
+          username?: string | null
+        }
+        Relationships: []
+      }
+      hm27_withdrawals: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          status: string
+          tg_id: number
+          updated_at: string
+          wallet: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          status?: string
+          tg_id: number
+          updated_at?: string
+          wallet: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          status?: string
+          tg_id?: number
+          updated_at?: string
+          wallet?: string
+        }
+        Relationships: []
+      }
+      job_runs: {
+        Row: {
+          created_at: string
+          cursor_id: number
+          done: boolean
+          key: string
+          sent: number
+        }
+        Insert: {
+          created_at?: string
+          cursor_id?: number
+          done?: boolean
+          key: string
+          sent?: number
+        }
+        Update: {
+          created_at?: string
+          cursor_id?: number
+          done?: boolean
+          key?: string
+          sent?: number
+        }
+        Relationships: []
+      }
+      lumen_gift_claims: {
+        Row: {
+          created_at: string
+          gift_id: string
+          tg_id: number
+        }
+        Insert: {
+          created_at?: string
+          gift_id: string
+          tg_id: number
+        }
+        Update: {
+          created_at?: string
+          gift_id?: string
+          tg_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lumen_gift_claims_gift_id_fkey"
+            columns: ["gift_id"]
+            isOneToOne: false
+            referencedRelation: "lumen_gifts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lumen_gifts: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      lumen_jobs: {
+        Row: {
+          cursor: number
+          last_run: string
+          name: string
+        }
+        Insert: {
+          cursor?: number
+          last_run?: string
+          name: string
+        }
+        Update: {
+          cursor?: number
+          last_run?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      lumen_payments: {
+        Row: {
+          amount_ton: number
+          comment: string
+          created_at: string
+          id: string
+          server_id: string | null
+          status: string
+          tg_id: number
+          tx_hash: string | null
+        }
+        Insert: {
+          amount_ton: number
+          comment: string
+          created_at?: string
+          id?: string
+          server_id?: string | null
+          status?: string
+          tg_id: number
+          tx_hash?: string | null
+        }
+        Update: {
+          amount_ton?: number
+          comment?: string
+          created_at?: string
+          id?: string
+          server_id?: string | null
+          status?: string
+          tg_id?: number
+          tx_hash?: string | null
+        }
+        Relationships: []
+      }
+      lumen_servers: {
+        Row: {
+          id: string
+          image: string
+          name: string
+          price_ton: number
+          rate_boost: number
+          sort: number
+        }
+        Insert: {
+          id?: string
+          image: string
+          name: string
+          price_ton: number
+          rate_boost: number
+          sort?: number
+        }
+        Update: {
+          id?: string
+          image?: string
+          name?: string
+          price_ton?: number
+          rate_boost?: number
+          sort?: number
+        }
+        Relationships: []
+      }
+      lumen_task_admins: {
+        Row: {
+          created_at: string
+          username: string
+        }
+        Insert: {
+          created_at?: string
+          username: string
+        }
+        Update: {
+          created_at?: string
+          username?: string
+        }
+        Relationships: []
+      }
+      lumen_task_done: {
+        Row: {
+          created_at: string
+          task_id: string
+          tg_id: number
+        }
+        Insert: {
+          created_at?: string
+          task_id: string
+          tg_id: number
+        }
+        Update: {
+          created_at?: string
+          task_id?: string
+          tg_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lumen_task_done_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "lumen_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lumen_tasks: {
+        Row: {
+          active: boolean
+          created_at: string
+          id: string
+          kind: string
+          reward: number
+          target: number
+          title: string
+          url: string | null
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          kind?: string
+          reward?: number
+          target?: number
+          title: string
+          url?: string | null
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          kind?: string
+          reward?: number
+          target?: number
+          title?: string
+          url?: string | null
+        }
+        Relationships: []
+      }
+      lumen_user_servers: {
+        Row: {
+          created_at: string
+          id: string
+          server_id: string
+          tg_id: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          server_id: string
+          tg_id: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          server_id?: string
+          tg_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lumen_user_servers_server_id_fkey"
+            columns: ["server_id"]
+            isOneToOne: false
+            referencedRelation: "lumen_servers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lumen_users: {
+        Row: {
+          balance: number
+          base_rate: number
+          created_at: string
+          first_name: string | null
+          games_played: number
+          last_game_at: string | null
+          last_task_ad_at: string | null
+          mining_ends_at: string | null
+          mining_started_at: string | null
+          notified_on: string | null
+          photo_url: string | null
+          ref_count: number
+          referrer_id: number | null
+          tg_id: number
+          username: string | null
+        }
+        Insert: {
+          balance?: number
+          base_rate?: number
+          created_at?: string
+          first_name?: string | null
+          games_played?: number
+          last_game_at?: string | null
+          last_task_ad_at?: string | null
+          mining_ends_at?: string | null
+          mining_started_at?: string | null
+          notified_on?: string | null
+          photo_url?: string | null
+          ref_count?: number
+          referrer_id?: number | null
+          tg_id: number
+          username?: string | null
+        }
+        Update: {
+          balance?: number
+          base_rate?: number
+          created_at?: string
+          first_name?: string | null
+          games_played?: number
+          last_game_at?: string | null
+          last_task_ad_at?: string | null
+          mining_ends_at?: string | null
+          mining_started_at?: string | null
+          notified_on?: string | null
+          photo_url?: string | null
+          ref_count?: number
+          referrer_id?: number | null
+          tg_id?: number
+          username?: string | null
+        }
+        Relationships: []
+      }
+      lumen_withdrawals: {
+        Row: {
+          address: string
+          amount: number
+          created_at: string
+          id: string
+          status: string
+          tg_id: number
+        }
+        Insert: {
+          address: string
+          amount: number
+          created_at?: string
+          id?: string
+          status?: string
+          tg_id: number
+        }
+        Update: {
+          address?: string
+          amount?: number
+          created_at?: string
+          id?: string
+          status?: string
+          tg_id?: number
+        }
+        Relationships: []
+      }
+      news_posts: {
+        Row: {
+          body: string
+          created_at: string
+          id: number
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          id?: number
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: number
+        }
+        Relationships: []
+      }
+      nors_tasks: {
+        Row: {
+          created_at: string
+          handle: string
+          id: string
+          kind: string
+          title: string
+          url: string
+        }
+        Insert: {
+          created_at?: string
+          handle?: string
+          id: string
+          kind?: string
+          title: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          handle?: string
+          id?: string
+          kind?: string
+          title?: string
+          url?: string
+        }
+        Relationships: []
+      }
+      notm_gifts: {
+        Row: {
+          amount: number
+          claimed: boolean
+          created_at: string
+          id: string
+          user_id: number
+        }
+        Insert: {
+          amount: number
+          claimed?: boolean
+          created_at?: string
+          id?: string
+          user_id: number
+        }
+        Update: {
+          amount?: number
+          claimed?: boolean
+          created_at?: string
+          id?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notm_gifts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "notm_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notm_payments: {
+        Row: {
+          amount_ton: number
+          created_at: string
+          id: string
+          memo: string
+          purpose: string
+          status: string
+          tx_hash: string | null
+          user_id: number
+        }
+        Insert: {
+          amount_ton: number
+          created_at?: string
+          id?: string
+          memo: string
+          purpose: string
+          status?: string
+          tx_hash?: string | null
+          user_id: number
+        }
+        Update: {
+          amount_ton?: number
+          created_at?: string
+          id?: string
+          memo?: string
+          purpose?: string
+          status?: string
+          tx_hash?: string | null
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notm_payments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "notm_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notm_settings: {
+        Row: {
+          key: string
+          value: string
+        }
+        Insert: {
+          key: string
+          value: string
+        }
+        Update: {
+          key?: string
+          value?: string
+        }
+        Relationships: []
+      }
+      notm_task_done: {
+        Row: {
+          created_at: string
+          task_id: string
+          user_id: number
+        }
+        Insert: {
+          created_at?: string
+          task_id: string
+          user_id: number
+        }
+        Update: {
+          created_at?: string
+          task_id?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notm_task_done_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "notm_tasks"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notm_task_done_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "notm_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notm_task_managers: {
+        Row: {
+          created_at: string
+          username: string
+        }
+        Insert: {
+          created_at?: string
+          username: string
+        }
+        Update: {
+          created_at?: string
+          username?: string
+        }
+        Relationships: []
+      }
+      notm_tasks: {
+        Row: {
+          active: boolean
+          created_at: string
+          id: string
+          kind: string
+          reward: number
+          sort: number
+          target: number
+          title: string
+          url: string | null
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          kind?: string
+          reward?: number
+          sort?: number
+          target?: number
+          title: string
+          url?: string | null
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          kind?: string
+          reward?: number
+          sort?: number
+          target?: number
+          title?: string
+          url?: string | null
+        }
+        Relationships: []
+      }
+      notm_user_servers: {
+        Row: {
+          created_at: string
+          id: string
+          server_id: string
+          user_id: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          server_id: string
+          user_id: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          server_id?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notm_user_servers_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "notm_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notm_users: {
+        Row: {
+          ads_watched: number
+          balance: number
+          blocked: boolean
+          created_at: string
+          first_name: string | null
+          id: number
+          joined_community: boolean
+          last_checkin: string | null
+          last_game_at: string | null
+          mining_started_at: string | null
+          paid_gram: boolean
+          photo_url: string | null
+          ref_count: number
+          referrer_id: number | null
+          username: string | null
+        }
+        Insert: {
+          ads_watched?: number
+          balance?: number
+          blocked?: boolean
+          created_at?: string
+          first_name?: string | null
+          id: number
+          joined_community?: boolean
+          last_checkin?: string | null
+          last_game_at?: string | null
+          mining_started_at?: string | null
+          paid_gram?: boolean
+          photo_url?: string | null
+          ref_count?: number
+          referrer_id?: number | null
+          username?: string | null
+        }
+        Update: {
+          ads_watched?: number
+          balance?: number
+          blocked?: boolean
+          created_at?: string
+          first_name?: string | null
+          id?: number
+          joined_community?: boolean
+          last_checkin?: string | null
+          last_game_at?: string | null
+          mining_started_at?: string | null
+          paid_gram?: boolean
+          photo_url?: string | null
+          ref_count?: number
+          referrer_id?: number | null
+          username?: string | null
+        }
+        Relationships: []
+      }
+      notm_withdrawals: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          status: string
+          user_id: number
+          wallet: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          status?: string
+          user_id: number
+          wallet: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          status?: string
+          user_id?: number
+          wallet?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notm_withdrawals_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "notm_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orai_ad_views: {
+        Row: {
+          consumed: boolean
+          created_at: string
+          id: number
+          kind: string
+          telegram_id: number
+        }
+        Insert: {
+          consumed?: boolean
+          created_at?: string
+          id?: number
+          kind: string
+          telegram_id: number
+        }
+        Update: {
+          consumed?: boolean
+          created_at?: string
+          id?: number
+          kind?: string
+          telegram_id?: number
+        }
+        Relationships: []
+      }
+      orai_admins: {
+        Row: {
+          added_by: string | null
+          created_at: string
+          role: string
+          username: string
+        }
+        Insert: {
+          added_by?: string | null
+          created_at?: string
+          role?: string
+          username: string
+        }
+        Update: {
+          added_by?: string | null
+          created_at?: string
+          role?: string
+          username?: string
+        }
+        Relationships: []
+      }
+      orai_broadcasts: {
+        Row: {
+          created_at: string
+          cursor_id: number
+          failed: number
+          finished_at: string | null
+          id: string
+          kind: string
+          payload: Json
+          sent: number
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          cursor_id?: number
+          failed?: number
+          finished_at?: string | null
+          id?: string
+          kind: string
+          payload?: Json
+          sent?: number
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          cursor_id?: number
+          failed?: number
+          finished_at?: string | null
+          id?: string
+          kind?: string
+          payload?: Json
+          sent?: number
+          status?: string
+        }
+        Relationships: []
+      }
+      orai_game_sessions: {
+        Row: {
+          finished_at: string | null
+          game: string
+          id: string
+          reward: number | null
+          score: number | null
+          started_at: string
+          telegram_id: number
+        }
+        Insert: {
+          finished_at?: string | null
+          game: string
+          id?: string
+          reward?: number | null
+          score?: number | null
+          started_at?: string
+          telegram_id: number
+        }
+        Update: {
+          finished_at?: string | null
+          game?: string
+          id?: string
+          reward?: number | null
+          score?: number | null
+          started_at?: string
+          telegram_id?: number
+        }
+        Relationships: []
+      }
+      orai_gift_campaigns: {
+        Row: {
+          amount: number
+          created_at: string
+          expires_at: string
+          id: string
+          title: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          expires_at?: string
+          id?: string
+          title?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          expires_at?: string
+          id?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      orai_gift_claims: {
+        Row: {
+          campaign_id: string
+          claimed_at: string
+          telegram_id: number
+        }
+        Insert: {
+          campaign_id: string
+          claimed_at?: string
+          telegram_id: number
+        }
+        Update: {
+          campaign_id?: string
+          claimed_at?: string
+          telegram_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orai_gift_claims_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "orai_gift_campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orai_jobs: {
+        Row: {
+          last_key: string | null
+          locked_until: string | null
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          last_key?: string | null
+          locked_until?: string | null
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          last_key?: string | null
+          locked_until?: string | null
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      orai_news: {
+        Row: {
+          body: string | null
+          created_at: string
+          error: string | null
+          id: string
+          message_id: number | null
+          slot: string | null
+          status: string
+          title: string | null
+        }
+        Insert: {
+          body?: string | null
+          created_at?: string
+          error?: string | null
+          id?: string
+          message_id?: number | null
+          slot?: string | null
+          status?: string
+          title?: string | null
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          error?: string | null
+          id?: string
+          message_id?: number | null
+          slot?: string | null
+          status?: string
+          title?: string | null
+        }
+        Relationships: []
+      }
+      orai_payments: {
+        Row: {
+          action: string
+          amount_nano: number
+          confirmed_at: string | null
+          created_at: string
+          expires_at: string
+          id: string
+          memo: string
+          ref_id: string | null
+          status: string
+          telegram_id: number
+          tx_hash: string | null
+        }
+        Insert: {
+          action: string
+          amount_nano: number
+          confirmed_at?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          memo: string
+          ref_id?: string | null
+          status?: string
+          telegram_id: number
+          tx_hash?: string | null
+        }
+        Update: {
+          action?: string
+          amount_nano?: number
+          confirmed_at?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          memo?: string
+          ref_id?: string | null
+          status?: string
+          telegram_id?: number
+          tx_hash?: string | null
+        }
+        Relationships: []
+      }
+      orai_server_ad_progress: {
+        Row: {
+          ads: number
+          server_id: string
+          telegram_id: number
+          updated_at: string
+        }
+        Insert: {
+          ads?: number
+          server_id: string
+          telegram_id: number
+          updated_at?: string
+        }
+        Update: {
+          ads?: number
+          server_id?: string
+          telegram_id?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orai_server_ad_progress_server_id_fkey"
+            columns: ["server_id"]
+            isOneToOne: false
+            referencedRelation: "orai_servers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orai_servers: {
+        Row: {
+          active: boolean
+          ads_required: number | null
+          created_at: string
+          duration_days: number
+          id: string
+          name: string
+          price_ton: number
+          rate_boost: number
+          slug: string
+          sort: number
+          tagline: string
+        }
+        Insert: {
+          active?: boolean
+          ads_required?: number | null
+          created_at?: string
+          duration_days?: number
+          id?: string
+          name: string
+          price_ton: number
+          rate_boost: number
+          slug: string
+          sort?: number
+          tagline?: string
+        }
+        Update: {
+          active?: boolean
+          ads_required?: number | null
+          created_at?: string
+          duration_days?: number
+          id?: string
+          name?: string
+          price_ton?: number
+          rate_boost?: number
+          slug?: string
+          sort?: number
+          tagline?: string
+        }
+        Relationships: []
+      }
+      orai_settings: {
         Row: {
           key: string
           updated_at: string
@@ -3603,549 +3889,47 @@ export type Database = {
         }
         Relationships: []
       }
-      tln_contest_rewards: {
+      orai_task_claims: {
         Row: {
-          contest_day: string
-          created_at: string
-          id: string
-          invites: number
-          notified_at: string | null
-          rank: number
-          reward: number
-          tg_id: number
-          updated_at: string
-        }
-        Insert: {
-          contest_day: string
-          created_at?: string
-          id?: string
-          invites: number
-          notified_at?: string | null
-          rank: number
-          reward: number
-          tg_id: number
-          updated_at?: string
-        }
-        Update: {
-          contest_day?: string
-          created_at?: string
-          id?: string
-          invites?: number
-          notified_at?: string | null
-          rank?: number
-          reward?: number
-          tg_id?: number
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "tln_contest_rewards_tg_id_fkey"
-            columns: ["tg_id"]
-            isOneToOne: false
-            referencedRelation: "tln_players"
-            referencedColumns: ["tg_id"]
-          },
-        ]
-      }
-      tln_crew: {
-        Row: {
-          bonus: number
-          id: string
-          image: string
-          name: string
-          price_gram: number | null
-          sort: number
-          tagline: string
-          target: number | null
-          unlock: string
-        }
-        Insert: {
-          bonus?: number
-          id: string
-          image: string
-          name: string
-          price_gram?: number | null
-          sort?: number
-          tagline?: string
-          target?: number | null
-          unlock?: string
-        }
-        Update: {
-          bonus?: number
-          id?: string
-          image?: string
-          name?: string
-          price_gram?: number | null
-          sort?: number
-          tagline?: string
-          target?: number | null
-          unlock?: string
-        }
-        Relationships: []
-      }
-      tln_gift_claims: {
-        Row: {
-          claimed_at: string
-          gift_id: string
-          tg_id: number
-        }
-        Insert: {
-          claimed_at?: string
-          gift_id: string
-          tg_id: number
-        }
-        Update: {
-          claimed_at?: string
-          gift_id?: string
-          tg_id?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "tln_gift_claims_gift_id_fkey"
-            columns: ["gift_id"]
-            isOneToOne: false
-            referencedRelation: "tln_gifts"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "tln_gift_claims_tg_id_fkey"
-            columns: ["tg_id"]
-            isOneToOne: false
-            referencedRelation: "tln_players"
-            referencedColumns: ["tg_id"]
-          },
-        ]
-      }
-      tln_gifts: {
-        Row: {
-          amount: number
-          claims: number
-          created_at: string
-          expires_at: string
-          id: string
-          title: string
-        }
-        Insert: {
-          amount: number
-          claims?: number
-          created_at?: string
-          expires_at: string
-          id?: string
-          title: string
-        }
-        Update: {
-          amount?: number
-          claims?: number
-          created_at?: string
-          expires_at?: string
-          id?: string
-          title?: string
-        }
-        Relationships: []
-      }
-      tln_jobs: {
-        Row: {
-          created_at: string
-          cursor: number
-          error: string | null
-          failed: number
-          finished_at: string | null
-          id: string
-          kind: string
-          payload: Json
-          sent: number
-          slot_key: string
-          status: string
-        }
-        Insert: {
-          created_at?: string
-          cursor?: number
-          error?: string | null
-          failed?: number
-          finished_at?: string | null
-          id?: string
-          kind: string
-          payload?: Json
-          sent?: number
-          slot_key: string
-          status?: string
-        }
-        Update: {
-          created_at?: string
-          cursor?: number
-          error?: string | null
-          failed?: number
-          finished_at?: string | null
-          id?: string
-          kind?: string
-          payload?: Json
-          sent?: number
-          slot_key?: string
-          status?: string
-        }
-        Relationships: []
-      }
-      tln_ledger: {
-        Row: {
-          amount: number
-          created_at: string
-          id: number
-          reason: string
-          ref: string | null
-          tg_id: number
-        }
-        Insert: {
-          amount: number
-          created_at?: string
-          id?: number
-          reason: string
-          ref?: string | null
-          tg_id: number
-        }
-        Update: {
-          amount?: number
-          created_at?: string
-          id?: number
-          reason?: string
-          ref?: string | null
-          tg_id?: number
-        }
-        Relationships: []
-      }
-      tln_owned_crew: {
-        Row: {
-          acquired_at: string
-          crew_id: string
-          tg_id: number
-        }
-        Insert: {
-          acquired_at?: string
-          crew_id: string
-          tg_id: number
-        }
-        Update: {
-          acquired_at?: string
-          crew_id?: string
-          tg_id?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "tln_owned_crew_crew_id_fkey"
-            columns: ["crew_id"]
-            isOneToOne: false
-            referencedRelation: "tln_crew"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "tln_owned_crew_tg_id_fkey"
-            columns: ["tg_id"]
-            isOneToOne: false
-            referencedRelation: "tln_players"
-            referencedColumns: ["tg_id"]
-          },
-        ]
-      }
-      tln_owned_servers: {
-        Row: {
-          acquired_at: string
-          expires_at: string | null
-          id: string
-          server_id: number
-          source: string
-          tg_id: number
-        }
-        Insert: {
-          acquired_at?: string
-          expires_at?: string | null
-          id?: string
-          server_id: number
-          source?: string
-          tg_id: number
-        }
-        Update: {
-          acquired_at?: string
-          expires_at?: string | null
-          id?: string
-          server_id?: number
-          source?: string
-          tg_id?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "tln_owned_servers_server_id_fkey"
-            columns: ["server_id"]
-            isOneToOne: false
-            referencedRelation: "tln_servers"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "tln_owned_servers_tg_id_fkey"
-            columns: ["tg_id"]
-            isOneToOne: false
-            referencedRelation: "tln_players"
-            referencedColumns: ["tg_id"]
-          },
-        ]
-      }
-      tln_payments: {
-        Row: {
-          amount_gram: number
-          created_at: string
-          id: string
-          item: string | null
-          kind: string
-          memo: string
-          notified: boolean
-          paid_at: string | null
-          sender: string | null
-          status: string
-          tg_id: number
-          tx_hash: string | null
-        }
-        Insert: {
-          amount_gram: number
-          created_at?: string
-          id?: string
-          item?: string | null
-          kind: string
-          memo: string
-          notified?: boolean
-          paid_at?: string | null
-          sender?: string | null
-          status?: string
-          tg_id: number
-          tx_hash?: string | null
-        }
-        Update: {
-          amount_gram?: number
-          created_at?: string
-          id?: string
-          item?: string | null
-          kind?: string
-          memo?: string
-          notified?: boolean
-          paid_at?: string | null
-          sender?: string | null
-          status?: string
-          tg_id?: number
-          tx_hash?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "tln_payments_tg_id_fkey"
-            columns: ["tg_id"]
-            isOneToOne: false
-            referencedRelation: "tln_players"
-            referencedColumns: ["tg_id"]
-          },
-        ]
-      }
-      tln_players: {
-        Row: {
-          active_invites: number
-          ads_day: string
-          ads_today: number
-          ads_total: number
-          balance: number
-          banned: boolean
-          bot_blocked: boolean
-          community_joined: boolean
-          created_at: string
-          crew_id: string
-          first_name: string | null
-          gram_spent: number
-          invites: number
-          lang: string | null
-          last_ad_at: string | null
-          last_checkin: string | null
-          last_claim_at: string
-          last_name: string | null
-          last_seen_at: string
-          mined_total: number
-          pass_until: string | null
-          photo_url: string | null
-          ref_activated: boolean
-          ref_earned: number
-          referrer_id: number | null
-          storage_hours: number
-          streak: number
-          tg_id: number
-          turbo_stacks: number
-          turbo_until: string | null
-          username: string | null
-          wallet: string | null
-        }
-        Insert: {
-          active_invites?: number
-          ads_day?: string
-          ads_today?: number
-          ads_total?: number
-          balance?: number
-          banned?: boolean
-          bot_blocked?: boolean
-          community_joined?: boolean
-          created_at?: string
-          crew_id?: string
-          first_name?: string | null
-          gram_spent?: number
-          invites?: number
-          lang?: string | null
-          last_ad_at?: string | null
-          last_checkin?: string | null
-          last_claim_at?: string
-          last_name?: string | null
-          last_seen_at?: string
-          mined_total?: number
-          pass_until?: string | null
-          photo_url?: string | null
-          ref_activated?: boolean
-          ref_earned?: number
-          referrer_id?: number | null
-          storage_hours?: number
-          streak?: number
-          tg_id: number
-          turbo_stacks?: number
-          turbo_until?: string | null
-          username?: string | null
-          wallet?: string | null
-        }
-        Update: {
-          active_invites?: number
-          ads_day?: string
-          ads_today?: number
-          ads_total?: number
-          balance?: number
-          banned?: boolean
-          bot_blocked?: boolean
-          community_joined?: boolean
-          created_at?: string
-          crew_id?: string
-          first_name?: string | null
-          gram_spent?: number
-          invites?: number
-          lang?: string | null
-          last_ad_at?: string | null
-          last_checkin?: string | null
-          last_claim_at?: string
-          last_name?: string | null
-          last_seen_at?: string
-          mined_total?: number
-          pass_until?: string | null
-          photo_url?: string | null
-          ref_activated?: boolean
-          ref_earned?: number
-          referrer_id?: number | null
-          storage_hours?: number
-          streak?: number
-          tg_id?: number
-          turbo_stacks?: number
-          turbo_until?: string | null
-          username?: string | null
-          wallet?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "tln_players_referrer_id_fkey"
-            columns: ["referrer_id"]
-            isOneToOne: false
-            referencedRelation: "tln_players"
-            referencedColumns: ["tg_id"]
-          },
-        ]
-      }
-      tln_servers: {
-        Row: {
-          active: boolean
-          duration_days: number | null
-          family: number
-          id: number
-          level: number
-          name: string
-          price_gram: number | null
-          rate_per_hour: number
-          tint: string
-          unlock: string
-          unlock_target: number | null
-        }
-        Insert: {
-          active?: boolean
-          duration_days?: number | null
-          family: number
-          id: number
-          level: number
-          name: string
-          price_gram?: number | null
-          rate_per_hour: number
-          tint: string
-          unlock?: string
-          unlock_target?: number | null
-        }
-        Update: {
-          active?: boolean
-          duration_days?: number | null
-          family?: number
-          id?: number
-          level?: number
-          name?: string
-          price_gram?: number | null
-          rate_per_hour?: number
-          tint?: string
-          unlock?: string
-          unlock_target?: number | null
-        }
-        Relationships: []
-      }
-      tln_task_claims: {
-        Row: {
-          claimed_at: string
-          period: string
-          reward: number
+          completed_at: string | null
+          started_at: string
           task_id: string
-          tg_id: number
+          telegram_id: number
         }
         Insert: {
-          claimed_at?: string
-          period?: string
-          reward?: number
+          completed_at?: string | null
+          started_at?: string
           task_id: string
-          tg_id: number
+          telegram_id: number
         }
         Update: {
-          claimed_at?: string
-          period?: string
-          reward?: number
+          completed_at?: string | null
+          started_at?: string
           task_id?: string
-          tg_id?: number
+          telegram_id?: number
         }
         Relationships: [
           {
-            foreignKeyName: "tln_task_claims_task_id_fkey"
+            foreignKeyName: "orai_task_claims_task_id_fkey"
             columns: ["task_id"]
             isOneToOne: false
-            referencedRelation: "tln_tasks"
+            referencedRelation: "orai_tasks"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "tln_task_claims_tg_id_fkey"
-            columns: ["tg_id"]
-            isOneToOne: false
-            referencedRelation: "tln_players"
-            referencedColumns: ["tg_id"]
           },
         ]
       }
-      tln_tasks: {
+      orai_tasks: {
         Row: {
           active: boolean
-          chat: string | null
+          chat_id: string | null
           created_at: string
-          created_by: number | null
+          created_by: string | null
           description: string
           icon: string
           id: string
-          image_url: string | null
           kind: string
           reward: number
+          reward_server_id: string | null
           sort: number
           target: number
           title: string
@@ -4154,15 +3938,15 @@ export type Database = {
         }
         Insert: {
           active?: boolean
-          chat?: string | null
+          chat_id?: string | null
           created_at?: string
-          created_by?: number | null
+          created_by?: string | null
           description?: string
           icon?: string
           id?: string
-          image_url?: string | null
           kind?: string
           reward?: number
+          reward_server_id?: string | null
           sort?: number
           target?: number
           title: string
@@ -4171,161 +3955,1034 @@ export type Database = {
         }
         Update: {
           active?: boolean
-          chat?: string | null
+          chat_id?: string | null
           created_at?: string
-          created_by?: number | null
+          created_by?: string | null
           description?: string
           icon?: string
           id?: string
-          image_url?: string | null
           kind?: string
           reward?: number
+          reward_server_id?: string | null
           sort?: number
           target?: number
           title?: string
           updated_at?: string
           url?: string | null
         }
+        Relationships: [
+          {
+            foreignKeyName: "orai_tasks_reward_server_id_fkey"
+            columns: ["reward_server_id"]
+            isOneToOne: false
+            referencedRelation: "orai_servers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orai_user_servers: {
+        Row: {
+          expires_at: string
+          id: string
+          payment_id: string | null
+          purchased_at: string
+          server_id: string
+          telegram_id: number
+        }
+        Insert: {
+          expires_at: string
+          id?: string
+          payment_id?: string | null
+          purchased_at?: string
+          server_id: string
+          telegram_id: number
+        }
+        Update: {
+          expires_at?: string
+          id?: string
+          payment_id?: string | null
+          purchased_at?: string
+          server_id?: string
+          telegram_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orai_user_servers_server_id_fkey"
+            columns: ["server_id"]
+            isOneToOne: false
+            referencedRelation: "orai_servers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orai_users: {
+        Row: {
+          ads_day: string | null
+          ads_today: number
+          ads_total: number
+          balance: number
+          bot_blocked: boolean
+          bot_started: boolean
+          created_at: string
+          first_name: string | null
+          language_code: string | null
+          last_name: string | null
+          last_seen_at: string
+          mine_accrued: number
+          mine_boosts: number
+          mine_ends_at: string | null
+          mine_rate: number
+          mine_segment_at: string | null
+          mine_started_at: string | null
+          photo_url: string | null
+          referrals_count: number
+          referrer_id: number | null
+          telegram_id: number
+          total_mined: number
+          total_withdrawn: number
+          username: string | null
+          withdraw_unlocked: boolean
+        }
+        Insert: {
+          ads_day?: string | null
+          ads_today?: number
+          ads_total?: number
+          balance?: number
+          bot_blocked?: boolean
+          bot_started?: boolean
+          created_at?: string
+          first_name?: string | null
+          language_code?: string | null
+          last_name?: string | null
+          last_seen_at?: string
+          mine_accrued?: number
+          mine_boosts?: number
+          mine_ends_at?: string | null
+          mine_rate?: number
+          mine_segment_at?: string | null
+          mine_started_at?: string | null
+          photo_url?: string | null
+          referrals_count?: number
+          referrer_id?: number | null
+          telegram_id: number
+          total_mined?: number
+          total_withdrawn?: number
+          username?: string | null
+          withdraw_unlocked?: boolean
+        }
+        Update: {
+          ads_day?: string | null
+          ads_today?: number
+          ads_total?: number
+          balance?: number
+          bot_blocked?: boolean
+          bot_started?: boolean
+          created_at?: string
+          first_name?: string | null
+          language_code?: string | null
+          last_name?: string | null
+          last_seen_at?: string
+          mine_accrued?: number
+          mine_boosts?: number
+          mine_ends_at?: string | null
+          mine_rate?: number
+          mine_segment_at?: string | null
+          mine_started_at?: string | null
+          photo_url?: string | null
+          referrals_count?: number
+          referrer_id?: number | null
+          telegram_id?: number
+          total_mined?: number
+          total_withdrawn?: number
+          username?: string | null
+          withdraw_unlocked?: boolean
+        }
         Relationships: []
       }
-      tln_withdrawals: {
+      orai_withdrawals: {
+        Row: {
+          address: string
+          amount: number
+          attempts: number
+          created_at: string
+          error: string | null
+          id: string
+          processed_at: string | null
+          seqno: number | null
+          status: string
+          telegram_id: number
+        }
+        Insert: {
+          address: string
+          amount: number
+          attempts?: number
+          created_at?: string
+          error?: string | null
+          id?: string
+          processed_at?: string | null
+          seqno?: number | null
+          status?: string
+          telegram_id: number
+        }
+        Update: {
+          address?: string
+          amount?: number
+          attempts?: number
+          created_at?: string
+          error?: string | null
+          id?: string
+          processed_at?: string | null
+          seqno?: number | null
+          status?: string
+          telegram_id?: number
+        }
+        Relationships: []
+      }
+      orange_ad_views: {
+        Row: {
+          created_at: string
+          id: number
+          purpose: string
+          used: boolean
+          user_id: number
+        }
+        Insert: {
+          created_at?: string
+          id?: number
+          purpose: string
+          used?: boolean
+          user_id: number
+        }
+        Update: {
+          created_at?: string
+          id?: number
+          purpose?: string
+          used?: boolean
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orange_ad_views_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "orange_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      orange_admins: {
+        Row: {
+          added_by: string | null
+          created_at: string
+          role: string
+          username: string
+        }
+        Insert: {
+          added_by?: string | null
+          created_at?: string
+          role?: string
+          username: string
+        }
+        Update: {
+          added_by?: string | null
+          created_at?: string
+          role?: string
+          username?: string
+        }
+        Relationships: []
+      }
+      orange_game_sessions: {
+        Row: {
+          doubled: boolean
+          finished: boolean
+          game: string
+          id: string
+          reward: number
+          score: number
+          started_at: string
+          user_id: number
+        }
+        Insert: {
+          doubled?: boolean
+          finished?: boolean
+          game: string
+          id?: string
+          reward?: number
+          score?: number
+          started_at?: string
+          user_id: number
+        }
+        Update: {
+          doubled?: boolean
+          finished?: boolean
+          game?: string
+          id?: string
+          reward?: number
+          score?: number
+          started_at?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orange_game_sessions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "orange_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      orange_gifts: {
+        Row: {
+          amount: number
+          claimed: boolean
+          claimed_at: string | null
+          created_at: string
+          expires_at: string
+          id: string
+          user_id: number
+        }
+        Insert: {
+          amount: number
+          claimed?: boolean
+          claimed_at?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          user_id: number
+        }
+        Update: {
+          amount?: number
+          claimed?: boolean
+          claimed_at?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orange_gifts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "orange_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      orange_jobs: {
+        Row: {
+          created_at: string
+          cursor_id: number
+          done: boolean
+          key: string
+          kind: string
+          sent: number
+        }
+        Insert: {
+          created_at?: string
+          cursor_id?: number
+          done?: boolean
+          key: string
+          kind: string
+          sent?: number
+        }
+        Update: {
+          created_at?: string
+          cursor_id?: number
+          done?: boolean
+          key?: string
+          kind?: string
+          sent?: number
+        }
+        Relationships: []
+      }
+      orange_news: {
+        Row: {
+          body: string
+          created_at: string
+          id: number
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          id?: number
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: number
+        }
+        Relationships: []
+      }
+      orange_payments: {
+        Row: {
+          amount_nano: number
+          confirmed_at: string | null
+          created_at: string
+          id: string
+          kind: string
+          memo: string
+          ref_id: string | null
+          status: string
+          tx_hash: string | null
+          user_id: number
+        }
+        Insert: {
+          amount_nano: number
+          confirmed_at?: string | null
+          created_at?: string
+          id?: string
+          kind?: string
+          memo: string
+          ref_id?: string | null
+          status?: string
+          tx_hash?: string | null
+          user_id: number
+        }
+        Update: {
+          amount_nano?: number
+          confirmed_at?: string | null
+          created_at?: string
+          id?: string
+          kind?: string
+          memo?: string
+          ref_id?: string | null
+          status?: string
+          tx_hash?: string | null
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orange_payments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "orange_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      orange_servers: {
+        Row: {
+          active: boolean
+          color: string
+          duration_days: number
+          id: string
+          name: string
+          price_ton: number
+          rate_per_hour: number
+          sort: number
+          tier: number
+        }
+        Insert: {
+          active?: boolean
+          color?: string
+          duration_days?: number
+          id: string
+          name: string
+          price_ton: number
+          rate_per_hour: number
+          sort?: number
+          tier?: number
+        }
+        Update: {
+          active?: boolean
+          color?: string
+          duration_days?: number
+          id?: string
+          name?: string
+          price_ton?: number
+          rate_per_hour?: number
+          sort?: number
+          tier?: number
+        }
+        Relationships: []
+      }
+      orange_task_claims: {
+        Row: {
+          created_at: string
+          task_id: string
+          user_id: number
+        }
+        Insert: {
+          created_at?: string
+          task_id: string
+          user_id: number
+        }
+        Update: {
+          created_at?: string
+          task_id?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orange_task_claims_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "orange_tasks"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orange_task_claims_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "orange_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      orange_tasks: {
+        Row: {
+          active: boolean
+          chat_id: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          icon: string
+          id: string
+          kind: string
+          reward: number
+          sort: number
+          target: number
+          title: string
+          url: string | null
+        }
+        Insert: {
+          active?: boolean
+          chat_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          icon?: string
+          id?: string
+          kind?: string
+          reward?: number
+          sort?: number
+          target?: number
+          title: string
+          url?: string | null
+        }
+        Update: {
+          active?: boolean
+          chat_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          icon?: string
+          id?: string
+          kind?: string
+          reward?: number
+          sort?: number
+          target?: number
+          title?: string
+          url?: string | null
+        }
+        Relationships: []
+      }
+      orange_user_servers: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          rate_per_hour: number
+          server_id: string
+          user_id: number
+        }
+        Insert: {
+          created_at?: string
+          expires_at: string
+          id?: string
+          rate_per_hour: number
+          server_id: string
+          user_id: number
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          rate_per_hour?: number
+          server_id?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orange_user_servers_server_id_fkey"
+            columns: ["server_id"]
+            isOneToOne: false
+            referencedRelation: "orange_servers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orange_user_servers_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "orange_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      orange_users: {
+        Row: {
+          ads_date: string | null
+          ads_today: number
+          ads_total: number
+          balance: number
+          boost_until: string | null
+          bot_blocked: boolean
+          created_at: string
+          daily_last: string | null
+          daily_streak: number
+          first_name: string | null
+          games_date: string | null
+          games_today: number
+          last_ad_at: string | null
+          last_seen: string
+          mining_last_tick: string | null
+          mining_pending: number
+          mining_rate: number
+          mining_started_at: string | null
+          photo_url: string | null
+          ref_count: number
+          ref_earned: number
+          referrer_id: number | null
+          started_bot: boolean
+          tg_id: number
+          total_mined: number
+          username: string | null
+        }
+        Insert: {
+          ads_date?: string | null
+          ads_today?: number
+          ads_total?: number
+          balance?: number
+          boost_until?: string | null
+          bot_blocked?: boolean
+          created_at?: string
+          daily_last?: string | null
+          daily_streak?: number
+          first_name?: string | null
+          games_date?: string | null
+          games_today?: number
+          last_ad_at?: string | null
+          last_seen?: string
+          mining_last_tick?: string | null
+          mining_pending?: number
+          mining_rate?: number
+          mining_started_at?: string | null
+          photo_url?: string | null
+          ref_count?: number
+          ref_earned?: number
+          referrer_id?: number | null
+          started_bot?: boolean
+          tg_id: number
+          total_mined?: number
+          username?: string | null
+        }
+        Update: {
+          ads_date?: string | null
+          ads_today?: number
+          ads_total?: number
+          balance?: number
+          boost_until?: string | null
+          bot_blocked?: boolean
+          created_at?: string
+          daily_last?: string | null
+          daily_streak?: number
+          first_name?: string | null
+          games_date?: string | null
+          games_today?: number
+          last_ad_at?: string | null
+          last_seen?: string
+          mining_last_tick?: string | null
+          mining_pending?: number
+          mining_rate?: number
+          mining_started_at?: string | null
+          photo_url?: string | null
+          ref_count?: number
+          ref_earned?: number
+          referrer_id?: number | null
+          started_bot?: boolean
+          tg_id?: number
+          total_mined?: number
+          username?: string | null
+        }
+        Relationships: []
+      }
+      orange_wallet_confirmations: {
+        Row: {
+          address: string
+          confirmed_at: string
+          payment_id: string
+          user_id: number
+        }
+        Insert: {
+          address: string
+          confirmed_at?: string
+          payment_id: string
+          user_id: number
+        }
+        Update: {
+          address?: string
+          confirmed_at?: string
+          payment_id?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orange_wallet_confirmations_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: true
+            referencedRelation: "orange_payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orange_wallet_confirmations_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "orange_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      orange_withdrawals: {
         Row: {
           address: string
           amount: number
           created_at: string
-          fee_payment_id: string
           id: string
           note: string | null
           processed_at: string | null
-          processed_by: string | null
           status: string
-          tg_id: number
-          tx_hash: string | null
+          user_id: number
         }
         Insert: {
           address: string
           amount: number
           created_at?: string
-          fee_payment_id: string
           id?: string
           note?: string | null
           processed_at?: string | null
-          processed_by?: string | null
           status?: string
-          tg_id: number
-          tx_hash?: string | null
+          user_id: number
         }
         Update: {
           address?: string
           amount?: number
           created_at?: string
-          fee_payment_id?: string
           id?: string
           note?: string | null
           processed_at?: string | null
-          processed_by?: string | null
           status?: string
-          tg_id?: number
-          tx_hash?: string | null
+          user_id?: number
         }
         Relationships: [
           {
-            foreignKeyName: "tln_withdrawals_fee_payment_id_fkey"
-            columns: ["fee_payment_id"]
-            isOneToOne: true
-            referencedRelation: "tln_payments"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "tln_withdrawals_tg_id_fkey"
-            columns: ["tg_id"]
+            foreignKeyName: "orange_withdrawals_user_id_fkey"
+            columns: ["user_id"]
             isOneToOne: false
-            referencedRelation: "tln_players"
+            referencedRelation: "orange_users"
             referencedColumns: ["tg_id"]
           },
         ]
       }
-      user_roles: {
+      payments: {
         Row: {
+          amount_ton: number
+          confirmed_at: string | null
           created_at: string
           id: string
-          role: Database["public"]["Enums"]["app_role"]
-          user_id: string
+          memo: string
+          server_id: string | null
+          status: string
+          tx_hash: string | null
+          user_id: number
         }
         Insert: {
+          amount_ton: number
+          confirmed_at?: string | null
           created_at?: string
           id?: string
-          role: Database["public"]["Enums"]["app_role"]
-          user_id: string
+          memo: string
+          server_id?: string | null
+          status?: string
+          tx_hash?: string | null
+          user_id: number
         }
         Update: {
+          amount_ton?: number
+          confirmed_at?: string | null
           created_at?: string
           id?: string
-          role?: Database["public"]["Enums"]["app_role"]
-          user_id?: string
-        }
-        Relationships: []
-      }
-      user_settings: {
-        Row: {
-          auto_summarize: boolean
-          auto_translate: boolean
-          daily_brief_enabled: boolean
-          daily_brief_time: string
-          locale: string
-          shield_level: string
-          signature: string | null
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          auto_summarize?: boolean
-          auto_translate?: boolean
-          daily_brief_enabled?: boolean
-          daily_brief_time?: string
-          locale?: string
-          shield_level?: string
-          signature?: string | null
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          auto_summarize?: boolean
-          auto_translate?: boolean
-          daily_brief_enabled?: boolean
-          daily_brief_time?: string
-          locale?: string
-          shield_level?: string
-          signature?: string | null
-          updated_at?: string
-          user_id?: string
+          memo?: string
+          server_id?: string | null
+          status?: string
+          tx_hash?: string | null
+          user_id?: number
         }
         Relationships: [
           {
-            foreignKeyName: "user_settings_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: true
-            referencedRelation: "profiles"
+            foreignKeyName: "payments_server_id_fkey"
+            columns: ["server_id"]
+            isOneToOne: false
+            referencedRelation: "servers"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "payments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["tg_id"]
+          },
         ]
+      }
+      servers: {
+        Row: {
+          active: boolean
+          duration_days: number
+          id: string
+          image: string
+          max_supply: number | null
+          name: string
+          price_ton: number
+          rate_per_hour: number
+          sort: number
+          tier: number
+        }
+        Insert: {
+          active?: boolean
+          duration_days?: number
+          id?: string
+          image?: string
+          max_supply?: number | null
+          name: string
+          price_ton: number
+          rate_per_hour: number
+          sort?: number
+          tier?: number
+        }
+        Update: {
+          active?: boolean
+          duration_days?: number
+          id?: string
+          image?: string
+          max_supply?: number | null
+          name?: string
+          price_ton?: number
+          rate_per_hour?: number
+          sort?: number
+          tier?: number
+        }
+        Relationships: []
+      }
+      task_completions: {
+        Row: {
+          created_at: string
+          task_id: string
+          user_id: number
+        }
+        Insert: {
+          created_at?: string
+          task_id: string
+          user_id: number
+        }
+        Update: {
+          created_at?: string
+          task_id?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "task_completions_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "tasks"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "task_completions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      tasks: {
+        Row: {
+          active: boolean
+          chat_id: string | null
+          created_at: string
+          description: string | null
+          icon: string
+          id: string
+          image: string | null
+          kind: string
+          reward: number
+          sort: number
+          target: number
+          title: string
+          url: string | null
+        }
+        Insert: {
+          active?: boolean
+          chat_id?: string | null
+          created_at?: string
+          description?: string | null
+          icon?: string
+          id?: string
+          image?: string | null
+          kind?: string
+          reward?: number
+          sort?: number
+          target?: number
+          title: string
+          url?: string | null
+        }
+        Update: {
+          active?: boolean
+          chat_id?: string | null
+          created_at?: string
+          description?: string | null
+          icon?: string
+          id?: string
+          image?: string | null
+          kind?: string
+          reward?: number
+          sort?: number
+          target?: number
+          title?: string
+          url?: string | null
+        }
+        Relationships: []
+      }
+      user_servers: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          rate_per_hour: number
+          server_id: string
+          user_id: number
+        }
+        Insert: {
+          created_at?: string
+          expires_at: string
+          id?: string
+          rate_per_hour: number
+          server_id: string
+          user_id: number
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          rate_per_hour?: number
+          server_id?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_servers_server_id_fkey"
+            columns: ["server_id"]
+            isOneToOne: false
+            referencedRelation: "servers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_servers_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      users: {
+        Row: {
+          ad_boost_until: string | null
+          ads_date: string | null
+          ads_today: number
+          balance: number
+          blocked: boolean
+          created_at: string
+          first_name: string | null
+          games_date: string | null
+          games_today: number
+          last_seen: string
+          mining_started_at: string | null
+          photo_url: string | null
+          ref_count: number
+          ref_earned: number
+          referrer_id: number | null
+          started_bot: boolean
+          tg_id: number
+          total_mined: number
+          username: string | null
+        }
+        Insert: {
+          ad_boost_until?: string | null
+          ads_date?: string | null
+          ads_today?: number
+          balance?: number
+          blocked?: boolean
+          created_at?: string
+          first_name?: string | null
+          games_date?: string | null
+          games_today?: number
+          last_seen?: string
+          mining_started_at?: string | null
+          photo_url?: string | null
+          ref_count?: number
+          ref_earned?: number
+          referrer_id?: number | null
+          started_bot?: boolean
+          tg_id: number
+          total_mined?: number
+          username?: string | null
+        }
+        Update: {
+          ad_boost_until?: string | null
+          ads_date?: string | null
+          ads_today?: number
+          balance?: number
+          blocked?: boolean
+          created_at?: string
+          first_name?: string | null
+          games_date?: string | null
+          games_today?: number
+          last_seen?: string
+          mining_started_at?: string | null
+          photo_url?: string | null
+          ref_count?: number
+          ref_earned?: number
+          referrer_id?: number | null
+          started_bot?: boolean
+          tg_id?: number
+          total_mined?: number
+          username?: string | null
+        }
+        Relationships: []
       }
       wall_ad_views: {
         Row: {
           created_at: string
           id: number
+          provider: string
           reward: number
           tg_id: number
         }
         Insert: {
           created_at?: string
           id?: number
+          provider?: string
           reward: number
           tg_id: number
         }
         Update: {
           created_at?: string
           id?: number
+          provider?: string
           reward?: number
           tg_id?: number
         }
@@ -4383,6 +5040,51 @@ export type Database = {
           },
         ]
       }
+      wall_boss_hits: {
+        Row: {
+          created_at: string
+          damage: number
+          id: string
+          squad_id: string
+          tg_id: number
+          updated_at: string
+          week: string
+        }
+        Insert: {
+          created_at?: string
+          damage: number
+          id?: string
+          squad_id: string
+          tg_id: number
+          updated_at?: string
+          week: string
+        }
+        Update: {
+          created_at?: string
+          damage?: number
+          id?: string
+          squad_id?: string
+          tg_id?: number
+          updated_at?: string
+          week?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_boss_hits_squad_id_week_fkey"
+            columns: ["squad_id", "week"]
+            isOneToOne: false
+            referencedRelation: "wall_squad_bosses"
+            referencedColumns: ["squad_id", "week"]
+          },
+          {
+            foreignKeyName: "wall_boss_hits_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
       wall_checkins: {
         Row: {
           created_at: string
@@ -4408,6 +5110,179 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "wall_checkins_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      wall_daily_reports: {
+        Row: {
+          adsgram_revenue_usd: number | null
+          adsgram_views: number
+          costs_usd: number | null
+          created_at: string
+          day: string
+          monetag_revenue_usd: number | null
+          monetag_views: number
+          new_channels: number
+          new_users: number
+          paid_ton: number
+          partner_earned_gram: number
+          partner_users: number
+          updated_at: string
+        }
+        Insert: {
+          adsgram_revenue_usd?: number | null
+          adsgram_views?: number
+          costs_usd?: number | null
+          created_at?: string
+          day: string
+          monetag_revenue_usd?: number | null
+          monetag_views?: number
+          new_channels?: number
+          new_users?: number
+          paid_ton?: number
+          partner_earned_gram?: number
+          partner_users?: number
+          updated_at?: string
+        }
+        Update: {
+          adsgram_revenue_usd?: number | null
+          adsgram_views?: number
+          costs_usd?: number | null
+          created_at?: string
+          day?: string
+          monetag_revenue_usd?: number | null
+          monetag_views?: number
+          new_channels?: number
+          new_users?: number
+          paid_ton?: number
+          partner_earned_gram?: number
+          partner_users?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      wall_energy: {
+        Row: {
+          created_at: string
+          energy: number
+          regenerated_at: string
+          tg_id: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          energy?: number
+          regenerated_at?: string
+          tg_id: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          energy?: number
+          regenerated_at?: string
+          tg_id?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_energy_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: true
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      wall_friend_duels: {
+        Row: {
+          avenged: boolean
+          challenger: number
+          created_at: string
+          expires_at: string
+          id: string
+          opponent: number | null
+          stake: number
+          status: string
+          updated_at: string
+          winner: number | null
+        }
+        Insert: {
+          avenged?: boolean
+          challenger: number
+          created_at?: string
+          expires_at?: string
+          id?: string
+          opponent?: number | null
+          stake?: number
+          status?: string
+          updated_at?: string
+          winner?: number | null
+        }
+        Update: {
+          avenged?: boolean
+          challenger?: number
+          created_at?: string
+          expires_at?: string
+          id?: string
+          opponent?: number | null
+          stake?: number
+          status?: string
+          updated_at?: string
+          winner?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_friend_duels_challenger_fkey"
+            columns: ["challenger"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+          {
+            foreignKeyName: "wall_friend_duels_opponent_fkey"
+            columns: ["opponent"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+          {
+            foreignKeyName: "wall_friend_duels_winner_fkey"
+            columns: ["winner"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      wall_game_ad_claims: {
+        Row: {
+          benefit: string
+          created_at: string
+          request_id: string
+          result: Json
+          tg_id: number
+        }
+        Insert: {
+          benefit: string
+          created_at?: string
+          request_id: string
+          result?: Json
+          tg_id: number
+        }
+        Update: {
+          benefit?: string
+          created_at?: string
+          request_id?: string
+          result?: Json
+          tg_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_game_ad_claims_tg_id_fkey"
             columns: ["tg_id"]
             isOneToOne: false
             referencedRelation: "wall_users"
@@ -4468,6 +5343,91 @@ export type Database = {
           id?: string
         }
         Relationships: []
+      }
+      wall_growth_claims: {
+        Row: {
+          created_at: string
+          kind: string
+          request_id: string
+          result: Json | null
+          tg_id: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          kind: string
+          request_id: string
+          result?: Json | null
+          tg_id: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          kind?: string
+          request_id?: string
+          result?: Json | null
+          tg_id?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_growth_claims_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      wall_growth_state: {
+        Row: {
+          boost_until: string | null
+          boss_strikes: number
+          chest_at: string | null
+          created_at: string
+          notifications: boolean
+          notified_at: string | null
+          protection_until: string | null
+          referral_milestones: number
+          tg_id: number
+          updated_at: string
+          wallet_rewarded: boolean
+        }
+        Insert: {
+          boost_until?: string | null
+          boss_strikes?: number
+          chest_at?: string | null
+          created_at?: string
+          notifications?: boolean
+          notified_at?: string | null
+          protection_until?: string | null
+          referral_milestones?: number
+          tg_id: number
+          updated_at?: string
+          wallet_rewarded?: boolean
+        }
+        Update: {
+          boost_until?: string | null
+          boss_strikes?: number
+          chest_at?: string | null
+          created_at?: string
+          notifications?: boolean
+          notified_at?: string | null
+          protection_until?: string | null
+          referral_milestones?: number
+          tg_id?: number
+          updated_at?: string
+          wallet_rewarded?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_growth_state_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: true
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
       }
       wall_hero_levels: {
         Row: {
@@ -4675,6 +5635,190 @@ export type Database = {
         }
         Relationships: []
       }
+      wall_partner_acquisitions: {
+        Row: {
+          channel_id: string
+          created_at: string
+          reward_gram: number
+          tg_id: number
+        }
+        Insert: {
+          channel_id: string
+          created_at?: string
+          reward_gram?: number
+          tg_id: number
+        }
+        Update: {
+          channel_id?: string
+          created_at?: string
+          reward_gram?: number
+          tg_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_partner_acquisitions_channel_id_fkey"
+            columns: ["channel_id"]
+            isOneToOne: false
+            referencedRelation: "wall_partner_channels"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wall_partner_acquisitions_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: true
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      wall_partner_channels: {
+        Row: {
+          balance_gram: number
+          chat_id: number
+          created_at: string
+          earned_gram: number
+          id: string
+          joined_users: number
+          last_post_at: string | null
+          last_withdrawal_at: string | null
+          owner_tg: number
+          started_at: string
+          status: string
+          title: string
+          updated_at: string
+          username: string | null
+        }
+        Insert: {
+          balance_gram?: number
+          chat_id: number
+          created_at?: string
+          earned_gram?: number
+          id?: string
+          joined_users?: number
+          last_post_at?: string | null
+          last_withdrawal_at?: string | null
+          owner_tg: number
+          started_at?: string
+          status?: string
+          title: string
+          updated_at?: string
+          username?: string | null
+        }
+        Update: {
+          balance_gram?: number
+          chat_id?: number
+          created_at?: string
+          earned_gram?: number
+          id?: string
+          joined_users?: number
+          last_post_at?: string | null
+          last_withdrawal_at?: string | null
+          owner_tg?: number
+          started_at?: string
+          status?: string
+          title?: string
+          updated_at?: string
+          username?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_partner_channels_owner_tg_fkey"
+            columns: ["owner_tg"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      wall_partner_posts: {
+        Row: {
+          channel_id: string
+          created_at: string
+          message_id: number | null
+          slot: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          channel_id: string
+          created_at?: string
+          message_id?: number | null
+          slot: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          channel_id?: string
+          created_at?: string
+          message_id?: number | null
+          slot?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_partner_posts_channel_id_fkey"
+            columns: ["channel_id"]
+            isOneToOne: false
+            referencedRelation: "wall_partner_channels"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wall_partner_withdrawals: {
+        Row: {
+          address: string
+          amount_gram: number
+          channel_id: string
+          created_at: string
+          id: string
+          owner_tg: number
+          reviewed_at: string | null
+          status: string
+          tx_hash: string | null
+          updated_at: string
+        }
+        Insert: {
+          address: string
+          amount_gram: number
+          channel_id: string
+          created_at?: string
+          id?: string
+          owner_tg: number
+          reviewed_at?: string | null
+          status?: string
+          tx_hash?: string | null
+          updated_at?: string
+        }
+        Update: {
+          address?: string
+          amount_gram?: number
+          channel_id?: string
+          created_at?: string
+          id?: string
+          owner_tg?: number
+          reviewed_at?: string | null
+          status?: string
+          tx_hash?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_partner_withdrawals_channel_id_fkey"
+            columns: ["channel_id"]
+            isOneToOne: false
+            referencedRelation: "wall_partner_channels"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wall_partner_withdrawals_owner_tg_fkey"
+            columns: ["owner_tg"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
       wall_payments: {
         Row: {
           amount_nano: number
@@ -4786,6 +5930,258 @@ export type Database = {
           victim?: number
         }
         Relationships: []
+      }
+      wall_squad_bosses: {
+        Row: {
+          created_at: string
+          defeated_at: string | null
+          hp: number
+          squad_id: string
+          updated_at: string
+          week: string
+        }
+        Insert: {
+          created_at?: string
+          defeated_at?: string | null
+          hp?: number
+          squad_id: string
+          updated_at?: string
+          week: string
+        }
+        Update: {
+          created_at?: string
+          defeated_at?: string | null
+          hp?: number
+          squad_id?: string
+          updated_at?: string
+          week?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_squad_bosses_squad_id_fkey"
+            columns: ["squad_id"]
+            isOneToOne: false
+            referencedRelation: "wall_squads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wall_squad_contributions: {
+        Row: {
+          created_at: string
+          points: number
+          squad_id: string
+          tg_id: number
+          updated_at: string
+          week: string
+        }
+        Insert: {
+          created_at?: string
+          points?: number
+          squad_id: string
+          tg_id: number
+          updated_at?: string
+          week: string
+        }
+        Update: {
+          created_at?: string
+          points?: number
+          squad_id?: string
+          tg_id?: number
+          updated_at?: string
+          week?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_squad_contributions_squad_id_fkey"
+            columns: ["squad_id"]
+            isOneToOne: false
+            referencedRelation: "wall_squads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wall_squad_contributions_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      wall_squad_members: {
+        Row: {
+          created_at: string
+          squad_id: string
+          tg_id: number
+        }
+        Insert: {
+          created_at?: string
+          squad_id: string
+          tg_id: number
+        }
+        Update: {
+          created_at?: string
+          squad_id?: string
+          tg_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_squad_members_squad_id_fkey"
+            columns: ["squad_id"]
+            isOneToOne: false
+            referencedRelation: "wall_squads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wall_squad_members_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: true
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      wall_squad_payouts: {
+        Row: {
+          amount: number
+          created_at: string
+          squad_id: string
+          tg_id: number
+          week: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          squad_id: string
+          tg_id: number
+          week: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          squad_id?: string
+          tg_id?: number
+          week?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_squad_payouts_squad_id_fkey"
+            columns: ["squad_id"]
+            isOneToOne: false
+            referencedRelation: "wall_squads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wall_squad_payouts_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      wall_squad_scores: {
+        Row: {
+          ads: number
+          created_at: string
+          points: number
+          prize_gram: number
+          rank: number | null
+          referrals: number
+          squad_id: string
+          updated_at: string
+          week: string
+        }
+        Insert: {
+          ads?: number
+          created_at?: string
+          points?: number
+          prize_gram?: number
+          rank?: number | null
+          referrals?: number
+          squad_id: string
+          updated_at?: string
+          week: string
+        }
+        Update: {
+          ads?: number
+          created_at?: string
+          points?: number
+          prize_gram?: number
+          rank?: number | null
+          referrals?: number
+          squad_id?: string
+          updated_at?: string
+          week?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_squad_scores_squad_id_fkey"
+            columns: ["squad_id"]
+            isOneToOne: false
+            referencedRelation: "wall_squads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wall_squad_weeks: {
+        Row: {
+          created_at: string
+          prize_pool: number
+          settled_at: string
+          week: string
+        }
+        Insert: {
+          created_at?: string
+          prize_pool?: number
+          settled_at?: string
+          week: string
+        }
+        Update: {
+          created_at?: string
+          prize_pool?: number
+          settled_at?: string
+          week?: string
+        }
+        Relationships: []
+      }
+      wall_squads: {
+        Row: {
+          captain: number
+          created_at: string
+          emblem: string
+          id: string
+          member_count: number
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          captain: number
+          created_at?: string
+          emblem?: string
+          id?: string
+          member_count?: number
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          captain?: number
+          created_at?: string
+          emblem?: string
+          id?: string
+          member_count?: number
+          name?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_squads_captain_fkey"
+            columns: ["captain"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
       }
       wall_story_attempts: {
         Row: {
@@ -4943,11 +6339,15 @@ export type Database = {
           active: boolean
           category: string
           chat_id: string | null
+          claims_done: number
           cooldown_hours: number | null
           created_at: string
+          creator_tg_id: number | null
           emoji: string
           id: string
           kind: string
+          max_claims: number | null
+          payment_id: string | null
           required: number
           reward: number
           sort: number
@@ -4959,11 +6359,15 @@ export type Database = {
           active?: boolean
           category?: string
           chat_id?: string | null
+          claims_done?: number
           cooldown_hours?: number | null
           created_at?: string
+          creator_tg_id?: number | null
           emoji?: string
           id?: string
           kind?: string
+          max_claims?: number | null
+          payment_id?: string | null
           required?: number
           reward?: number
           sort?: number
@@ -4975,17 +6379,117 @@ export type Database = {
           active?: boolean
           category?: string
           chat_id?: string | null
+          claims_done?: number
           cooldown_hours?: number | null
           created_at?: string
+          creator_tg_id?: number | null
           emoji?: string
           id?: string
           kind?: string
+          max_claims?: number | null
+          payment_id?: string | null
           required?: number
           reward?: number
           sort?: number
           title?: string
           updated_at?: string
           url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_tasks_creator_tg_id_fkey"
+            columns: ["creator_tg_id"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+          {
+            foreignKeyName: "wall_tasks_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: true
+            referencedRelation: "wall_payments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wall_tournament_entries: {
+        Row: {
+          ads_count: number
+          final_rank: number | null
+          points: number
+          prize_gram: number
+          referrals_count: number
+          tg_id: number
+          tournament_id: string
+          updated_at: string
+        }
+        Insert: {
+          ads_count?: number
+          final_rank?: number | null
+          points?: number
+          prize_gram?: number
+          referrals_count?: number
+          tg_id: number
+          tournament_id: string
+          updated_at?: string
+        }
+        Update: {
+          ads_count?: number
+          final_rank?: number | null
+          points?: number
+          prize_gram?: number
+          referrals_count?: number
+          tg_id?: number
+          tournament_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_tournament_entries_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+          {
+            foreignKeyName: "wall_tournament_entries_tournament_id_fkey"
+            columns: ["tournament_id"]
+            isOneToOne: false
+            referencedRelation: "wall_tournaments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wall_tournaments: {
+        Row: {
+          created_at: string
+          ends_at: string
+          id: string
+          prize_pool: number
+          round_number: number
+          settled_at: string | null
+          starts_at: string
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          ends_at?: string
+          id?: string
+          prize_pool?: number
+          round_number: number
+          settled_at?: string | null
+          starts_at?: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          ends_at?: string
+          id?: string
+          prize_pool?: number
+          round_number?: number
+          settled_at?: string | null
+          starts_at?: string
+          status?: string
         }
         Relationships: []
       }
@@ -4996,6 +6500,7 @@ export type Database = {
           checkin_streak: number
           created_at: string
           first_name: string
+          gram_balance: number
           language_code: string | null
           last_checkin_at: string | null
           last_seen_at: string
@@ -5003,6 +6508,7 @@ export type Database = {
           notified_slot: string | null
           photo_url: string | null
           ref_rewarded_at: string | null
+          ref_tournament_rewarded_at: string | null
           referrer_id: number | null
           tg_id: number
           total_level: number
@@ -5015,6 +6521,7 @@ export type Database = {
           checkin_streak?: number
           created_at?: string
           first_name?: string
+          gram_balance?: number
           language_code?: string | null
           last_checkin_at?: string | null
           last_seen_at?: string
@@ -5022,6 +6529,7 @@ export type Database = {
           notified_slot?: string | null
           photo_url?: string | null
           ref_rewarded_at?: string | null
+          ref_tournament_rewarded_at?: string | null
           referrer_id?: number | null
           tg_id: number
           total_level?: number
@@ -5034,6 +6542,7 @@ export type Database = {
           checkin_streak?: number
           created_at?: string
           first_name?: string
+          gram_balance?: number
           language_code?: string | null
           last_checkin_at?: string | null
           last_seen_at?: string
@@ -5041,6 +6550,7 @@ export type Database = {
           notified_slot?: string | null
           photo_url?: string | null
           ref_rewarded_at?: string | null
+          ref_tournament_rewarded_at?: string | null
           referrer_id?: number | null
           tg_id?: number
           total_level?: number
@@ -5108,171 +6618,435 @@ export type Database = {
           },
         ]
       }
+      withdrawals: {
+        Row: {
+          address: string
+          amount: number
+          created_at: string
+          id: string
+          status: string
+          tx_note: string | null
+          user_id: number
+        }
+        Insert: {
+          address: string
+          amount: number
+          created_at?: string
+          id?: string
+          status?: string
+          tx_note?: string | null
+          user_id: number
+        }
+        Update: {
+          address?: string
+          amount?: number
+          created_at?: string
+          id?: string
+          status?: string
+          tx_note?: string | null
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "withdrawals_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      zro_admins: {
+        Row: {
+          created_at: string
+          role: string
+          tg_id: number
+          username: string | null
+        }
+        Insert: {
+          created_at?: string
+          role?: string
+          tg_id: number
+          username?: string | null
+        }
+        Update: {
+          created_at?: string
+          role?: string
+          tg_id?: number
+          username?: string | null
+        }
+        Relationships: []
+      }
+      zro_draw_entries: {
+        Row: {
+          created_at: string
+          draw_day: string
+          id: string
+          tg_id: number
+        }
+        Insert: {
+          created_at?: string
+          draw_day?: string
+          id?: string
+          tg_id: number
+        }
+        Update: {
+          created_at?: string
+          draw_day?: string
+          id?: string
+          tg_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "zro_draw_entries_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: false
+            referencedRelation: "zro_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      zro_payments: {
+        Row: {
+          amount: number
+          created_at: string
+          kind: string
+          memo: string
+          ref: string | null
+          tg_id: number
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          kind: string
+          memo: string
+          ref?: string | null
+          tg_id: number
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          kind?: string
+          memo?: string
+          ref?: string | null
+          tg_id?: number
+        }
+        Relationships: []
+      }
+      zro_season_claims: {
+        Row: {
+          created_at: string
+          tg_id: number
+          tier: number
+          track: string
+        }
+        Insert: {
+          created_at?: string
+          tg_id: number
+          tier: number
+          track: string
+        }
+        Update: {
+          created_at?: string
+          tg_id?: number
+          tier?: number
+          track?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "zro_season_claims_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: false
+            referencedRelation: "zro_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      zro_task_claims: {
+        Row: {
+          created_at: string
+          task_id: string
+          tg_id: number
+        }
+        Insert: {
+          created_at?: string
+          task_id: string
+          tg_id: number
+        }
+        Update: {
+          created_at?: string
+          task_id?: string
+          tg_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "zro_task_claims_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "zro_tasks"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "zro_task_claims_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: false
+            referencedRelation: "zro_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      zro_tasks: {
+        Row: {
+          active: boolean
+          chat_id: string | null
+          created_at: string
+          expires_at: string | null
+          id: string
+          owner_tg: number | null
+          pay_memo: string | null
+          reward_energy: number
+          sort: number
+          title: string
+          url: string
+        }
+        Insert: {
+          active?: boolean
+          chat_id?: string | null
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          owner_tg?: number | null
+          pay_memo?: string | null
+          reward_energy?: number
+          sort?: number
+          title: string
+          url: string
+        }
+        Update: {
+          active?: boolean
+          chat_id?: string | null
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          owner_tg?: number | null
+          pay_memo?: string | null
+          reward_energy?: number
+          sort?: number
+          title?: string
+          url?: string
+        }
+        Relationships: []
+      }
+      zro_users: {
+        Row: {
+          ads_watched: number
+          created_at: string
+          energy: number
+          first_name: string | null
+          game_day: string | null
+          game_id: string | null
+          game_minutes_today: number
+          game_started_at: string | null
+          gram: number
+          last_ad_at: string | null
+          last_daily: string | null
+          last_share: string | null
+          photo_url: string | null
+          position: number
+          premium: boolean
+          ref_by: number | null
+          regen_from: string
+          spins: number
+          tg_id: number
+          updated_at: string
+          username: string | null
+          verified: boolean
+          wallet_address: string | null
+          xp: number
+          zro: number
+        }
+        Insert: {
+          ads_watched?: number
+          created_at?: string
+          energy?: number
+          first_name?: string | null
+          game_day?: string | null
+          game_id?: string | null
+          game_minutes_today?: number
+          game_started_at?: string | null
+          gram?: number
+          last_ad_at?: string | null
+          last_daily?: string | null
+          last_share?: string | null
+          photo_url?: string | null
+          position?: number
+          premium?: boolean
+          ref_by?: number | null
+          regen_from?: string
+          spins?: number
+          tg_id: number
+          updated_at?: string
+          username?: string | null
+          verified?: boolean
+          wallet_address?: string | null
+          xp?: number
+          zro?: number
+        }
+        Update: {
+          ads_watched?: number
+          created_at?: string
+          energy?: number
+          first_name?: string | null
+          game_day?: string | null
+          game_id?: string | null
+          game_minutes_today?: number
+          game_started_at?: string | null
+          gram?: number
+          last_ad_at?: string | null
+          last_daily?: string | null
+          last_share?: string | null
+          photo_url?: string | null
+          position?: number
+          premium?: boolean
+          ref_by?: number | null
+          regen_from?: string
+          spins?: number
+          tg_id?: number
+          updated_at?: string
+          username?: string | null
+          verified?: boolean
+          wallet_address?: string | null
+          xp?: number
+          zro?: number
+        }
+        Relationships: []
+      }
+      zro_withdrawals: {
+        Row: {
+          address: string
+          amount: number
+          coin: string
+          created_at: string
+          id: string
+          status: string
+          tg_id: number
+        }
+        Insert: {
+          address: string
+          amount: number
+          coin: string
+          created_at?: string
+          id?: string
+          status?: string
+          tg_id: number
+        }
+        Update: {
+          address?: string
+          amount?: number
+          coin?: string
+          created_at?: string
+          id?: string
+          status?: string
+          tg_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "zro_withdrawals_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: false
+            referencedRelation: "zro_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      wall_tournament_prize: { Args: { _rank: number }; Returns: number }
-      wall_add_tournament_points: { Args: { _tg: number; _points: number; _is_ad?: boolean; _is_ref?: boolean }; Returns: string }
-      wall_ad_reward_v2: { Args: { _tg: number; _provider?: string }; Returns: number }
-      wall_ensure_active_tournament: { Args: never; Returns: string }
-      wall_energy_load: { Args: { _tg: number }; Returns: Database["public"]["Tables"]["wall_energy"]["Row"] }
-      wall_energy_spend: { Args: { _tg: number }; Returns: undefined }
-      wall_game_spin: { Args: { _tg: number; _revenge?: number }; Returns: Json }
-      wall_game_collect: { Args: { _tg: number }; Returns: number }
-      wall_game_ad: { Args: { _tg: number; _provider: string; _benefit: string; _request: string }; Returns: Json }
-      wall_squad_manage: { Args: { _tg: number; _action: string; _squad?: string; _name?: string; _emblem?: string }; Returns: string }
-      wall_settle_squad_weeks: { Args: never; Returns: number }
-      wall_referral_milestone: { Args: { _tg: number }; Returns: number }
-      wall_squad_board: { Args: never; Returns: Json }
-      wall_growth_action: { Args: { _tg: number; _action: string; _request: string; _provider?: string; _target?: string }; Returns: Json }
-      wall_growth_load: { Args: { _tg: number; _invite?: string }; Returns: Json }
-      wall_growth_save_wallet: { Args: { _tg: number; _address: string }; Returns: Json }
-      wall_partner_upsert_user: { Args: { _tg: number; _username: string; _first: string; _photo: string; _ref: number; _channel?: string }; Returns: undefined }
-      wall_partner_register: { Args: { _tg: number; _chat: number; _title: string; _username?: string }; Returns: string }
-      wall_partner_claim_post: { Args: { _channel: string; _slot: string }; Returns: boolean }
-      wall_partner_review_withdrawal: { Args: { _id: string; _paid: boolean; _tx?: string }; Returns: undefined }
-      wall_generate_daily_report: { Args: { _day?: string }; Returns: undefined }
-      wall_partner_overview: { Args: never; Returns: Json }
-      wall_partner_withdraw: { Args: { _tg: number; _channel: string; _address: string }; Returns: string }
-      wall_smart_notifications: { Args: never; Returns: Json }
-      wall_publish_user_task: { Args: { _tg: number; _payment_id: string; _title: string; _url: string }; Returns: string }
-      adey_claim_ad: {
-        Args: { p_session: string; p_tg: number }
-        Returns: Json
+      add_balance: { Args: { _amount: number; _uid: number }; Returns: number }
+      clau_claim_gift: { Args: { _gift: string; _tg: number }; Returns: number }
+      clau_claim_job: {
+        Args: { _every_seconds: number; _key: string }
+        Returns: boolean
       }
-      adey_claim_job: { Args: { p_key: string }; Returns: boolean }
-      adey_complete_onboarding: { Args: { p_tg: number }; Returns: undefined }
-      adey_complete_task: {
-        Args: { p_task: string; p_tg: number }
-        Returns: Json
-      }
-      adey_credit: {
-        Args: { p_amount: number; p_kind: string; p_ref?: string; p_tg: number }
+      clau_credit: {
+        Args: { _amount: number; _mined?: boolean; _tg: number }
         Returns: number
       }
-      adey_leaderboard: {
-        Args: { p_contest: string; p_day: string; p_limit?: number }
+      clau_debit: { Args: { _amount: number; _tg: number }; Returns: boolean }
+      clau_lock_broadcast: {
+        Args: never
         Returns: {
-          first_name: string
-          photo_url: string
-          score: number
-          tg_id: number
-          username: string
-        }[]
-      }
-      adey_notify_batch: {
-        Args: { p_key: string; p_size: number }
-        Returns: number[]
-      }
-      adey_payout_contests: { Args: { p_day: string }; Returns: number }
-      adey_process_verification: {
-        Args: { p_id: string; p_status: string }
-        Returns: number
-      }
-      adey_process_withdraw: {
-        Args: { p_id: string; p_status: string; p_tx?: string }
-        Returns: undefined
-      }
-      adey_register: {
-        Args: {
-          p_first: string
-          p_lang: string
-          p_last: string
-          p_photo: string
-          p_ref: number
-          p_tg: number
-          p_username: string
-        }
-        Returns: {
-          ads_watched: number
-          balance: number
-          can_notify: boolean
           created_at: string
-          first_name: string | null
-          is_banned: boolean
-          is_verified: boolean
-          joined_channel: boolean
-          language: string | null
-          last_name: string | null
-          last_seen_at: string
-          onboarded: boolean
+          cursor: number
+          done: boolean
+          failed: number
+          gift_id: string | null
+          id: string
+          key: string
+          kind: string
+          locked_until: string | null
           photo_url: string | null
-          referral_count: number
-          referral_counted: boolean
-          referral_earnings: number
-          referrer_id: number | null
-          tg_id: number
-          total_earned: number
-          username: string | null
-          verified_at: string | null
-          wallet_address: string | null
-        }
+          sent: number
+          text: string
+        }[]
         SetofOptions: {
           from: "*"
-          to: "adey_users"
-          isOneToOne: true
-          isSetofReturn: false
+          to: "clau_broadcasts"
+          isOneToOne: false
+          isSetofReturn: true
         }
       }
-      adey_request_withdraw: {
-        Args: { p_amount: number; p_tg: number; p_wallet: string }
+      gama_claim_gift: { Args: { _gid: string; _uid: number }; Returns: number }
+      gama_claim_task: {
+        Args: { _task_id: string; _uid: number }
+        Returns: number
+      }
+      gama_confirm_payment: {
+        Args: { _pid: string; _tx: string }
+        Returns: Json
+      }
+      gama_game_finish: {
+        Args: { _score: number; _sid: string; _uid: number }
+        Returns: number
+      }
+      gama_game_start: {
+        Args: { _game: string; _uid: number }
         Returns: string
       }
-      adey_start_ad: {
-        Args: { p_network: string; p_tg: number }
-        Returns: string
+      gama_mining_boost: { Args: { _uid: number }; Returns: number }
+      gama_mining_claim: { Args: { _uid: number }; Returns: number }
+      gama_mining_start: { Args: { _uid: number }; Returns: undefined }
+      gama_post_lock: { Args: { _key: string }; Returns: boolean }
+      gama_rate: { Args: { _uid: number }; Returns: number }
+      gama_record_ad: {
+        Args: { _purpose: string; _uid: number }
+        Returns: undefined
       }
-      bg_admin_stats: { Args: never; Returns: Json }
-      bg_claim: { Args: { _bonus?: number; _tid: number }; Returns: number }
-      bg_credit: {
-        Args: { _amount: number; _meta?: Json; _reason: string; _tid: number }
-        Returns: number
-      }
-      bg_credit_gram: {
-        Args: { _amount: number; _meta?: Json; _reason: string; _tid: number }
-        Returns: number
-      }
-      bg_daily_ranks: {
-        Args: { _day: string; _limit?: number }
-        Returns: {
-          first_name: string
-          invites: number
-          rank: number
-          telegram_id: number
-          username: string
-        }[]
-      }
-      bg_pending: {
-        Args: { _cap_hours?: number; _tid: number }
-        Returns: number
-      }
-      bg_record_ad: {
+      gama_register: {
         Args: {
-          _boost_minutes: number
-          _daily_cap: number
-          _min_gap_seconds: number
-          _reward: number
-          _tid: number
+          _first: string
+          _from_bot: boolean
+          _photo: string
+          _ref: number
+          _uid: number
+          _username: string
         }
-        Returns: Json
+        Returns: boolean
       }
-      bg_settle_daily_contest: { Args: { _day: string }; Returns: number }
-      bg_swap: {
-        Args: { _gram: number; _pubg: number; _tid: number }
-        Returns: Json
+      gama_session_hours: { Args: never; Returns: number }
+      gama_stats: { Args: never; Returns: Json }
+      gama_tick: { Args: { _uid: number }; Returns: undefined }
+      gama_watch_ad: { Args: { _uid: number }; Returns: number }
+      gama_withdraw: {
+        Args: { _address: string; _amount: number; _uid: number }
+        Returns: string
       }
-      bg_top_inviters: {
-        Args: { _limit?: number; _since: string }
-        Returns: {
-          first_name: string
-          invites: number
-          telegram_id: number
-          username: string
-        }[]
+      gama_withdraw_process: {
+        Args: { _note: string; _status: string; _wid: string }
+        Returns: number
       }
-      consume_ai_action: { Args: { p_kind?: string }; Returns: Json }
       gemston_referral_summary: {
         Args: { p_coin_price?: number; p_id: number }
         Returns: Json
@@ -5281,140 +7055,356 @@ export type Database = {
         Args: { p_first: string; p_id: number; p_referrer?: number }
         Returns: undefined
       }
-      provision_user: {
-        Args: { _email: string; _name: string; _uid: string }
-        Returns: undefined
-      }
-      purge_old_email_bodies: { Args: { p_days?: number }; Returns: number }
-      seed_welcome_mail: {
-        Args: { _account: string; _addr: string; _full: string; _uid: string }
-        Returns: undefined
-      }
-      talon_action: {
-        Args: { p_action: string; p_item?: string; p_player: number }
-        Returns: Json
-      }
-      talon_claim_job: {
-        Args: { p_key: string; p_seconds: number }
-        Returns: boolean
-      }
-      talon_claim_post: {
-        Args: never
-        Returns: {
-          attempts: number
-          body: string
-          campaign: string
-          created_at: string
-          headline: string
-          id: string
-          image_path: string
-          last_error: string | null
-          locked_until: string | null
-          message_id: number | null
-          scheduled_at: string
-          sent_at: string | null
-          status: string
-          updated_at: string
-        }[]
-        SetofOptions: {
-          from: "*"
-          to: "talon_posts"
-          isOneToOne: false
-          isSetofReturn: true
-        }
-      }
-      talon_confirm_payment: {
-        Args: { p_payment: string; p_tx: string }
-        Returns: Json
-      }
-      talon_contest_ranks: {
-        Args: { p_day: string }
-        Returns: {
-          player_id: number
-          rank: number
-          reached_at: string
-          score: number
-        }[]
-      }
-      talon_contest_state: { Args: { p_player: number }; Returns: Json }
-      talon_register: {
-        Args: {
-          p_first: string
-          p_id: number
-          p_referrer: number
-          p_username: string
-        }
-        Returns: boolean
-      }
-      talon_reject_withdrawal: { Args: { p_id: string }; Returns: undefined }
-      talon_request_withdrawal: {
-        Args: { p_address: string; p_amount: number; p_player: number }
+      gm_admin_stats: { Args: never; Returns: Json }
+      gm_buy_with_balance: {
+        Args: { p_cap_hours: number; p_server: number; p_user: number }
         Returns: string
       }
-      talon_settle_contests: { Args: never; Returns: number }
-      talon_stats: { Args: never; Returns: Json }
-      tln_ad_view: { Args: { _tg: number }; Returns: Json }
-      tln_checkin: { Args: { _tg: number }; Returns: Json }
-      tln_claim: { Args: { _tg: number }; Returns: Json }
-      tln_claim_gift: { Args: { _gift: string; _tg: number }; Returns: Json }
-      tln_claim_task: { Args: { _task: string; _tg: number }; Returns: Json }
-      tln_contest_board: {
-        Args: { _day: string }
-        Returns: {
-          invites: number
-          player_id: number
-          rank: number
-        }[]
-      }
-      tln_credit: {
-        Args: { _amt: number; _reason: string; _ref?: string; _tg: number }
-        Returns: undefined
-      }
-      tln_econ: { Args: { d: number; k: string }; Returns: number }
-      tln_fulfill_payment: {
-        Args: { _pid: string; _sender: string; _tx: string }
-        Returns: Json
-      }
-      tln_mult: {
-        Args: { p: Database["public"]["Tables"]["tln_players"]["Row"] }
+      gm_claim_challenge: {
+        Args: {
+          p_ads: number
+          p_level: number
+          p_reward: number
+          p_user: number
+        }
         Returns: number
       }
-      tln_pay_upline: {
-        Args: {
-          _amt: number
-          _l1: number
-          _l2: number
-          _reason: string
-          _tg: number
-        }
-        Returns: undefined
+      gm_claim_free_server: {
+        Args: { p_cap_hours: number; p_server: number; p_user: number }
+        Returns: string
       }
-      tln_pending_for: { Args: { _tg: number }; Returns: number }
-      tln_process_withdraw: {
-        Args: { _approve: boolean; _by: string; _id: string; _tx: string }
+      gm_claim_gift: {
+        Args: { p_gift: string; p_user: number }
+        Returns: number
+      }
+      gm_complete_task: {
+        Args: { p_task: string; p_user: number; p_verified: boolean }
+        Returns: number
+      }
+      gm_confirm_payment: {
+        Args: {
+          p_cap_hours: number
+          p_intent: string
+          p_ref_pct: number
+          p_sender: string
+          p_tx: string
+        }
         Returns: Json
       }
-      tln_register: {
+      gm_grant_server: {
         Args: {
+          p_cap_hours: number
+          p_server: number
+          p_source: string
+          p_user: number
+        }
+        Returns: string
+      }
+      gm_process_withdrawal: {
+        Args: {
+          p_admin: number
+          p_id: string
+          p_note: string
+          p_paid: boolean
+          p_tx: string
+        }
+        Returns: Json
+      }
+      gm_record_ad: {
+        Args: {
+          p_daily_cap: number
+          p_min_secs: number
+          p_reward: number
+          p_user: number
+        }
+        Returns: Json
+      }
+      gm_register_user: {
+        Args: {
+          p_first: string
+          p_from_bot: boolean
+          p_id: number
+          p_lang: string
+          p_last: string
+          p_photo: string
+          p_ref: number
+          p_ref_bonus: number
+          p_username: string
+        }
+        Returns: Json
+      }
+      gm_request_withdrawal: {
+        Args: {
+          p_address: string
+          p_ads_req: number
+          p_amount: number
+          p_min: number
+          p_refs_req: number
+          p_user: number
+        }
+        Returns: string
+      }
+      gm_settle_mining: {
+        Args: { p_cap_hours: number; p_user: number }
+        Returns: number
+      }
+      grm_claim_free_server: {
+        Args: { p_server: number; p_user: number }
+        Returns: string
+      }
+      grm_claim_gift: {
+        Args: { p_gift: string; p_user: number }
+        Returns: number
+      }
+      grm_claim_mining: {
+        Args: { p_cap_hours: number; p_ref_pct: number; p_user: number }
+        Returns: number
+      }
+      grm_claim_payout: { Args: { p_id: string }; Returns: boolean }
+      grm_complete_task: {
+        Args: { p_task: string; p_user: number; p_verified: boolean }
+        Returns: number
+      }
+      grm_confirm_payment: {
+        Args: {
+          p_friend_bonus: number
+          p_id: string
+          p_ref_bonus: number
+          p_ref_pct: number
+          p_sender: string
+          p_tx: string
+        }
+        Returns: Json
+      }
+      grm_grant_server: {
+        Args: { p_server: number; p_source: string; p_user: number }
+        Returns: string
+      }
+      grm_lock: { Args: { p_key: string; p_seconds: number }; Returns: boolean }
+      grm_pending: {
+        Args: { p_cap_hours: number; p_user: number }
+        Returns: number
+      }
+      grm_process_withdrawal: {
+        Args: {
+          p_admin: number
+          p_id: string
+          p_note: string
+          p_paid: boolean
+          p_tx: string
+        }
+        Returns: Json
+      }
+      grm_record_ad: {
+        Args: {
+          p_daily_cap: number
+          p_min_secs: number
+          p_reward: number
+          p_user: number
+        }
+        Returns: Json
+      }
+      grm_register: {
+        Args: {
+          p_first: string
+          p_from_bot: boolean
+          p_id: number
+          p_lang: string
+          p_photo: string
+          p_ref: number
+          p_username: string
+        }
+        Returns: Json
+      }
+      grm_request_withdrawal: {
+        Args: {
+          p_address: string
+          p_ads_req: number
+          p_amount: number
+          p_min: number
+          p_refs_req: number
+          p_user: number
+        }
+        Returns: string
+      }
+      grm_stats: { Args: never; Returns: Json }
+      orai_claim_gift: { Args: { _cid: string; _tid: number }; Returns: number }
+      orai_claim_job: {
+        Args: { _key: string; _name: string }
+        Returns: boolean
+      }
+      orai_claim_mining: {
+        Args: { _ref_share: number; _tid: number }
+        Returns: number
+      }
+      orai_complete_task: {
+        Args: { _task: string; _tid: number }
+        Returns: number
+      }
+      orai_consume_ad: {
+        Args: {
+          _id: number
+          _kind: string
+          _max_age_seconds: number
+          _tid: number
+        }
+        Returns: boolean
+      }
+      orai_credit: {
+        Args: { _amount: number; _mined?: boolean; _tid: number }
+        Returns: number
+      }
+      orai_rebase_mining: {
+        Args: { _add_boost?: number; _new_rate: number; _tid: number }
+        Returns: undefined
+      }
+      orai_record_ad: {
+        Args: {
+          _cap: number
+          _gap_seconds: number
+          _kind: string
+          _reward: number
+          _tid: number
+        }
+        Returns: number
+      }
+      orai_refund_withdrawal: {
+        Args: { _error: string; _status: string; _wid: string }
+        Returns: boolean
+      }
+      orai_register_user: {
+        Args: {
+          _bonus: number
           _first: string
+          _from_bot: boolean
           _lang: string
           _last: string
           _photo: string
           _ref: number
-          _tg: number
+          _tid: number
           _username: string
         }
         Returns: Json
       }
-      tln_request_withdraw: {
-        Args: { _address: string; _amount: number; _fee: string; _tg: number }
+      orai_request_withdrawal: {
+        Args: { _address: string; _amount: number; _tid: number }
+        Returns: string
+      }
+      orai_server_ad_step: {
+        Args: { _need: number; _server: string; _tid: number }
+        Returns: number
+      }
+      orai_stats: { Args: never; Returns: Json }
+      orai_try_lock: {
+        Args: { _name: string; _seconds: number }
+        Returns: boolean
+      }
+      orai_unlock: { Args: { _name: string }; Returns: undefined }
+      orange_add_balance: {
+        Args: { _amount: number; _uid: number }
+        Returns: number
+      }
+      orange_base_rate: { Args: never; Returns: number }
+      orange_claim_gift: {
+        Args: { _gid: string; _uid: number }
+        Returns: number
+      }
+      orange_claim_task: {
+        Args: { _task_id: string; _uid: number }
+        Returns: number
+      }
+      orange_confirm_payment: {
+        Args: { _pid: string; _tx: string }
         Returns: Json
       }
-      tln_select_crew: { Args: { _crew: string; _tg: number }; Returns: Json }
-      tln_settle_referral_contest: { Args: { _day: string }; Returns: number }
-      tln_stats: { Args: never; Returns: Json }
-      tln_today: { Args: never; Returns: string }
+      orange_daily_checkin: { Args: { _uid: number }; Returns: Json }
+      orange_game_double: {
+        Args: { _ad_id: number; _sid: string; _uid: number }
+        Returns: number
+      }
+      orange_game_finish: {
+        Args: { _reward: number; _score: number; _sid: string; _uid: number }
+        Returns: number
+      }
+      orange_game_start: {
+        Args: { _ad_id: number; _game: string; _uid: number }
+        Returns: string
+      }
+      orange_mining_boost: {
+        Args: { _ad_id: number; _uid: number }
+        Returns: string
+      }
+      orange_mining_claim: { Args: { _uid: number }; Returns: number }
+      orange_mining_start: {
+        Args: { _ad_id: number; _uid: number }
+        Returns: undefined
+      }
+      orange_rate: { Args: { _uid: number }; Returns: number }
+      orange_record_ad: {
+        Args: { _purpose: string; _uid: number }
+        Returns: number
+      }
+      orange_register: {
+        Args: {
+          _first: string
+          _from_bot: boolean
+          _photo: string
+          _ref: number
+          _uid: number
+          _username: string
+        }
+        Returns: boolean
+      }
+      orange_session_hours: { Args: never; Returns: number }
+      orange_tick: { Args: { _uid: number }; Returns: undefined }
+      orange_use_ad: {
+        Args: { _ad_id: number; _purpose: string; _uid: number }
+        Returns: boolean
+      }
+      orange_wallet_fee_nano: { Args: never; Returns: number }
+      orange_wallet_payment: {
+        Args: { _address: string; _uid: number }
+        Returns: {
+          amount_nano: number
+          confirmed_at: string | null
+          created_at: string
+          id: string
+          kind: string
+          memo: string
+          ref_id: string | null
+          status: string
+          tx_hash: string | null
+          user_id: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "orange_payments"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      orange_withdraw: {
+        Args: { _address: string; _amount: number; _uid: number }
+        Returns: string
+      }
+      orange_withdraw_process: {
+        Args: { _note: string; _status: string; _wid: string }
+        Returns: undefined
+      }
       wall_ad_reward: { Args: { _tg: number }; Returns: number }
+      wall_ad_reward_v2: {
+        Args: { _provider?: string; _tg: number }
+        Returns: number
+      }
+      wall_add_tournament_points: {
+        Args: {
+          _is_ad?: boolean
+          _is_ref?: boolean
+          _points: number
+          _tg: number
+        }
+        Returns: string
+      }
       wall_anime_claim: { Args: { _tg: number }; Returns: number }
       wall_anime_withdraw: {
         Args: { _address: string; _amount: number; _tg: number }
@@ -5430,7 +7420,61 @@ export type Database = {
         Returns: number
       }
       wall_daily_checkin: { Args: { _tg: number }; Returns: Json }
+      wall_energy_load: {
+        Args: { _tg: number }
+        Returns: {
+          created_at: string
+          energy: number
+          regenerated_at: string
+          tg_id: number
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "wall_energy"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      wall_energy_spend: { Args: { _tg: number }; Returns: undefined }
+      wall_ensure_active_tournament: { Args: never; Returns: string }
       wall_ensure_heroes: { Args: { _tg: number }; Returns: undefined }
+      wall_game_ad: {
+        Args: {
+          _benefit: string
+          _provider: string
+          _request: string
+          _tg: number
+        }
+        Returns: Json
+      }
+      wall_game_collect: { Args: { _tg: number }; Returns: number }
+      wall_game_spin: {
+        Args: { _revenge?: number; _tg: number }
+        Returns: Json
+      }
+      wall_generate_daily_report: {
+        Args: { _day?: string }
+        Returns: undefined
+      }
+      wall_growth_action: {
+        Args: {
+          _action: string
+          _provider?: string
+          _request: string
+          _target?: string
+          _tg: number
+        }
+        Returns: Json
+      }
+      wall_growth_load: {
+        Args: { _invite?: string; _tg: number }
+        Returns: Json
+      }
+      wall_growth_save_wallet: {
+        Args: { _address: string; _tg: number }
+        Returns: Json
+      }
       wall_hero_cost: {
         Args: { _hero: number; _level: number }
         Returns: number
@@ -5484,6 +7528,38 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      wall_partner_claim_post: {
+        Args: { _channel: string; _slot: string }
+        Returns: boolean
+      }
+      wall_partner_overview: { Args: never; Returns: Json }
+      wall_partner_register: {
+        Args: { _chat: number; _tg: number; _title: string; _username?: string }
+        Returns: string
+      }
+      wall_partner_review_withdrawal: {
+        Args: { _id: string; _paid: boolean; _tx?: string }
+        Returns: undefined
+      }
+      wall_partner_upsert_user: {
+        Args: {
+          _channel?: string
+          _first: string
+          _photo: string
+          _ref: number
+          _tg: number
+          _username: string
+        }
+        Returns: undefined
+      }
+      wall_partner_withdraw: {
+        Args: { _address: string; _channel: string; _tg: number }
+        Returns: string
+      }
+      wall_publish_user_task: {
+        Args: { _payment_id: string; _tg: number; _title: string; _url: string }
+        Returns: string
+      }
       wall_raid_load: {
         Args: { _tg: number }
         Returns: {
@@ -5505,6 +7581,20 @@ export type Database = {
         Args: { _revenge?: number; _tg: number }
         Returns: Json
       }
+      wall_referral_milestone: { Args: { _tg: number }; Returns: number }
+      wall_settle_squad_weeks: { Args: never; Returns: number }
+      wall_smart_notifications: { Args: never; Returns: Json }
+      wall_squad_board: { Args: never; Returns: Json }
+      wall_squad_manage: {
+        Args: {
+          _action: string
+          _emblem?: string
+          _name?: string
+          _squad?: string
+          _tg: number
+        }
+        Returns: string
+      }
       wall_start_task: {
         Args: { _task: string; _tg: number }
         Returns: undefined
@@ -5517,6 +7607,7 @@ export type Database = {
       wall_story_today: { Args: never; Returns: number }
       wall_story_use: { Args: { _item: string; _tg: number }; Returns: Json }
       wall_today_gift: { Args: { _amount: number }; Returns: string }
+      wall_tournament_prize: { Args: { _rank: number }; Returns: number }
       wall_upgrade_hero: {
         Args: { _hero: number; _tg: number }
         Returns: number
@@ -5531,12 +7622,13 @@ export type Database = {
         }
         Returns: undefined
       }
+      zro_invite_reward: {
+        Args: { _amount: number; _tg: number }
+        Returns: number
+      }
     }
     Enums: {
-      app_role: "admin" | "support"
-      mail_box: "inbox" | "sent" | "archive" | "trash"
-      mail_provider: "ceyo" | "google" | "outlook" | "icloud" | "imap"
-      plan_tier: "free" | "pro" | "business" | "ultra"
+      [_ in never]: never
     }
     CompositeTypes: {
       [_ in never]: never
@@ -5663,11 +7755,6 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {
-      app_role: ["admin", "support"],
-      mail_box: ["inbox", "sent", "archive", "trash"],
-      mail_provider: ["ceyo", "google", "outlook", "icloud", "imap"],
-      plan_tier: ["free", "pro", "business", "ultra"],
-    },
+    Enums: {},
   },
 } as const
