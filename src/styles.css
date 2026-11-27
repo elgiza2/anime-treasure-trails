@@ -71,7 +71,7 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --font-display: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif;
+  --font-display: "Noto Naskh Arabic", "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif;
   --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
 }
 
@@ -79,56 +79,56 @@
   --radius: 1.25rem;
   --ease-apple-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
   --ease-apple-fluid: cubic-bezier(0.32, 0.72, 0, 1);
-  --gold: oklch(0.84 0.17 332);
-  /* Cyber purple & neon pink soft Apple-glass palette */
-  --background: oklch(0.14 0.046 292);
-  --foreground: oklch(0.98 0.008 295);
-  --card: oklch(0.2 0.056 292);
-  --card-foreground: oklch(0.98 0.008 295);
-  --popover: oklch(0.19 0.055 292);
-  --popover-foreground: oklch(0.98 0.008 295);
-  --primary: oklch(0.66 0.22 304);
-  --primary-foreground: oklch(0.99 0.004 300);
-  --secondary: oklch(0.28 0.068 296);
-  --secondary-foreground: oklch(0.97 0.01 295);
-  --muted: oklch(0.24 0.048 292);
-  --muted-foreground: oklch(0.77 0.032 296);
-  --accent: oklch(0.7 0.22 346);
-  --accent-foreground: oklch(0.99 0.004 300);
-  --destructive: oklch(0.62 0.21 18);
-  --destructive-foreground: oklch(0.99 0.005 300);
-  --border: oklch(0.88 0.06 310 / 16%);
-  --input: oklch(0.88 0.06 310 / 20%);
-  --ring: oklch(0.7 0.22 346);
-  --chart-1: oklch(0.66 0.22 304);
-  --chart-2: oklch(0.7 0.22 346);
-  --chart-3: oklch(0.74 0.14 255);
+  --gold: oklch(0.92 0.19 122);
+  /* Black surfaces with a lime accent */
+  --background: oklch(0 0 0);
+  --foreground: oklch(0.98 0.01 122);
+  --card: oklch(0.12 0 0);
+  --card-foreground: oklch(0.98 0.01 122);
+  --popover: oklch(0.11 0 0);
+  --popover-foreground: oklch(0.98 0.01 122);
+  --primary: oklch(0.92 0.19 122);
+  --primary-foreground: oklch(0.12 0 0);
+  --secondary: oklch(0.20 0 0);
+  --secondary-foreground: oklch(0.97 0.01 122);
+  --muted: oklch(0.16 0 0);
+  --muted-foreground: oklch(0.77 0.01 122);
+  --accent: oklch(0.92 0.19 122);
+  --accent-foreground: oklch(0.12 0 0);
+  --destructive: oklch(0.62 0.21 25);
+  --destructive-foreground: oklch(0.99 0.01 122);
+  --border: oklch(0.88 0.01 122 / 16%);
+  --input: oklch(0.88 0.01 122 / 20%);
+  --ring: oklch(0.92 0.19 122);
+  --chart-1: oklch(0.92 0.19 122);
+  --chart-2: oklch(0.92 0.19 122);
+  --chart-3: oklch(0.92 0.19 122);
   --chart-4: oklch(0.78 0.14 170);
-  --chart-5: oklch(0.62 0.21 18);
-  --sidebar: oklch(0.16 0.048 292);
-  --sidebar-foreground: oklch(0.98 0.008 295);
-  --sidebar-primary: oklch(0.7 0.22 346);
-  --sidebar-primary-foreground: oklch(0.99 0.004 300);
-  --sidebar-accent: oklch(0.25 0.056 292);
-  --sidebar-accent-foreground: oklch(0.98 0.008 295);
-  --sidebar-border: oklch(0.88 0.06 310 / 16%);
-  --sidebar-ring: oklch(0.7 0.22 346);
+  --chart-5: oklch(0.92 0.19 122);
+  --sidebar: oklch(0.08 0 0);
+  --sidebar-foreground: oklch(0.98 0.01 122);
+  --sidebar-primary: oklch(0.92 0.19 122);
+  --sidebar-primary-foreground: oklch(0.12 0 0);
+  --sidebar-accent: oklch(0.17 0 0);
+  --sidebar-accent-foreground: oklch(0.98 0.01 122);
+  --sidebar-border: oklch(0.88 0.01 122 / 16%);
+  --sidebar-ring: oklch(0.92 0.19 122);
 
   /* Soft clean Apple liquid-glass tokens */
-  --glass-bg: linear-gradient(155deg, oklch(0.3 0.068 296 / 0.56), oklch(0.19 0.05 292 / 0.4));
-  --glass-border: oklch(0.9 0.06 316 / 0.17);
-  --glass-highlight: oklch(1 0 0 / 0.22);
+  --glass-bg: linear-gradient(155deg, oklch(0.22 0 0 / 0.56), oklch(0.11 0 0 / 0.4));
+  --glass-border: oklch(0.9 0.01 122 / 0.17);
+  --glass-highlight: oklch(1.0 0.01 122 / 0.22);
   --story-fade: linear-gradient(
     to bottom,
-    oklch(0.14 0.046 292 / 0.52) 0%,
+    oklch(0.06 0 0 / 0.52) 0%,
     transparent 16%,
     transparent 50%,
-    oklch(0.14 0.046 292 / 0.88) 72%,
+    oklch(0.06 0 0 / 0.88) 72%,
     var(--background) 100%
   );
-  --gradient-cta: linear-gradient(135deg, oklch(0.64 0.23 302), oklch(0.66 0.24 346));
-  --shadow-cta: 0 12px 28px -8px oklch(0.64 0.24 328 / 0.58), inset 0 1px 0 oklch(1 0 0 / 0.38);
-  --shadow-glass: 0 18px 40px -18px oklch(0.06 0.04 292 / 0.72), inset 0 1px 0 var(--glass-highlight);
+  --gradient-cta: linear-gradient(135deg, oklch(0.92 0.19 122), oklch(0.92 0.19 122));
+  --shadow-cta: 0 12px 28px -8px oklch(0.92 0.19 122 / 0.58), inset 0 1px 0 oklch(1.0 0.01 122 / 0.38);
+  --shadow-glass: 0 18px 40px -18px oklch(0.06 0 0 / 0.72), inset 0 1px 0 var(--glass-highlight);
 }
 
 @layer base {
@@ -149,9 +149,9 @@
   body {
     background-color: var(--color-background);
     background-image:
-      radial-gradient(56rem 34rem at 88% -6%, oklch(0.66 0.24 346 / 0.22), transparent 58%),
-      radial-gradient(52rem 36rem at 8% 28%, oklch(0.62 0.23 302 / 0.24), transparent 62%),
-      radial-gradient(42rem 28rem at 76% 96%, oklch(0.58 0.2 282 / 0.18), transparent 60%);
+      radial-gradient(56rem 34rem at 88% -6%, oklch(0.92 0.19 122 / 0.22), transparent 58%),
+      radial-gradient(52rem 36rem at 8% 28%, oklch(0.92 0.19 122 / 0.24), transparent 62%),
+      radial-gradient(42rem 28rem at 76% 96%, oklch(0.92 0.19 122 / 0.18), transparent 60%);
     background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
@@ -259,16 +259,16 @@
 
 /* ---------- Tasks page ---------- */
 :root {
-  --gradient-gold: linear-gradient(135deg, oklch(0.97 0.04 320), oklch(0.82 0.2 342) 52%, oklch(0.76 0.21 302));
-  --gradient-bar: linear-gradient(90deg, oklch(0.64 0.23 302), oklch(0.7 0.23 346));
-  --card-surface: linear-gradient(155deg, oklch(0.28 0.068 296 / 0.62), oklch(0.18 0.048 292 / 0.46));
-  --tile-onchain: linear-gradient(160deg, oklch(0.58 0.18 285), oklch(0.34 0.12 292));
-  --tile-game: linear-gradient(160deg, oklch(0.6 0.2 340), oklch(0.36 0.14 335));
-  --tile-social: linear-gradient(160deg, oklch(0.6 0.19 306), oklch(0.36 0.13 300));
-  --tile-partners: linear-gradient(160deg, oklch(0.62 0.22 352), oklch(0.38 0.15 344));
-  --tile-gold: linear-gradient(160deg, oklch(0.68 0.22 308), oklch(0.64 0.23 346));
+  --gradient-gold: linear-gradient(135deg, oklch(0.97 0.01 122), oklch(0.92 0.19 122) 52%, oklch(0.92 0.19 122));
+  --gradient-bar: linear-gradient(90deg, oklch(0.92 0.19 122), oklch(0.92 0.19 122));
+  --card-surface: linear-gradient(155deg, oklch(0.20 0 0 / 0.62), oklch(0.10 0 0 / 0.46));
+  --tile-onchain: linear-gradient(160deg, oklch(0.92 0.19 122), oklch(0.26 0 0));
+  --tile-game: linear-gradient(160deg, oklch(0.92 0.19 122), oklch(0.28 0 0));
+  --tile-social: linear-gradient(160deg, oklch(0.92 0.19 122), oklch(0.28 0 0));
+  --tile-partners: linear-gradient(160deg, oklch(0.92 0.19 122), oklch(0.30 0 0));
+  --tile-gold: linear-gradient(160deg, oklch(0.92 0.19 122), oklch(0.92 0.19 122));
   --success: oklch(0.74 0.16 158);
-  --hero-fade: linear-gradient(to bottom, oklch(0.14 0.046 292 / 0.16) 0%, oklch(0.14 0.046 292 / 0.56) 54%, var(--background) 100%);
+  --hero-fade: linear-gradient(to bottom, oklch(0.06 0 0 / 0.16) 0%, oklch(0.06 0 0 / 0.56) 54%, var(--background) 100%);
 }
 @theme inline {
   --color-success: var(--success);
@@ -293,7 +293,7 @@
   background: var(--hero-fade);
 }
 @utility emoji-tile {
-  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.25), 0 8px 18px -8px oklch(0 0 0 / 0.7);
+  box-shadow: inset 0 1px 0 oklch(1.0 0.01 122 / 0.25), 0 8px 18px -8px oklch(0.06 0 0 / 0.7);
 }
 @utility tile-onchain { background: var(--tile-onchain); }
 @utility tile-game { background: var(--tile-game); }
@@ -325,7 +325,7 @@
 }
 
 @utility battle-shade {
-  background: linear-gradient(to bottom, oklch(0.14 0.046 292 / 0.52) 0%, transparent 28%, transparent 58%, oklch(0.14 0.046 292 / 0.84) 100%);
+  background: linear-gradient(to bottom, oklch(0.06 0 0 / 0.52) 0%, transparent 28%, transparent 58%, oklch(0.06 0 0 / 0.84) 100%);
 }
 @keyframes coin-pop {
   0% { opacity: 0; transform: translateY(10px) scale(0.6); }
@@ -340,26 +340,26 @@
 @media (prefers-reduced-motion: reduce) { .segment-video { transition: none; } }
 
 :root {
-  --wallet-surface: linear-gradient(135deg, oklch(0.34 0.12 304 / 0.86), oklch(0.24 0.09 342 / 0.88));
-  --wallet-shade: linear-gradient(to bottom, oklch(0.14 0.046 292 / 0.2), var(--background) 92%);
+  --wallet-surface: linear-gradient(135deg, oklch(0.26 0 0 / 0.86), oklch(0.16 0 0 / 0.88));
+  --wallet-shade: linear-gradient(to bottom, oklch(0.06 0 0 / 0.2), var(--background) 92%);
 }
 @utility wallet-surface { background: var(--wallet-surface); border: 1px solid var(--glass-highlight); box-shadow: var(--shadow-glass); }
 @utility wallet-shade { background: var(--wallet-shade); }
 
 :root {
-  --profile-shade: linear-gradient(to bottom, oklch(0.14 0.046 292 / 0.16), oklch(0.14 0.046 292 / 0.42) 34%, var(--background) 100%);
-  --profile-recruit: linear-gradient(135deg, oklch(0.32 0.11 304 / 0.86), oklch(0.23 0.08 340 / 0.9));
+  --profile-shade: linear-gradient(to bottom, oklch(0.06 0 0 / 0.16), oklch(0.06 0 0 / 0.42) 34%, var(--background) 100%);
+  --profile-recruit: linear-gradient(135deg, oklch(0.24 0 0 / 0.86), oklch(0.15 0 0 / 0.9));
 }
 @utility profile-shade { background: var(--profile-shade); }
 @utility profile-recruit { background: var(--profile-recruit); border: 1px solid var(--glass-highlight); box-shadow: var(--shadow-glass); }
 
 /* ---------- Mine Pass collectible card ---------- */
 :root {
-  --pass-frame: linear-gradient(150deg, oklch(0.86 0.14 316), oklch(0.62 0.23 302) 35%, oklch(0.78 0.22 346) 65%, oklch(0.46 0.18 296));
-  --pass-shade: linear-gradient(to bottom, oklch(0.14 0.046 292 / 0) 40%, oklch(0.14 0.046 292 / 0.76) 72%, oklch(0.11 0.04 292 / 0.96) 100%);
-  --pass-shine: linear-gradient(115deg, transparent 30%, oklch(0.96 0.08 330 / 0.36) 45%, oklch(0.82 0.18 302 / 0.22) 52%, transparent 65%);
-  --pass-glow: 0 18px 50px -12px oklch(0.66 0.23 330 / 0.5), 0 0 0 1px oklch(0.88 0.1 325 / 0.28);
-  --pass-number: linear-gradient(180deg, oklch(0.98 0.04 325), oklch(0.82 0.2 342) 70%, oklch(0.7 0.22 304));
+  --pass-frame: linear-gradient(150deg, oklch(0.92 0.19 122), oklch(0.92 0.19 122) 35%, oklch(0.92 0.19 122) 65%, oklch(0.38 0 0));
+  --pass-shade: linear-gradient(to bottom, oklch(0.06 0 0 / 0) 40%, oklch(0.06 0 0 / 0.76) 72%, oklch(0.06 0 0 / 0.96) 100%);
+  --pass-shine: linear-gradient(115deg, transparent 30%, oklch(0.96 0.01 122 / 0.36) 45%, oklch(0.92 0.19 122 / 0.22) 52%, transparent 65%);
+  --pass-glow: 0 18px 50px -12px oklch(0.92 0.19 122 / 0.5), 0 0 0 1px oklch(0.88 0.01 122 / 0.28);
+  --pass-number: linear-gradient(180deg, oklch(0.98 0.01 122), oklch(0.92 0.19 122) 70%, oklch(0.92 0.19 122));
 }
 @utility pass-frame { background: var(--pass-frame); box-shadow: var(--pass-glow); }
 @utility pass-shade { background: var(--pass-shade); }
@@ -379,8 +379,8 @@
 
 /* ---------- NFT page ---------- */
 :root {
-  --nft-night: radial-gradient(120% 80% at 50% 0%, oklch(0.26 0.06 270) 0%, oklch(0.14 0.03 265) 55%, oklch(0.09 0.01 260) 100%);
-  --nft-dusk: linear-gradient(to bottom, oklch(0.2 0.05 265 / 0) 0%, oklch(0.55 0.13 55 / 0.55) 70%, oklch(0.7 0.15 60 / 0.8) 100%);
+  --nft-night: radial-gradient(120% 80% at 50% 0%, oklch(0.18 0 0) 0%, oklch(0.06 0 0) 55%, oklch(0.06 0 0) 100%);
+  --nft-dusk: linear-gradient(to bottom, oklch(0.12 0 0 / 0) 0%, oklch(0.55 0.13 55 / 0.55) 70%, oklch(0.7 0.15 60 / 0.8) 100%);
   --nft-speed: repeating-linear-gradient(90deg, transparent 0 18px, oklch(0.98 0.03 85 / 0.22) 18px 19px, transparent 19px 41px);
   --nft-back: radial-gradient(90% 70% at 50% 35%, oklch(0.32 0.06 75) 0%, oklch(0.16 0.02 70) 70%);
   --rarity-common: oklch(0.78 0.03 85);
@@ -447,7 +447,7 @@
 @media (prefers-reduced-motion: reduce) { .raid-wheel { transition-duration: 0.3s; } .raid-pop { animation: none; } }
 
 /* Illustrated story chapter */
-.story-panel { background: color-mix(in oklab, var(--card) 88%, transparent); border: 1px solid color-mix(in oklab, var(--accent) 35%, transparent); box-shadow: 0 10px 40px oklch(0 0 0 / 0.45); }
+.story-panel { background: color-mix(in oklab, var(--card) 88%, transparent); border: 1px solid color-mix(in oklab, var(--accent) 35%, transparent); box-shadow: 0 10px 40px oklch(0.06 0 0 / 0.45); }
 .story-riddle { background: color-mix(in oklab, var(--accent) 10%, transparent); border: 1px dashed color-mix(in oklab, var(--accent) 55%, transparent); }
 
 /* Anime novel full-screen game */
@@ -473,17 +473,17 @@
 
 /* Frosted bottom nav: content stays visible behind it. */
 .nav-blur {
-  background: linear-gradient(180deg, oklch(1 0 0 / 0.12), oklch(1 0 0 / 0.05));
+  background: linear-gradient(180deg, oklch(1.0 0.01 122 / 0.12), oklch(1.0 0.01 122 / 0.05));
   backdrop-filter: blur(26px) saturate(185%);
-  border: 1px solid oklch(1 0 0 / 0.18);
+  border: 1px solid oklch(1.0 0.01 122 / 0.18);
 }
 
 /* Notifications: frosted pill with a coloured accent edge */
 .app-toast {
-  background: linear-gradient(155deg, oklch(0.24 0.06 296 / 0.8), oklch(0.16 0.048 292 / 0.86));
+  background: linear-gradient(155deg, oklch(0.16 0 0 / 0.8), oklch(0.08 0 0 / 0.86));
   backdrop-filter: blur(28px) saturate(190%);
   border: 1px solid var(--glass-border);
-  box-shadow: 0 16px 38px -12px oklch(0.06 0.04 292 / 0.74), inset 0 1px 0 oklch(1 0 0 / 0.24);
+  box-shadow: 0 16px 38px -12px oklch(0.06 0 0 / 0.74), inset 0 1px 0 oklch(1.0 0.01 122 / 0.24);
   --toast-accent: var(--accent);
 }
 .app-toast-success { --toast-accent: var(--success); }
@@ -501,21 +501,21 @@
 .app-toolbar {
   min-height: calc(3.75rem + var(--tg-safe-top, 0px));
   padding-top: var(--tg-safe-top, 0px);
-  background: linear-gradient(180deg, oklch(0.15 0.048 292 / 0.78), oklch(0.15 0.048 292 / 0.44));
-  border-bottom: 1px solid oklch(0.9 0.06 316 / 0.14);
+  background: linear-gradient(180deg, oklch(0.07 0 0 / 0.78), oklch(0.07 0 0 / 0.44));
+  border-bottom: 1px solid oklch(0.9 0.01 122 / 0.14);
   backdrop-filter: blur(28px) saturate(190%);
 }
 .app-bottom-nav {
-  background: linear-gradient(180deg, oklch(1 0 0 / 0.13), oklch(1 0 0 / 0.055));
-  border: 1px solid oklch(1 0 0 / 0.2);
-  box-shadow: 0 20px 48px -14px oklch(0 0 0 / 0.68), inset 0 1px 0 oklch(1 0 0 / 0.3);
+  background: linear-gradient(180deg, oklch(1.0 0.01 122 / 0.13), oklch(1.0 0.01 122 / 0.055));
+  border: 1px solid oklch(1.0 0.01 122 / 0.2);
+  box-shadow: 0 20px 48px -14px oklch(0.06 0 0 / 0.68), inset 0 1px 0 oklch(1.0 0.01 122 / 0.3);
   backdrop-filter: blur(28px) saturate(190%);
 }
 .clean-player main { padding-top: var(--main-pt, 0px); }
 .surface-gold {
-  background: linear-gradient(145deg, oklch(0.66 0.22 304 / 0.24), oklch(0.7 0.22 346 / 0.13));
-  border: 1px solid oklch(0.82 0.16 326 / 0.34);
-  box-shadow: 0 18px 42px -18px oklch(0.66 0.23 326 / 0.42), inset 0 1px 0 oklch(1 0 0 / 0.26);
+  background: linear-gradient(145deg, oklch(0.92 0.19 122 / 0.24), oklch(0.92 0.19 122 / 0.13));
+  border: 1px solid oklch(0.92 0.19 122 / 0.34);
+  box-shadow: 0 18px 42px -18px oklch(0.92 0.19 122 / 0.42), inset 0 1px 0 oklch(1.0 0.01 122 / 0.26);
   backdrop-filter: blur(28px) saturate(195%);
   transition: transform 280ms var(--ease-apple-spring), border-color 240ms var(--ease-apple-fluid), box-shadow 260ms var(--ease-apple-fluid);
 }
@@ -529,11 +529,11 @@
 
 /* Docked bottom bar + guaranteed safe space so nothing hides under it */
 .app-bottom-nav {
-  background: color-mix(in oklab, var(--background) 82%, oklch(0.24 0.06 300) 18%);
+  background: color-mix(in oklab, var(--background) 82%, oklch(0.16 0 0) 18%);
   border: 0;
-  border-top: 1px solid oklch(0.9 0.06 316 / 0.15);
+  border-top: 1px solid oklch(0.9 0.01 122 / 0.15);
   border-radius: 0;
-  box-shadow: 0 -14px 36px -16px oklch(0.06 0.04 292 / 0.8);
+  box-shadow: 0 -14px 36px -16px oklch(0.06 0 0 / 0.8);
   backdrop-filter: blur(28px) saturate(195%);
 }
 .clean-player main:not([class*="h-dvh"]):not([class*="h-[calc"]) { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }

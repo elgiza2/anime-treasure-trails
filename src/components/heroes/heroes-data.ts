@@ -1,8 +1,8 @@
-import rage from "@/assets/heroes/hero-1-rage.jpg";
-import mind from "@/assets/heroes/hero-2-mind.jpg";
-import blade from "@/assets/heroes/hero-3-blade.jpg";
-import commander from "@/assets/heroes/hero-4-commander.jpg";
-import guardian from "@/assets/heroes/hero-5-guardian.jpg";
+import rage from "@/assets/heroes/hero-1-rage-cutout.webp";
+import mind from "@/assets/heroes/hero-2-mind-cutout.webp";
+import blade from "@/assets/heroes/hero-3-blade-cutout.webp";
+import commander from "@/assets/heroes/hero-4-commander-cutout.webp";
+import guardian from "@/assets/heroes/hero-5-guardian-cutout.webp";
 
 // Index = hero id in the DB (wall_hero_levels.hero).
 export type Hero = { name: string; title: string; image: string; video?: string; battle?: string };

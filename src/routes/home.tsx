@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { BottomNav } from "@/components/BottomNav";
 import battle from "@/assets/story/saga-war.jpg";
 import heroes from "@/assets/heroes/hero-4-commander.jpg";
 import tasks from "@/assets/tasks/garrison-hall.jpg";
@@ -40,14 +41,15 @@ function Home() {
         {PAGES.map((p) => (
           <Link key={p.to} to={p.to} className={`apple-press relative block overflow-hidden rounded-2xl ${"big" in p ? "col-span-2 aspect-[2/1]" : "aspect-square"}`}>
             <img src={p.img} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
-            <span className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent" />
-            <span className="absolute inset-x-3 bottom-3 text-white">
+            <span className="absolute inset-0 bg-linear-to-t from-background/90 via-background/20 to-transparent" />
+            <span className="absolute inset-x-3 bottom-3 text-foreground">
               <span className="block text-lg font-extrabold leading-tight">{p.label}</span>
-              <span className="block text-xs text-white/75">{p.sub}</span>
+              <span className="block text-xs text-foreground/75">{p.sub}</span>
             </span>
           </Link>
         ))}
       </div>
+      <BottomNav />
     </main>
   );
 }
