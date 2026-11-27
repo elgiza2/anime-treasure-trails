@@ -11,4 +11,7 @@
 - [x] Apply uploaded design
 - [x] Heroes LEGO cutouts
 - [x] Inner pages: static LEGO art headers, no image animations
-- [ ] Animated emoji icons render empty (store items, tasks)
+- [x] Animated emoji icons render empty (store items, tasks)
+- [x] Finish translations (locale entries for new Arabic text)
+- [ ] Publish app; point bot /start button to published URL
+- [x] New NFT art in anime LEGO style
