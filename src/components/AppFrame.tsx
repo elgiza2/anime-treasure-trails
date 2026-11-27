@@ -24,13 +24,16 @@ export function AppFrame({ children }: { children: ReactNode }) {
   if (!visible) return children;
   const group = ['/heroes','/squads','/duels'].includes(path);
   return <div className="clean-player">
-    <header data-translation-pending={translationReady?undefined:''} className="app-toolbar sticky top-0 z-30 mx-auto grid max-w-md grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3 py-2">
-      <Link to="/profile" aria-label="الملف الشخصي" className="apple-press flex size-10 items-center justify-center rounded-full bg-secondary text-foreground"><UserRound className="size-5" /></Link>
-      <div className="flex min-w-0 items-center justify-center gap-1.5">
-        <span className="flex items-center gap-1 rounded-full bg-secondary px-3 py-2 text-xs font-bold tabular-nums text-foreground"><Zap className="size-3.5 text-primary" />{energy.data ? energyNow(energy.data,now) : '—'}</span>
-        <span className="flex min-w-0 items-center gap-1 rounded-full bg-primary px-3 py-2 text-xs font-extrabold tabular-nums text-primary-foreground" dir="ltr"><Gem className="size-3.5 shrink-0" /><span className="truncate">{player.data ? formatAmount(player.data.gram) : '—'} GRAM</span></span>
+    <header data-translation-pending={translationReady?undefined:''} className="app-toolbar sticky top-0 z-30 mx-auto max-w-md px-3 py-2">
+      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded-full bg-secondary p-1.5">
+        <Link to="/profile" aria-label="الملف الشخصي" className="apple-press flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground"><UserRound className="size-[18px]" /></Link>
+        <div className="flex min-w-0 items-center justify-center gap-3 text-sm font-bold tabular-nums text-foreground" dir="ltr">
+          <span className="flex items-center gap-1"><Zap className="size-4 text-primary" />{energy.data ? energyNow(energy.data,now) : '—'}</span>
+          <span className="h-4 w-px bg-foreground/15" />
+          <span className="flex min-w-0 items-center gap-1"><Gem className="size-4 shrink-0 text-primary" /><span className="truncate">{player.data ? formatAmount(player.data.gram) : '—'}</span><span className="text-xs text-muted-foreground">GRAM</span></span>
+        </div>
+        <Link to="/store" aria-label="المتجر" className="apple-press flex size-9 items-center justify-center rounded-full bg-background text-foreground"><ShoppingBag className="size-[18px]" /></Link>
       </div>
-      <Link to="/store" aria-label="المتجر" className="apple-press flex size-10 items-center justify-center rounded-full bg-secondary text-foreground"><ShoppingBag className="size-5" /></Link>
     </header>
     {group && <div className="mx-auto max-w-md px-4 pt-3"><nav className="glass grid grid-cols-3 gap-1 rounded-2xl p-1" aria-label="أقسام الفريق">{([{to:'/heroes',label:'الأبطال'},{to:'/squads',label:'التحالفات'},{to:'/duels',label:'التحديات'}] as const).map(t=><Link key={t.to} to={t.to} className={`apple-press rounded-xl py-2 text-center text-xs font-extrabold transition-all duration-300 ease-[cubic-bezier(0.22,1.28,0.36,1)] ${path===t.to ? 'btn-cta' : 'text-muted-foreground hover:text-foreground'}`}>{t.label}</Link>)}</nav></div>}
     {children}

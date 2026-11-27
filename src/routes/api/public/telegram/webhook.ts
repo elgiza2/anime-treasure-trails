@@ -117,14 +117,14 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
           const chatId = msg.chat!.id;
           const lang = msg.from?.language_code;
           // Premium animated emoji on each button; plain emoji kept for a fallback if Telegram refuses them.
-          const btn = (icon: string, alt: string, text: string, url: string, style: string) => ({ text, alt, url, style, icon_custom_emoji_id: icon });
+          const btn = (icon: string, alt: string, text: string, url: string, style: string, app = false) => ({ text, alt, style, icon_custom_emoji_id: icon, ...(app ? { web_app: { url } } : { url }) });
           const rows = [
-            [{ text: bt(lang, "open"), style: "primary", icon_custom_emoji_id: "5046752770854487087", web_app: { url: `${ADMIN_ORIGIN}/home` } }],
+            [btn("5046752770854487087", "⚔️", bt(lang, "open"), `${ADMIN_ORIGIN}/home`, "primary", true)],
             [btn("5046769637191058547", "👥", bt(lang, "group"), GROUP, "success"), btn("4992560350982309130", "📢", bt(lang, "community"), COMMUNITY, "success")],
             [btn("5127459531378394661", "💎", bt(lang, "binance"), "https://www.binance.com/en/trade/ANIME_USDT", "danger")],
           ];
           const premium = { inline_keyboard: rows.map((r) => r.map(({ alt: _a, ...b }) => b)) };
-          const basic = { inline_keyboard: rows.map((r) => r.map(({ alt, text, url, style }) => ({ text: `${alt} ${text}`, url, style }))) };
+          const basic = { inline_keyboard: rows.map((r) => r.map(({ alt, text, icon_custom_emoji_id: _i, ...rest }) => ({ ...rest, text: `${alt} ${text}` }))) };
           let reply_markup: object = premium;
           const api = `https://api.telegram.org/bot${token}`;
           // Upload the photo bytes directly so no public image link is needed.

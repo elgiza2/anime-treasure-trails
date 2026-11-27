@@ -15,3 +15,5 @@
 - [x] Finish translations (locale entries for new Arabic text)
 - [x] Publish app; bot opens published app (start button + menu)
 - [x] New NFT art in anime LEGO style
+- [x] Redesign top header
+- [x] Raise level cap to 10000 (app); DB rule waits for correct database connection

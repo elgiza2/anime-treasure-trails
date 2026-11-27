@@ -1,7 +1,7 @@
 // Hero economy rules. Mirrored by wall_hero_rate / wall_hero_cost / wall_upgrade_hero in the DB — change both together.
 export const HERO_COUNT = 5;
-export const MAX_LEVEL = 200;
-export const TOTAL_MAX = HERO_COUNT * MAX_LEVEL; // 1000
+export const MAX_LEVEL = 2000;
+export const TOTAL_MAX = HERO_COUNT * MAX_LEVEL; // 10000
 export const STORAGE_HOURS = 3;
 
 /** Coins per hour a hero mines at a given level. */
@@ -33,7 +33,7 @@ export function pendingCoins(rate: number, minedAt: number, now: number, miningE
 export function upgradeErrorMessage(e: unknown): string {
   const m = e instanceof Error ? e.message : String(e);
   if (m.includes("not_enough")) return "رصيدك مش كفاية — اجمع أرباحك أو أكمل المهام";
-  if (m.includes("locked")) return "البطل ده بيتفتح لما البطل اللي قبله يوصل 200";
+  if (m.includes("locked")) return "البطل ده بيتفتح لما البطل اللي قبله يوصل 2000";
   if (m.includes("max_level")) return "البطل وصل لأقصى مستوى";
   return "حصلت مشكلة، حاول تاني";
 }
