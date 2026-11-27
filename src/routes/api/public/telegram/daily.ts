@@ -132,7 +132,7 @@ async function sendSmartNotifications(db: any, token: string): Promise<number> {
     const text = item.adsNeeded ? `🏆 باقيلك ${item.adsNeeded} إعلانات وتدخل قائمة الفائزين بـ GRAM!` : "⚡ طاقتك اتملت بالكامل — ارجع للمعركة دلوقتي!";
     const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: item.tgId, text, reply_markup: { inline_keyboard: [[{ text: "⚔️ افتح اللعبة", url: "https://t.me/Mixsaabot?startapp" }]] } }),
+      body: JSON.stringify({ chat_id: item.tgId, text, reply_markup: { inline_keyboard: [[{ text: "⚔️ افتح اللعبة", url: "https://t.me/micaxabot?startapp" }]] } }),
     });
     if (res.status === 429) break;
     if (res.status === 403 || res.status === 400) await db.from("wall_users").update({ bot_blocked: true }).eq("tg_id", item.tgId);

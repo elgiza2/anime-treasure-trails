@@ -2,7 +2,7 @@ import { bt, type BotKey } from "@/lib/bot-i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import cover from "@/assets/brand/bot-start-cover.jpg?inline";
 
-const APP_URL = "https://t.me/Mixsaabot?startapp";
+const APP_URL = "https://t.me/micaxabot?startapp";
 const GROUP = "https://t.me/micahub";
 const COMMUNITY = "https://t.me/oraien";
 // The Mini App's published address; the admin page itself re-checks the admin role on every request.

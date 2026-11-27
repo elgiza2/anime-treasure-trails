@@ -4,7 +4,7 @@ export const DAILY_GIFT_COINS = 50;
 export const SLOT_HOURS_UTC = [8, 14, 20] as const; // 3 reminders a day
 export const BATCH = 150; // max messages per run; the scheduler calls again for the rest
 
-const APP_URL = "https://t.me/Mixsaabot?startapp";
+const APP_URL = "https://t.me/micaxabot?startapp";
 
 /** The latest slot that has started, e.g. "2026-11-17T14". */
 export function currentSlot(now = new Date()): { key: string; hour: number } {

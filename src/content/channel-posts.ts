@@ -1,7 +1,7 @@
 // Channel posts. Published automatically, one per day, by the daily scheduler endpoint.
 import { ANIME_EXCHANGES } from "@/lib/anime-exchanges";
 
-export const APP_LINK = "https://t.me/Mixsaabot?startapp";
+export const APP_LINK = "https://t.me/micaxabot?startapp";
 export const GROUP_LINK = "https://t.me/micahub";
 export const COMMUNITY_LINK = "https://t.me/oraien";
 
