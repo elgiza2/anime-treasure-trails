@@ -17,3 +17,5 @@
 - [x] New NFT art in anime LEGO style
 - [x] Redesign top header
 - [x] Raise level cap to 10000 (app); DB rule waits for correct database connection
+- [x] Finish translations for remaining untranslated text
+- [x] Start message: no emoji, new cover image

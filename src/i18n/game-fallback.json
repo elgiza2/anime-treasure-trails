@@ -285,5 +285,18 @@
   "اكتب اسم المهمة من {n} إلى {n} حرف": "Enter a task name between {n} and {n} characters",
   "الرابط لازم يبدأ بـ https://": "The link must start with https://",
   "اكتب رابط صحيح يبدأ بـ https://": "Enter a valid link starting with https://",
-  "اكتمل عدد المستخدمين لهذه المهمة": "This task has reached its user limit"
+  "اكتمل عدد المستخدمين لهذه المهمة": "This task has reached its user limit",
+  "{n} لعبات": "{n} games",
+  "{n},{n} ضرر · تذكرة ضربة واحدة": "{n},{n} damage · one strike ticket",
+  "{n}ي {n}س {n}د {n}ث": "{n}d {n}h {n}m {n}s",
+  "أقل سحب {n},{n} ANIME": "Minimum withdrawal {n},{n} ANIME",
+  "اختر": "Choose",
+  "الزعيم اتهزم! +{n},{n} نقطة للتحالف": "Boss defeated! +{n},{n} squad points",
+  "تذكرة ضربة بـ{n}.{n} TON": "Strike ticket for {n}.{n} TON",
+  "تصريح التعدين · {n}.{n} TON": "Mine Pass · {n}.{n} TON",
+  "تم نشر مهمتك لـ {n},{n} مستخدم!": "Your task is live for {n},{n} users!",
+  "توثيق كل صديق بـ{n}.{n} TON · المكافأة بتضاف تلقائياً": "Each friend verifies for {n}.{n} TON · the reward is added automatically",
+  "سجلات السور": "Wall records",
+  "هزيمة الزعيم: {n},{n} نقطة للتحالف · يتجدد أسبوعياً": "Defeat the boss: {n},{n} squad points · resets weekly",
+  "حصار": "Siege"
 }

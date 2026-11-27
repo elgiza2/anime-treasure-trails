@@ -28,16 +28,16 @@ async function secretFor(token: string) {
 function startText(name: string, lang?: string) {
   const t = (k: BotKey, v?: Record<string, string>) => bt(lang, k, v);
   return [
-    `<b>${E.fire} ${t("welcome", { name })}</b>`,
+    `<b>${t("welcome", { name })}</b>`,
     "",
     `<b>${t("calling")}</b>`,
     "",
-    `<b>${E.coin} ${t("mine")}</b> — ${t("mineSub")}`,
-    `<b>${E.gift} ${t("nft")}</b> — ${t("nftSub")}`,
-    `<b>${E.bolt} ${t("story")}</b> — ${t("storySub")}`,
-    `<b>${E.gem} ${t("listed")}</b>`,
+    `<b>${t("mine")}</b> — ${t("mineSub")}`,
+    `<b>${t("nft")}</b> — ${t("nftSub")}`,
+    `<b>${t("story")}</b> — ${t("storySub")}`,
+    `<b>${t("listed")}</b>`,
     "",
-    `<b>${E.star} ${t("tap")}</b>`,
+    `<b>${t("tap")}</b>`,
   ].join("\n");
 }
 
@@ -123,8 +123,9 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
             [btn("5046769637191058547", "👥", bt(lang, "group"), GROUP, "success"), btn("4992560350982309130", "📢", bt(lang, "community"), COMMUNITY, "success")],
             [btn("5127459531378394661", "💎", bt(lang, "binance"), "https://www.binance.com/en/trade/ANIME_USDT", "danger")],
           ];
-          const premium = { inline_keyboard: rows.map((r) => r.map(({ alt: _a, ...b }) => b)) };
-          const basic = { inline_keyboard: rows.map((r) => r.map(({ alt, text, icon_custom_emoji_id: _i, ...rest }) => ({ ...rest, text: `${alt} ${text}` }))) };
+          // No emoji on the start message or its buttons (owner's choice).
+          const premium = { inline_keyboard: rows.map((r) => r.map(({ alt: _a, icon_custom_emoji_id: _i, ...b }) => b)) };
+          const basic = { inline_keyboard: rows.map((r) => r.map(({ alt: _a, icon_custom_emoji_id: _i, style: _s, ...rest }) => rest)) };
           let reply_markup: object = premium;
           const api = `https://api.telegram.org/bot${token}`;
           // Upload the photo bytes directly so no public image link is needed.
