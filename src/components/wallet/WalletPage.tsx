@@ -15,7 +15,8 @@ import { getMyBoard, saveWallet } from "@/lib/tasks.functions";
 import { getMyTournamentStatus } from "@/lib/tournament.functions";
 import { useTelegramInitData } from "@/lib/telegram";
 import { getTonConnect, shortTonAddress } from "@/lib/ton-connect";
-import vaultImage from "@/assets/onboarding/v3-2-mine.jpg";
+import walletArt from "@/assets/home/wallet.webp";
+import { PageArt } from "@/components/PageArt";
 import { AnimeCard } from "./AnimeCard";
 import { MinePassCard } from "@/components/profile/MinePassCard";
 
@@ -87,7 +88,7 @@ export function WalletPage() {
 
   return <main className="relative mx-auto min-h-dvh max-w-md pb-28">
     <div className="absolute inset-x-0 top-0 h-80 overflow-hidden" aria-hidden="true">
-      <img src={vaultImage} alt="" className="size-full object-cover object-[center_44%]" />
+      <PageArt img={walletArt} tone="bg-chip-orange/25" />
       <div className="wallet-shade absolute inset-0" />
     </div>
     <div className="relative px-4 pt-10">

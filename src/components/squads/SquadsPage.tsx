@@ -3,7 +3,8 @@ import { queryOptions, useQuery, useQueryClient, useSuspenseQuery } from "@tanst
 import { useServerFn } from "@tanstack/react-start";
 import { Copy, LogOut, Plus, Search, Share2 } from "lucide-react";
 import { toast } from "sonner";
-import hallImage from "@/assets/tasks/garrison-hall.jpg";
+import squadsArt from "@/assets/home/squads.webp";
+import { PageArt } from "@/components/PageArt";
 import { BottomNav } from "@/components/BottomNav";
 import { AnimatedEmoji } from "@/components/emoji/AnimatedEmoji";
 import type { EmojiName } from "@/components/emoji/emoji-registry";
@@ -64,7 +65,7 @@ export function SquadsPage({ invite }: { invite: string | undefined }) {
     </article>;
   }
   return <main data-translation-pending={translationReady ? undefined : ""} className="relative mx-auto min-h-dvh max-w-md overflow-x-hidden bg-background pb-28">
-    <div className="pointer-events-none absolute inset-x-0 top-0 h-80 overflow-hidden"><img src={hallImage} alt="" className="size-full object-cover object-top" /><div className="hero-fade absolute inset-0" /></div>
+    <div className="pointer-events-none absolute inset-x-0 top-0 h-80 overflow-hidden"><PageArt img={squadsArt} tone="bg-chip-pink/25" /><div className="hero-fade absolute inset-0" /></div>
     <div className="relative px-4 pt-12">
       <header className="text-center"><AnimatedEmoji name="gem" className="mx-auto size-10 text-accent" /><h1 className="mt-2 font-display text-3xl font-extrabold text-gold">دوري التحالفات</h1><p className="mt-2 text-xl font-bold text-gold" dir="ltr">10 GRAM</p><p className="text-xs text-muted-foreground">جوائز أسبوعية للتحالفات الثلاثة الأولى</p><p className="mt-2 text-sm tabular-nums">{formatCountdown(Date.parse(board.endsAt), now)}</p></header>
       <div className="glass-card mt-4 grid grid-cols-3 rounded-2xl py-3 text-center">{SQUAD_PRIZES.map((prize, i) => <div key={prize} className="flex flex-col items-center gap-1"><AnimatedEmoji name={RANK_EMOJI[i] ?? "sparkle"} className="size-6 text-accent" /><p className="text-sm font-bold text-gold" dir="ltr">{prize} GRAM</p></div>)}</div>

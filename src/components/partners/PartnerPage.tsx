@@ -3,7 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Copy, Radio, Wallet } from "lucide-react";
 import { toast } from "sonner";
-import terrace from "@/assets/profile/garrison-terrace.jpg";
+import partnersArt from "@/assets/home/partners.webp";
+import { PageArt } from "@/components/PageArt";
 import { BottomNav } from "@/components/BottomNav";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -34,7 +35,7 @@ export function PartnerPage() {
     catch { toast.error("تعذّر طلب السحب، راجع الموعد وعنوان المحفظة"); } finally { setBusy(false); }
   }
   return <main className="relative mx-auto min-h-dvh max-w-md overflow-x-hidden pb-28">
-    <div className="pointer-events-none absolute inset-x-0 top-0 h-80 overflow-hidden"><img src={terrace} alt="" className="size-full object-cover" /><div className="profile-shade absolute inset-0" /></div>
+    <div className="pointer-events-none absolute inset-x-0 top-0 h-80 overflow-hidden"><PageArt img={partnersArt} tone="bg-chip-pink/25" /><div className="profile-shade absolute inset-0" /></div>
     <div className="relative px-4 pt-10"><Radio className="mx-auto size-8 text-accent" /><h1 className="mt-3 text-center font-display text-3xl font-extrabold">قنوات الشركاء</h1><p className="mt-2 text-center text-sm text-gold">{PARTNER_REWARD_GRAM} GRAM لكل مستخدم جديد</p><p className="mt-1 text-center text-xs text-muted-foreground">السحب كل 30 يوم · منشوران يومياً</p>
       <div className="mt-6 grid grid-cols-2 border-y border-border py-4 text-center"><div><p className="text-xs text-muted-foreground">رصيد الأرباح</p><p className="text-xl font-bold text-gold" dir="ltr">{formatAmount(channels.reduce((sum, c) => sum + Number(c.balance_gram), 0))} GRAM</p></div><div><p className="text-xs text-muted-foreground">المستخدمون المنضمون</p><p className="text-xl font-bold">{formatAmount(channels.reduce((sum, c) => sum + c.joined_users, 0))}</p></div></div>
       <p className="mt-5 text-center text-sm text-muted-foreground">تسجيل القنوات والنشر ينتظران تفعيل البوت</p>

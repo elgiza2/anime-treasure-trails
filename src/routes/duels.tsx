@@ -2,7 +2,8 @@ import { createFileRoute } from '@tanstack/react-router';
 import { GrowthPanel } from '@/components/growth/GrowthPanel';
 import { BottomNav } from '@/components/BottomNav';
 import { useTranslationReady } from '@/i18n/DomTranslator';
-import hallImage from '@/assets/tasks/garrison-hall.jpg';
+import duelsArt from "@/assets/home/duels.webp";
+import { PageArt } from "@/components/PageArt";
 
 export const Route = createFileRoute('/duels')({
   validateSearch: (s: Record<string,unknown>): {invite?:string} => typeof s['invite']==='string' && /^[0-9a-f-]{36}$/i.test(s['invite']) ? {invite:s['invite']} : {},
@@ -14,7 +15,7 @@ function DuelsPage() {
   const {invite}=Route.useSearch();
   return <main data-translation-pending={ready?undefined:''} className="relative mx-auto min-h-dvh max-w-md overflow-x-hidden bg-background pb-28">
     <div className="pointer-events-none absolute inset-x-0 top-0 h-72 overflow-hidden" aria-hidden="true">
-      <img src={hallImage} alt="" className="size-full object-cover object-top" />
+      <PageArt img={duelsArt} tone="bg-chip-beige/20" />
       <div className="hero-fade absolute inset-0" />
     </div>
     <div className="relative px-4 pt-6">

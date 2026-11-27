@@ -10,3 +10,5 @@
 - [ ] Ensure English is the default language and all new UI strings are cleanly translated for all user languages- [ ] Bot /start fails: waiting for user to connect the old Supabase project (server key missing)
 - [x] Apply uploaded design
 - [x] Heroes LEGO cutouts
+- [x] Inner pages: static LEGO art headers, no image animations
+- [ ] Animated emoji icons render empty (store items, tasks)

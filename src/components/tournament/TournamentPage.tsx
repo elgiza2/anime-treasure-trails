@@ -4,7 +4,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { Clock, Copy, Loader2, Share2 } from "lucide-react";
 import { toast } from "sonner";
 
-import hallImage from "@/assets/tasks/garrison-hall.jpg";
+import tournamentArt from "@/assets/home/tournament.webp";
+import { PageArt } from "@/components/PageArt";
 import { BottomNav } from "@/components/BottomNav";
 import { AnimatedEmoji } from "@/components/emoji/AnimatedEmoji";
 import { MinePassCard, VerifiedBadge } from "@/components/profile/MinePassCard";
@@ -110,7 +111,7 @@ export function TournamentPage() {
   return (
     <main data-translation-pending={translationReady ? undefined : ""} className="relative mx-auto min-h-dvh w-full max-w-md overflow-x-hidden bg-background pb-28">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[24rem] overflow-hidden" aria-hidden="true">
-        <img src={hallImage} alt="" width={720} height={1271} className="size-full object-cover object-top" />
+        <PageArt img={tournamentArt} tone="bg-chip-lime/20" />
         <div className="hero-fade absolute inset-0" />
       </div>
 

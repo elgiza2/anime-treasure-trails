@@ -5,7 +5,8 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { BottomNav } from '@/components/BottomNav';
 import { GrowthPanel } from '@/components/growth/GrowthPanel';
-import hallImage from '@/assets/tasks/garrison-hall.jpg';
+import tasksArt from "@/assets/home/tasks.webp";
+import { PageArt } from "@/components/PageArt";
 import { AdTaskCard } from './AdTaskCard';
 import { AddUserTaskDialog } from './AddUserTaskDialog';
 import { TaskCard } from './TaskCard';
@@ -52,7 +53,7 @@ export function TasksPage({ category }: { category: CategoryFilter }) {
   }
   return <main data-translation-pending={translationReady?undefined:''} className="relative mx-auto min-h-dvh max-w-md overflow-x-hidden bg-background pb-28">
     <div className="pointer-events-none absolute inset-x-0 top-0 h-72 overflow-hidden" aria-hidden="true">
-      <img src={hallImage} alt="" className="size-full object-cover object-top" />
+      <PageArt img={tasksArt} tone="bg-chip-purple/25" />
       <div className="hero-fade absolute inset-0" />
     </div>
     <div className="relative px-4 pt-6">

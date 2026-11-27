@@ -3,7 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import terrace from "@/assets/profile/garrison-terrace.jpg";
+import profileArt from "@/assets/home/profile.webp";
+import { PageArt } from "@/components/PageArt";
 import avatar from "@/assets/heroes/hero-1-rage.jpg";
 import { BottomNav } from "@/components/BottomNav";
 import { AnimatedEmoji } from "@/components/emoji/AnimatedEmoji";
@@ -45,7 +46,7 @@ export function ProfilePage() {
   const leaders = board.data?.leaders ?? [];
   return <main className="relative mx-auto min-h-dvh max-w-md overflow-x-hidden pb-28">
     <div className="pointer-events-none absolute inset-x-0 top-0 h-[32rem] overflow-hidden" aria-hidden="true">
-      <img src={terrace} width={720} height={1280} alt="" className="size-full object-cover object-[center_70%]" />
+      <PageArt img={profileArt} tone="bg-chip-beige/20" />
       <div className="profile-shade absolute inset-0" />
     </div>
     <div className="relative px-4 pt-6">
