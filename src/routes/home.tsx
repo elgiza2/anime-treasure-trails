@@ -38,8 +38,8 @@ function Home() {
       {PAGES.map((p, i) => {
         const wide = i % 3 === 0;
         return (
-          <Link key={p.to} to={p.to} className={`apple-press relative block overflow-hidden rounded-[1.75rem] text-primary-foreground ${p.bg} ${wide ? "col-span-2 h-36" : "h-44"}`}>
-            <img src={p.img} alt="" loading={i < 3 ? "eager" : "lazy"} className={`absolute bottom-0 object-contain object-bottom ${wide ? "left-2 h-[115%] w-1/2" : "inset-x-0 mx-auto h-[66%] w-full"}`} />
+          <Link key={p.to} to={p.to} className={`apple-press relative block overflow-hidden rounded-[1.75rem] text-primary-foreground ${p.bg} ${wide ? "col-span-2 h-36" : "h-48"}`}>
+            <img src={p.img} alt="" loading={i < 3 ? "eager" : "lazy"} className={`absolute object-contain ${wide ? "top-3 bottom-3 left-3 h-[calc(100%-1.5rem)] w-[45%]" : "inset-x-3 top-[34%] bottom-2 h-[calc(66%-0.5rem)] w-[calc(100%-1.5rem)]"}`} />
             <span className={`absolute top-4 right-4 ${wide ? "left-1/2" : "left-4"}`}>
               <span className={`block font-display leading-none ${wide ? "text-4xl" : "text-2xl"}`}>{p.label}</span>
               <span className="mt-1 block text-xs font-semibold opacity-70">{p.sub}</span>
