@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep game ad benefits atomic and idempotent in SQL, called only after verified Telegram authentication; retries must reuse the completed ad's request ID to avoid duplicate rewards.
+- Use shared game-model rules and GameAdButtons/EnergyBar controls for battle and raid rewards so both ad providers and energy behavior stay consistent.
+- Store squad scoring by UTC week and settle earned prizes in SQL; public board reads expose only squad aggregates, never member Telegram IDs.
+- Attribute channel acquisition only during first verified Telegram registration in an atomic SQL function; repeat visits and self-referrals must not pay.
+- Keep partner balances separate from game balances and reserve withdrawal funds transactionally; owner-only report reads and manual payment reviews must revalidate the server role.
+- Record actual ad income and costs separately from view counts in daily reports; missing monetary data stays unknown rather than estimating profit from views.
+- Merge expansion English fallback text below existing locale entries, leaving Arabic untranslated and preserving every existing language-specific translation.
+- Keep engagement state, duel escrow, referral milestones and paid boosts in transaction-locked SQL; verified TON settlement is the only path granting purchased packs, to prevent duplicate rewards.
+- Use AppFrame and five primary navigation destinations, with contextual team tabs and GrowthPanel sections; this keeps secondary features accessible without crowding each screen.
+- Story sharing uses a public image endpoint and grants no completion reward; Telegram opening the story editor is not proof of publication.
