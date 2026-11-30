@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { queryOptions, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { toast } from 'sonner';
@@ -11,13 +11,14 @@ import { AdTaskCard } from './AdTaskCard';
 import { AddUserTaskDialog } from './AddUserTaskDialog';
 import { TaskCard } from './TaskCard';
 import { useNow } from './use-now';
-import { getMyBoard, listTasks, claimTask, startTask } from '@/lib/tasks.functions';
+import { getMyBoard, listTasks, claimTask, startTask, saveWallet } from '@/lib/tasks.functions';
 import { claimAdReward } from '@/lib/shop.functions';
 import { claimErrorMessage, taskState, type TaskCategory, type TaskDTO } from '@/lib/tasks-model';
 import { useTelegramInitData, shareLink, openExternal } from '@/lib/telegram';
 import { referralLink } from '@/lib/coin';
 import { showDualAd } from '@/lib/dual-ad';
 import { useTranslationReady } from '@/i18n/DomTranslator';
+import { getTonConnect } from '@/lib/ton-connect';
 
 export const tasksQuery = queryOptions({ queryKey: ['wall-tasks'], queryFn: () => listTasks() });
 export type CategoryFilter = 'all' | TaskCategory;
@@ -27,9 +28,31 @@ export function TasksPage({ category }: { category: CategoryFilter }) {
   const [busyTask,setBusyTask]=useState<string|null>(null);
   const [busyAd,setBusyAd]=useState(false); const [watched,setWatched]=useState(0);
   const {data:tasks}=useSuspenseQuery(tasksQuery);
-  const load=useServerFn(getMyBoard); const start=useServerFn(startTask); const claim=useServerFn(claimTask); const ad=useServerFn(claimAdReward);
+  const load=useServerFn(getMyBoard); const start=useServerFn(startTask); const claim=useServerFn(claimTask); const ad=useServerFn(claimAdReward); const save=useServerFn(saveWallet);
   const board=useQuery({queryKey:['wall-board',initData],queryFn:()=>load({data:{initData}}),enabled:!!initData});
   const player=board.data?.player??null;
+  useEffect(() => {
+    if (!initData) return;
+    let alive = true;
+    let lastAddress: string | null = null;
+    let unsubscribe: (() => void) | undefined;
+    const syncWallet = (address: string | null) => {
+      if (!address) { lastAddress = null; return; }
+      if (address === lastAddress) return;
+      lastAddress = address;
+      void save({ data: { initData, address } })
+        .then(() => qc.invalidateQueries({ queryKey: ['wall-board', initData] }))
+        .catch(() => { lastAddress = null; toast.error('تعذّر حفظ عنوان المحفظة'); });
+    };
+    void getTonConnect().then((ui) => {
+      if (!alive) return;
+      syncWallet(ui.account?.address ?? null);
+      unsubscribe = ui.onStatusChange((wallet) => syncWallet(wallet?.account.address ?? null));
+    }).catch(() => {
+      if (alive) toast.error('تعذّر تحميل ربط المحفظة');
+    });
+    return () => { alive = false; unsubscribe?.(); };
+  }, [initData, qc, save]);
   const progress=useMemo(()=>new Map((board.data?.progress??[]).map(p=>[p.taskId,p])),[board.data?.progress]);
   const rows=tasks.filter(t=>category==='all'||t.category===category);
   async function act(task:TaskDTO) {
@@ -39,7 +62,7 @@ export function TasksPage({ category }: { category: CategoryFilter }) {
     try {
       if(state.type==='ready'||state.type==='verify'){const r=await claim({data:{initData,taskId:task.id}});toast.success(`+${r.reward} ANIME`);}
       else if(task.kind==='referral'||task.kind==='share'){if(player)shareLink(referralLink(player.tgId),'العب معايا في منجم الأسوار!');if(task.kind==='share')await start({data:{initData,taskId:task.id}});}
-      else if(task.kind==='wallet'){await(await import('@/lib/ton-connect')).getTonConnect().then(ui=>ui.openModal());}
+      else if(task.kind==='wallet'){const ui=await getTonConnect();if(!ui.account)await ui.openModal();}
       else {if(task.url)openExternal(task.url);await start({data:{initData,taskId:task.id}});}
       await qc.invalidateQueries({queryKey:['wall-board']});
     }catch(e){toast.error(claimErrorMessage(e));}finally{setBusyTask(null);}
