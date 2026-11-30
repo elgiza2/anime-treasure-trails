@@ -4775,6 +4775,242 @@ export type Database = {
         }
         Relationships: []
       }
+      stone_admins: {
+        Row: {
+          created_at: string
+          telegram_id: number
+          username: string
+        }
+        Insert: {
+          created_at?: string
+          telegram_id: number
+          username: string
+        }
+        Update: {
+          created_at?: string
+          telegram_id?: number
+          username?: string
+        }
+        Relationships: []
+      }
+      stone_payments: {
+        Row: {
+          amount_ton: number
+          boc: string | null
+          created_at: string
+          id: string
+          item: string | null
+          kind: string
+          telegram_id: number | null
+        }
+        Insert: {
+          amount_ton?: number
+          boc?: string | null
+          created_at?: string
+          id?: string
+          item?: string | null
+          kind: string
+          telegram_id?: number | null
+        }
+        Update: {
+          amount_ton?: number
+          boc?: string | null
+          created_at?: string
+          id?: string
+          item?: string | null
+          kind?: string
+          telegram_id?: number | null
+        }
+        Relationships: []
+      }
+      stone_players: {
+        Row: {
+          created_at: string
+          first_name: string
+          referrer_id: number | null
+          telegram_id: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          first_name?: string
+          referrer_id?: number | null
+          telegram_id: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          first_name?: string
+          referrer_id?: number | null
+          telegram_id?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stone_players_referrer_id_fkey"
+            columns: ["referrer_id"]
+            isOneToOne: false
+            referencedRelation: "stone_players"
+            referencedColumns: ["telegram_id"]
+          },
+        ]
+      }
+      stone_referral_rewards: {
+        Row: {
+          coin_price_usd: number | null
+          created_at: string
+          credited_at: string | null
+          invitee_id: number
+          inviter_id: number
+          reward_usd: number
+          stone_amount: number | null
+          updated_at: string
+          withdrawal_id: string
+        }
+        Insert: {
+          coin_price_usd?: number | null
+          created_at?: string
+          credited_at?: string | null
+          invitee_id: number
+          inviter_id: number
+          reward_usd?: number
+          stone_amount?: number | null
+          updated_at?: string
+          withdrawal_id: string
+        }
+        Update: {
+          coin_price_usd?: number | null
+          created_at?: string
+          credited_at?: string | null
+          invitee_id?: number
+          inviter_id?: number
+          reward_usd?: number
+          stone_amount?: number | null
+          updated_at?: string
+          withdrawal_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stone_referral_rewards_invitee_id_fkey"
+            columns: ["invitee_id"]
+            isOneToOne: true
+            referencedRelation: "stone_players"
+            referencedColumns: ["telegram_id"]
+          },
+          {
+            foreignKeyName: "stone_referral_rewards_inviter_id_fkey"
+            columns: ["inviter_id"]
+            isOneToOne: false
+            referencedRelation: "stone_players"
+            referencedColumns: ["telegram_id"]
+          },
+          {
+            foreignKeyName: "stone_referral_rewards_withdrawal_id_fkey"
+            columns: ["withdrawal_id"]
+            isOneToOne: true
+            referencedRelation: "stone_verified_withdrawals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stone_tasks: {
+        Row: {
+          created_at: string
+          handle: string
+          id: string
+          kind: string
+          sort: number
+          title: string
+          url: string
+        }
+        Insert: {
+          created_at?: string
+          handle?: string
+          id?: string
+          kind?: string
+          sort?: number
+          title: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          handle?: string
+          id?: string
+          kind?: string
+          sort?: number
+          title?: string
+          url?: string
+        }
+        Relationships: []
+      }
+      stone_verified_withdrawals: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          destination: string
+          id: string
+          telegram_id: number
+          transaction_hash: string
+          updated_at: string
+          verified_at: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          currency: string
+          destination: string
+          id?: string
+          telegram_id: number
+          transaction_hash: string
+          updated_at?: string
+          verified_at: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          destination?: string
+          id?: string
+          telegram_id?: number
+          transaction_hash?: string
+          updated_at?: string
+          verified_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stone_verified_withdrawals_telegram_id_fkey"
+            columns: ["telegram_id"]
+            isOneToOne: false
+            referencedRelation: "stone_players"
+            referencedColumns: ["telegram_id"]
+          },
+        ]
+      }
+      stone_welcome_rolls: {
+        Row: {
+          coins: number
+          created_at: string
+          face: number
+          reward_usd: number
+          telegram_id: number
+        }
+        Insert: {
+          coins: number
+          created_at?: string
+          face: number
+          reward_usd: number
+          telegram_id: number
+        }
+        Update: {
+          coins?: number
+          created_at?: string
+          face?: number
+          reward_usd?: number
+          telegram_id?: number
+        }
+        Relationships: []
+      }
       task_completions: {
         Row: {
           created_at: string
@@ -5117,6 +5353,95 @@ export type Database = {
           },
         ]
       }
+      wall_contest_days: {
+        Row: {
+          day: string
+          settled_at: string
+        }
+        Insert: {
+          day: string
+          settled_at?: string
+        }
+        Update: {
+          day?: string
+          settled_at?: string
+        }
+        Relationships: []
+      }
+      wall_contest_entries: {
+        Row: {
+          created_at: string
+          day: string
+          payment_id: string | null
+          tg_id: number
+        }
+        Insert: {
+          created_at?: string
+          day: string
+          payment_id?: string | null
+          tg_id: number
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          payment_id?: string | null
+          tg_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_contest_entries_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: true
+            referencedRelation: "wall_payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wall_contest_entries_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      wall_contest_payouts: {
+        Row: {
+          board: string
+          created_at: string
+          day: string
+          prize: number
+          rank: number
+          score: number
+          tg_id: number
+        }
+        Insert: {
+          board: string
+          created_at?: string
+          day: string
+          prize: number
+          rank: number
+          score: number
+          tg_id: number
+        }
+        Update: {
+          board?: string
+          created_at?: string
+          day?: string
+          prize?: number
+          rank?: number
+          score?: number
+          tg_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_contest_payouts_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
       wall_daily_reports: {
         Row: {
           adsgram_revenue_usd: number | null
@@ -5451,6 +5776,99 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "wall_hero_levels_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      wall_hunt_keys: {
+        Row: {
+          day: string
+          found_at: string | null
+          found_by: number | null
+          slot: number
+          spot: number
+        }
+        Insert: {
+          day: string
+          found_at?: string | null
+          found_by?: number | null
+          slot: number
+          spot: number
+        }
+        Update: {
+          day?: string
+          found_at?: string | null
+          found_by?: number | null
+          slot?: number
+          spot?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_hunt_keys_found_by_fkey"
+            columns: ["found_by"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      wall_hunt_players: {
+        Row: {
+          bonus: number
+          day: string
+          tg_id: number
+          used: number
+        }
+        Insert: {
+          bonus?: number
+          day: string
+          tg_id: number
+          used?: number
+        }
+        Update: {
+          bonus?: number
+          day?: string
+          tg_id?: number
+          used?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_hunt_players_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      wall_hunt_searches: {
+        Row: {
+          created_at: string
+          day: string
+          found: boolean
+          spot: number
+          tg_id: number
+        }
+        Insert: {
+          created_at?: string
+          day: string
+          found?: boolean
+          spot: number
+          tg_id: number
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          found?: boolean
+          spot?: number
+          tg_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_hunt_searches_tg_id_fkey"
             columns: ["tg_id"]
             isOneToOne: false
             referencedRelation: "wall_users"
@@ -7391,6 +7809,14 @@ export type Database = {
         Args: { _note: string; _status: string; _wid: string }
         Returns: undefined
       }
+      stone_referral_summary: {
+        Args: { p_coin_price?: number; p_id: number }
+        Returns: Json
+      }
+      stone_register: {
+        Args: { p_first: string; p_id: number; p_referrer?: number }
+        Returns: undefined
+      }
       wall_ad_reward: { Args: { _tg: number }; Returns: number }
       wall_ad_reward_v2: {
         Args: { _provider?: string; _tg: number }
@@ -7419,6 +7845,20 @@ export type Database = {
         Args: { _id: string; _tx: string }
         Returns: number
       }
+      wall_contest_join: { Args: { _id: string; _tx: string }; Returns: string }
+      wall_contest_scores: {
+        Args: { _day: string }
+        Returns: {
+          ads: number
+          first_name: string
+          joined_at: string
+          photo_url: string
+          refs: number
+          tg_id: number
+          username: string
+        }[]
+      }
+      wall_contest_settle: { Args: { _day: string }; Returns: undefined }
       wall_daily_checkin: { Args: { _tg: number }; Returns: Json }
       wall_energy_load: {
         Args: { _tg: number }
@@ -7483,6 +7923,9 @@ export type Database = {
         Args: { _hero: number; _level: number }
         Returns: number
       }
+      wall_hunt_bonus: { Args: { _tg: number }; Returns: number }
+      wall_hunt_ensure: { Args: { _day: string }; Returns: undefined }
+      wall_hunt_search: { Args: { _spot: number; _tg: number }; Returns: Json }
       wall_job_lock: {
         Args: { _name: string; _seconds: number }
         Returns: boolean
